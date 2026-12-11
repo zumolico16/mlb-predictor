@@ -1,0 +1,613 @@
+{
+ "dates": [
+  {
+   "date": "2026-07-18",
+   "games": [
+    {
+     "gamePk": 824414,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T17:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 134,
+        "name": "Pittsburgh Pirates"
+       },
+       "score": 7,
+       "isWinner": true
+      },
+      "home": {
+       "team": {
+        "id": 114,
+        "name": "Cleveland Guardians"
+       },
+       "score": 1,
+       "isWinner": false
+      }
+     },
+     "venue": {
+      "id": 5,
+      "name": "Progressive Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "S",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824412,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T23:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 134,
+        "name": "Pittsburgh Pirates"
+       },
+       "score": 3,
+       "isWinner": false
+      },
+      "home": {
+       "team": {
+        "id": 114,
+        "name": "Cleveland Guardians"
+       },
+       "score": 5,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "id": 5,
+      "name": "Progressive Field"
+     },
+     "gameNumber": 2,
+     "doubleHeader": "S",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824657,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T18:20:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 142,
+        "name": "Minnesota Twins"
+       },
+       "score": 2,
+       "isWinner": false
+      },
+      "home": {
+       "team": {
+        "id": 112,
+        "name": "Chicago Cubs"
+       },
+       "score": 6,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "id": 17,
+      "name": "Wrigley Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 823441,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T19:05:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 121,
+        "name": "New York Mets"
+       },
+       "score": 1,
+       "isWinner": false
+      },
+      "home": {
+       "team": {
+        "id": 143,
+        "name": "Philadelphia Phillies"
+       },
+       "score": 6,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "id": 2681,
+      "name": "Citizens Bank Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 822790,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T19:07:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 145,
+        "name": "Chicago White Sox"
+       },
+       "score": 0,
+       "isWinner": false
+      },
+      "home": {
+       "team": {
+        "id": 141,
+        "name": "Toronto Blue Jays"
+       },
+       "score": 1,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "id": 14,
+      "name": "Rogers Centre"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824331,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T19:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 113,
+        "name": "Cincinnati Reds"
+       },
+       "score": 3,
+       "isWinner": false
+      },
+      "home": {
+       "team": {
+        "id": 115,
+        "name": "Colorado Rockies"
+       },
+       "score": 10,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "id": 19,
+      "name": "Coors Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824169,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T20:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 110,
+        "name": "Baltimore Orioles"
+       },
+       "score": 4,
+       "isWinner": true
+      },
+      "home": {
+       "team": {
+        "id": 117,
+        "name": "Houston Astros"
+       },
+       "score": 2,
+       "isWinner": false
+      }
+     },
+     "venue": {
+      "id": 2392,
+      "name": "Daikin Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824088,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T20:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 135,
+        "name": "San Diego Padres"
+       },
+       "score": 1,
+       "isWinner": false
+      },
+      "home": {
+       "team": {
+        "id": 118,
+        "name": "Kansas City Royals"
+       },
+       "score": 6,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "id": 7,
+      "name": "Kauffman Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 825059,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T20:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 138,
+        "name": "St. Louis Cardinals"
+       },
+       "score": 3,
+       "isWinner": false
+      },
+      "home": {
+       "team": {
+        "id": 109,
+        "name": "Arizona Diamondbacks"
+       },
+       "score": 5,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "id": 15,
+      "name": "Chase Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824738,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T20:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 139,
+        "name": "Tampa Bay Rays"
+       },
+       "score": 6,
+       "isWinner": false
+      },
+      "home": {
+       "team": {
+        "id": 111,
+        "name": "Boston Red Sox"
+       },
+       "score": 7,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "id": 3,
+      "name": "Fenway Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824899,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T20:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 140,
+        "name": "Texas Rangers"
+       },
+       "score": 7,
+       "isWinner": true
+      },
+      "home": {
+       "team": {
+        "id": 144,
+        "name": "Atlanta Braves"
+       },
+       "score": 6,
+       "isWinner": false
+      }
+     },
+     "venue": {
+      "id": 4705,
+      "name": "Truist Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 823763,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T20:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 146,
+        "name": "Miami Marlins"
+       },
+       "score": 6,
+       "isWinner": false
+      },
+      "home": {
+       "team": {
+        "id": 158,
+        "name": "Milwaukee Brewers"
+       },
+       "score": 8,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "id": 32,
+      "name": "American Family Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 823116,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-19T00:08:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 137,
+        "name": "San Francisco Giants"
+       },
+       "score": 3,
+       "isWinner": false
+      },
+      "home": {
+       "team": {
+        "id": 136,
+        "name": "Seattle Mariners"
+       },
+       "score": 4,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "id": 680,
+      "name": "T-Mobile Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824979,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-19T02:05:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 120,
+        "name": "Washington Nationals"
+       },
+       "score": 1,
+       "isWinner": false
+      },
+      "home": {
+       "team": {
+        "id": 133,
+        "name": "Athletics"
+       },
+       "score": 15,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "id": 2529,
+      "name": "Sutter Health Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824008,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-19T02:07:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 116,
+        "name": "Detroit Tigers"
+       },
+       "score": 7,
+       "isWinner": true
+      },
+      "home": {
+       "team": {
+        "id": 108,
+        "name": "Los Angeles Angels"
+       },
+       "score": 0,
+       "isWinner": false
+      }
+     },
+     "venue": {
+      "id": 1,
+      "name": "Angel Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 823523,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-19T00:08:00Z",
+     "officialDate": "2026-07-19",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "D",
+      "detailedState": "Postponed"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 119,
+        "name": "Los Angeles Dodgers"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 147,
+        "name": "New York Yankees"
+       }
+      }
+     },
+     "venue": {
+      "id": 3313,
+      "name": "Yankee Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    }
+   ]
+  }
+ ]
+}

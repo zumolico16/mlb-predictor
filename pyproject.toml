@@ -5,8 +5,14 @@ description = "Probabilidade de vitória em jogos da MLB, com app Streamlit."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "duckdb>=2.0.1",
+    "httpx>=0.29.0",
+    "pyarrow>=26.0.1",
     "tzdata>=2024.1",
 ]
+
+[project.scripts]
+mlb-predictor = "mlb_predictor.cli:main"
 
 [dependency-groups]
 dev = [
