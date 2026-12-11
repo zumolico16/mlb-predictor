@@ -54,12 +54,14 @@ class HttpTransport:
         max_attempts: int = 4,
         backoff: float = 1.0,
         sleep: Callable[[float], None] = time.sleep,
+        monotonic: Callable[[], float] = time.monotonic,
     ) -> None:
         self._client = client or httpx.Client(base_url=BASE_URL, timeout=30.0)
         self._min_interval = min_interval
         self._max_attempts = max_attempts
         self._backoff = backoff
         self._sleep = sleep
+        self._monotonic = monotonic
         self._last_request: float | None = None
 
     def get(self, path: str, params: Params) -> Any:
@@ -79,10 +81,10 @@ class HttpTransport:
 
     def _wait_turn(self) -> None:
         if self._last_request is not None:
-            elapsed = time.monotonic() - self._last_request
+            elapsed = self._monotonic() - self._last_request
             if elapsed < self._min_interval:
                 self._sleep(self._min_interval - elapsed)
-        self._last_request = time.monotonic()
+        self._last_request = self._monotonic()
 
 
 class RecordingTransport:

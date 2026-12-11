@@ -1,0 +1,737 @@
+{
+ "dates": [
+  {
+   "date": "2020-08-14",
+   "games": [
+    {
+     "gamePk": 630882,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-14T21:05:00Z",
+     "officialDate": "2020-08-09",
+     "resumedFrom": "2020-08-09T16:35:00Z",
+     "resumedFromDate": "2020-08-09",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 110,
+        "name": "Baltimore Orioles"
+       },
+       "score": 6,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 592879,
+        "fullName": "Asher Wojciechowski"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 120,
+        "name": "Washington Nationals"
+       },
+       "score": 2,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 544931,
+        "fullName": "Stephen Strasburg"
+       }
+      }
+     },
+     "venue": {
+      "id": 2,
+      "name": "Oriole Park at Camden Yards"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 630903,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-14T22:37:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 139,
+        "name": "Tampa Bay Rays"
+       },
+       "score": 4,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 670950,
+        "fullName": "Trevor Richards"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 141,
+        "name": "Toronto Blue Jays"
+       },
+       "score": 12,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 543699,
+        "fullName": "Tanner Roark"
+       }
+      }
+     },
+     "venue": {
+      "id": 2756,
+      "name": "Sahlen Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 631683,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-14T22:59:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 120,
+        "name": "Washington Nationals"
+       },
+       "score": 15,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 544931,
+        "fullName": "Stephen Strasburg"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 110,
+        "name": "Baltimore Orioles"
+       },
+       "score": 3,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 543548,
+        "fullName": "Tommy Milone"
+       }
+      }
+     },
+     "venue": {
+      "id": 2,
+      "name": "Oriole Park at Camden Yards"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 631150,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-14T23:05:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 121,
+        "name": "New York Mets"
+       },
+       "score": 5,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 621141,
+        "fullName": "Walker Lockett"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 143,
+        "name": "Philadelphia Phillies"
+       },
+       "score": 6,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 675921,
+        "fullName": "Spencer Howard"
+       }
+      }
+     },
+     "venue": {
+      "id": 2681,
+      "name": "Citizens Bank Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 631196,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-14T23:05:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 111,
+        "name": "Boston Red Sox"
+       },
+       "score": 3,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 605155,
+        "fullName": "Colten Brewer"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 147,
+        "name": "New York Yankees"
+       },
+       "score": 10,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 543037,
+        "fullName": "Gerrit Cole"
+       }
+      }
+     },
+     "venue": {
+      "id": 3313,
+      "name": "Yankee Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 631476,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-14T23:10:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 114,
+        "name": "Cleveland Indians"
+       },
+       "score": 10,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 650644,
+        "fullName": "Aaron Civale"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 116,
+        "name": "Detroit Tigers"
+       },
+       "score": 5,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 467100,
+        "fullName": "Iván Nova"
+       }
+      }
+     },
+     "venue": {
+      "id": 2394,
+      "name": "Comerica Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 631601,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-14T23:10:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 134,
+        "name": "Pittsburgh Pirates"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 641771,
+        "fullName": "Chad Kuhl"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 113,
+        "name": "Cincinnati Reds"
+       },
+       "score": 8,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 543243,
+        "fullName": "Sonny Gray"
+       }
+      }
+     },
+     "venue": {
+      "id": 2602,
+      "name": "Great American Ball Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 631322,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-14T23:10:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 144,
+        "name": "Atlanta Braves"
+       },
+       "score": 2,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 657140,
+        "fullName": "Kyle Wright"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 146,
+        "name": "Miami Marlins"
+       },
+       "score": 8,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 641154,
+        "fullName": "Pablo López"
+       }
+      }
+     },
+     "venue": {
+      "id": 4169,
+      "name": "Marlins Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 631610,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-15T00:15:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 158,
+        "name": "Milwaukee Brewers"
+       },
+       "score": 4,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 605540,
+        "fullName": "Brandon Woodruff"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 112,
+        "name": "Chicago Cubs"
+       },
+       "score": 3,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 621219,
+        "fullName": "Alec Mills"
+       }
+      }
+     },
+     "venue": {
+      "id": 17,
+      "name": "Wrigley Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 631516,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-15T00:40:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 140,
+        "name": "Texas Rangers"
+       },
+       "score": 3,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 458681,
+        "fullName": "Lance Lynn"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 115,
+        "name": "Colorado Rockies"
+       },
+       "score": 2,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 624418,
+        "fullName": "Ryan Castellani"
+       }
+      }
+     },
+     "venue": {
+      "id": 19,
+      "name": "Coors Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 631448,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-15T01:10:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 136,
+        "name": "Seattle Mariners"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 641482,
+        "fullName": "Nestor Cortes"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 117,
+        "name": "Houston Astros"
+       },
+       "score": 11,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 664285,
+        "fullName": "Framber Valdez"
+       }
+      }
+     },
+     "venue": {
+      "id": 2392,
+      "name": "Minute Maid Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 631381,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-15T01:40:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 119,
+        "name": "Los Angeles Dodgers"
+       },
+       "score": 7,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 477132,
+        "fullName": "Clayton Kershaw"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 108,
+        "name": "Los Angeles Angels"
+       },
+       "score": 4,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 663776,
+        "fullName": "Patrick Sandoval"
+       }
+      }
+     },
+     "venue": {
+      "id": 1,
+      "name": "Angel Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 630115,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-15T01:40:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 135,
+        "name": "San Diego Padres"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 659275,
+        "fullName": "Dinelson Lamet"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 109,
+        "name": "Arizona Diamondbacks"
+       },
+       "score": 5,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 518876,
+        "fullName": "Merrill Kelly"
+       }
+      }
+     },
+     "venue": {
+      "id": 15,
+      "name": "Chase Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 631022,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-15T01:45:00Z",
+     "officialDate": "2020-08-14",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 133,
+        "name": "Oakland Athletics"
+       },
+       "score": 8,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 666200,
+        "fullName": "Jesús Luzardo"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 137,
+        "name": "San Francisco Giants"
+       },
+       "score": 7,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 456501,
+        "fullName": "Johnny Cueto"
+       }
+      }
+     },
+     "venue": {
+      "id": 2395,
+      "name": "Oracle Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 631279,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-15T00:10:00Z",
+     "officialDate": "2020-08-15",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "D",
+      "detailedState": "Postponed",
+      "reason": "Rain"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 118,
+        "name": "Kansas City Royals"
+       },
+       "probablePitcher": {
+        "id": 596001,
+        "fullName": "Jakob Junis"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 142,
+        "name": "Minnesota Twins"
+       },
+       "probablePitcher": {
+        "id": 543606,
+        "fullName": "Jake Odorizzi"
+       }
+      }
+     },
+     "venue": {
+      "id": 3312,
+      "name": "Target Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 7
+    },
+    {
+     "gamePk": 631507,
+     "gameType": "R",
+     "season": "2020",
+     "gameDate": "2020-08-15T00:10:00Z",
+     "officialDate": "2020-08-15",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "D",
+      "detailedState": "Postponed",
+      "reason": "COVID-19"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 138,
+        "name": "St. Louis Cardinals"
+       },
+       "probablePitcher": {
+        "id": 425794,
+        "fullName": "Adam Wainwright"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 145,
+        "name": "Chicago White Sox"
+       }
+      }
+     },
+     "venue": {
+      "id": 4,
+      "name": "Guaranteed Rate Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,696 @@
+{
+ "dates": [
+  {
+   "date": "2026-09-27",
+   "games": [
+    {
+     "gamePk": 822679,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T17:05:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 121,
+        "name": "New York Mets"
+       },
+       "score": 4,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 640455,
+        "fullName": "Sean Manaea"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 120,
+        "name": "Washington Nationals"
+       },
+       "score": 6,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 687792,
+        "fullName": "DJ Herz"
+       }
+      }
+     },
+     "venue": {
+      "id": 3309,
+      "name": "Nationals Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 823408,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T18:30:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 139,
+        "name": "Tampa Bay Rays"
+       },
+       "score": 3,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 607259,
+        "fullName": "Nick Martinez"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 143,
+        "name": "Philadelphia Phillies"
+       },
+       "score": 7,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 554430,
+        "fullName": "Zack Wheeler"
+       }
+      }
+     },
+     "venue": {
+      "id": 2681,
+      "name": "Citizens Bank Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824705,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T19:05:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 112,
+        "name": "Chicago Cubs"
+       },
+       "score": 6,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 684007,
+        "fullName": "Shota Imanaga"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 111,
+        "name": "Boston Red Sox"
+       },
+       "score": 2,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 656557,
+        "fullName": "Tanner Houck"
+       }
+      }
+     },
+     "venue": {
+      "id": 12,
+      "name": "Tropicana Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824948,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T19:05:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 117,
+        "name": "Houston Astros"
+       },
+       "score": 9,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 663567,
+        "fullName": "Peter Lambert"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 133,
+        "name": "Athletics"
+       },
+       "score": 0,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 686751,
+        "fullName": "Seth Johnson"
+       }
+      }
+     },
+     "venue": {
+      "id": 2529,
+      "name": "Sutter Health Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 823164,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T19:05:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 119,
+        "name": "Los Angeles Dodgers"
+       },
+       "score": 5,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 676263,
+        "fullName": "Jack Dreyer"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 137,
+        "name": "San Francisco Giants"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 693313,
+        "fullName": "Carson Seymour"
+       }
+      }
+     },
+     "venue": {
+      "id": 2395,
+      "name": "Oracle Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 822761,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T19:07:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 113,
+        "name": "Cincinnati Reds"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 682227,
+        "fullName": "Brandon Williamson"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 141,
+        "name": "Toronto Blue Jays"
+       },
+       "score": 5,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 453286,
+        "fullName": "Max Scherzer"
+       }
+      }
+     },
+     "venue": {
+      "id": 14,
+      "name": "Rogers Centre"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824055,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T19:10:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 114,
+        "name": "Cleveland Guardians"
+       },
+       "score": 2,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 800048,
+        "fullName": "Parker Messick"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 118,
+        "name": "Kansas City Royals"
+       },
+       "score": 3,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 663738,
+        "fullName": "Daniel Lynch IV"
+       }
+      }
+     },
+     "venue": {
+      "id": 7,
+      "name": "Kauffman Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824217,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T19:10:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 134,
+        "name": "Pittsburgh Pirates"
+       },
+       "score": 4,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 683003,
+        "fullName": "Jared Jones"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 116,
+        "name": "Detroit Tigers"
+       },
+       "score": 2,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 689981,
+        "fullName": "River Ryan"
+       }
+      }
+     },
+     "venue": {
+      "id": 2394,
+      "name": "Comerica Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 823246,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T19:10:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 109,
+        "name": "Arizona Diamondbacks"
+       },
+       "score": 4,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 647336,
+        "fullName": "Michael Soroka"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 135,
+        "name": "San Diego Padres"
+       },
+       "score": 9,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 681190,
+        "fullName": "Randy Vásquez"
+       }
+      }
+     },
+     "venue": {
+      "id": 2680,
+      "name": "Petco Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 823084,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T19:10:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 108,
+        "name": "Los Angeles Angels"
+       },
+       "score": 3,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 579328,
+        "fullName": "Yusei Kikuchi"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 136,
+        "name": "Seattle Mariners"
+       },
+       "score": 7,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 669302,
+        "fullName": "Logan Gilbert"
+       }
+      }
+     },
+     "venue": {
+      "id": 680,
+      "name": "T-Mobile Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 823650,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T19:10:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 140,
+        "name": "Texas Rangers"
+       },
+       "score": 4,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 669022,
+        "fullName": "MacKenzie Gore"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 142,
+        "name": "Minnesota Twins"
+       },
+       "score": 6,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 665152,
+        "fullName": "Dean Kremer"
+       }
+      }
+     },
+     "venue": {
+      "id": 3312,
+      "name": "Target Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 824542,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T19:10:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 115,
+        "name": "Colorado Rockies"
+       },
+       "score": 2,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 607536,
+        "fullName": "Kyle Freeland"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 145,
+        "name": "Chicago White Sox"
+       },
+       "score": 4,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 641743,
+        "fullName": "Anthony Kay"
+       }
+      }
+     },
+     "venue": {
+      "id": 4,
+      "name": "Rate Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 823814,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T19:10:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 144,
+        "name": "Atlanta Braves"
+       },
+       "score": 3,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 702275,
+        "fullName": "JR Ritchie"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 146,
+        "name": "Miami Marlins"
+       },
+       "score": 5,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 676083,
+        "fullName": "Janson Junk"
+       }
+      }
+     },
+     "venue": {
+      "id": 4169,
+      "name": "loanDepot park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 823731,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T19:10:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 138,
+        "name": "St. Louis Cardinals"
+       },
+       "score": 4,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 669467,
+        "fullName": "Andre Pallante"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 158,
+        "name": "Milwaukee Brewers"
+       },
+       "score": 6,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 694819,
+        "fullName": "Jacob Misiorowski"
+       }
+      }
+     },
+     "venue": {
+      "id": 32,
+      "name": "American Family Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 823490,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-09-27T17:05:00Z",
+     "officialDate": "2026-09-27",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "C",
+      "detailedState": "Cancelled",
+      "reason": "Rain"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 110,
+        "name": "Baltimore Orioles"
+       },
+       "probablePitcher": {
+        "id": 669358,
+        "fullName": "Shane Baz"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 147,
+        "name": "New York Yankees"
+       },
+       "probablePitcher": {
+        "id": 695684,
+        "fullName": "Elmer Rodríguez"
+       }
+      }
+     },
+     "venue": {
+      "id": 3313,
+      "name": "Yankee Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    }
+   ]
+  }
+ ]
+}

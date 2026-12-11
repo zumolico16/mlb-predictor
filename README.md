@@ -24,9 +24,20 @@ Todo o código que depende da hora atual recebe um `Clock` (`mlb_predictor.clock
 A fonte de dados MLB (`mlb_predictor.source`) esconde a MLB Stats API atrás de `MlbDataSource`. O transporte (`mlb_predictor.statsapi`) é real (`HttpTransport`, com limite de pedidos e repetições), de gravação ou de replay (respostas gravadas em `tests/fixtures/statsapi`). O armazenamento (`mlb_predictor.store`) são ficheiros Parquet em `data/` (uma pasta por tabela; `games/season=AAAA.parquet`, `teams/all.parquet`), consultados com DuckDB, com escrita idempotente por chave.
 
 ```sh
-uv run mlb-predictor ingest --date 2026-07-04                  # API real -> data/
+uv run mlb-predictor load-history --first 2015 --last 2026     # carga histórica: 1 pedido por época
+uv run mlb-predictor update                                    # atualização diária (de onde o armazenamento parou até hoje, ET)
+uv run mlb-predictor update --now 2026-07-18T04:00:00-04:00    # o mesmo, numa hora simulada
+uv run mlb-predictor ingest --date 2026-07-04                  # um dia (ou --from D --to D)
 uv run mlb-predictor ingest --date 2026-07-04 --replay DIR     # respostas gravadas
 uv run mlb-predictor ingest --date 2026-07-04 --record tests/fixtures/statsapi --data-dir /tmp/x  # grava fixtures
 ```
 
 Só entram jogos da época regular (R) e do pós-época (F, D, L, W); Spring Training (S), exibições (E) e o All-Star Game (A) ficam de fora.
+
+Tabelas: `games` (estado, resultado, estádio, doubleheader, lançadores titulares, `rescheduled_from_date` dos jogos de compensação, `resumed_on` dos jogos suspensos, indicadores `season_2020` e `rules_2023`), `teams`, `players` (por agora só os titulares) e `odds` (definida, vazia). Os dados de 2015 a 2026 estão em `data/`, no repositório.
+
+Notas sobre a API:
+
+- Um jogo adiado fica na data em que foi realmente jogado (`official_date`), com estado Final; os cancelados e (presumivelmente) os adiados ainda sem nova data (`status_code` D / C) ficam com o seu estado e motivo (`status_reason`).
+- Um jogo suspenso fica no dia em que começou (`official_date`, `start_time`), com `resumed_on` = dia em que acabou; ingerir o dia da retoma atualiza o resultado.
+- Os titulares vêm do `probablePitcher` do calendário: antes do jogo são os prováveis; depois do jogo a API mostra quem realmente começou (incluindo openers). Faltam em ~0,1% dos jogos jogados.

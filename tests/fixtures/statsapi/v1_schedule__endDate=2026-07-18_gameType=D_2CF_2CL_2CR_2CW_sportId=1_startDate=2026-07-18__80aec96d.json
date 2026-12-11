@@ -9,6 +9,7 @@
      "season": "2026",
      "gameDate": "2026-07-18T17:10:00Z",
      "officialDate": "2026-07-18",
+     "rescheduledFromDate": "2026-07-17",
      "status": {
       "abstractGameState": "Final",
       "codedGameState": "F",
@@ -21,7 +22,11 @@
         "name": "Pittsburgh Pirates"
        },
        "score": 7,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 683003,
+        "fullName": "Jared Jones"
+       }
       },
       "home": {
        "team": {
@@ -29,7 +34,11 @@
         "name": "Cleveland Guardians"
        },
        "score": 1,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 668909,
+        "fullName": "Gavin Williams"
+       }
       }
      },
      "venue": {
@@ -59,7 +68,11 @@
         "name": "Pittsburgh Pirates"
        },
        "score": 3,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 682254,
+        "fullName": "Mason Montgomery"
+       }
       },
       "home": {
        "team": {
@@ -67,7 +80,11 @@
         "name": "Cleveland Guardians"
        },
        "score": 5,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 671106,
+        "fullName": "Logan Allen"
+       }
       }
      },
      "venue": {
@@ -97,7 +114,11 @@
         "name": "Minnesota Twins"
        },
        "score": 2,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 671737,
+        "fullName": "Taj Bradley"
+       }
       },
       "home": {
        "team": {
@@ -105,7 +126,11 @@
         "name": "Chicago Cubs"
        },
        "score": 6,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 571510,
+        "fullName": "Matthew Boyd"
+       }
       }
      },
      "venue": {
@@ -135,7 +160,11 @@
         "name": "New York Mets"
        },
        "score": 1,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 640455,
+        "fullName": "Sean Manaea"
+       }
       },
       "home": {
        "team": {
@@ -143,7 +172,11 @@
         "name": "Philadelphia Phillies"
        },
        "score": 6,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 666200,
+        "fullName": "Jesús Luzardo"
+       }
       }
      },
      "venue": {
@@ -173,7 +206,11 @@
         "name": "Chicago White Sox"
        },
        "score": 0,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 663436,
+        "fullName": "Davis Martin"
+       }
       },
       "home": {
        "team": {
@@ -181,7 +218,11 @@
         "name": "Toronto Blue Jays"
        },
        "score": 1,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 669456,
+        "fullName": "Shane Bieber"
+       }
       }
      },
      "venue": {
@@ -211,7 +252,11 @@
         "name": "Cincinnati Reds"
        },
        "score": 3,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 695076,
+        "fullName": "Rhett Lowder"
+       }
       },
       "home": {
        "team": {
@@ -219,7 +264,11 @@
         "name": "Colorado Rockies"
        },
        "score": 10,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 608372,
+        "fullName": "Tomoyuki Sugano"
+       }
       }
      },
      "venue": {
@@ -249,7 +298,11 @@
         "name": "Baltimore Orioles"
        },
        "score": 4,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 669432,
+        "fullName": "Trevor Rogers"
+       }
       },
       "home": {
        "team": {
@@ -257,7 +310,11 @@
         "name": "Houston Astros"
        },
        "score": 2,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 681293,
+        "fullName": "Spencer Arrighetti"
+       }
       }
      },
      "venue": {
@@ -287,7 +344,11 @@
         "name": "San Diego Padres"
        },
        "score": 1,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 656288,
+        "fullName": "Griffin Canning"
+       }
       },
       "home": {
        "team": {
@@ -295,7 +356,11 @@
         "name": "Kansas City Royals"
        },
        "score": 6,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 677976,
+        "fullName": "Randy Dobnak"
+       }
       }
      },
      "venue": {
@@ -325,7 +390,11 @@
         "name": "St. Louis Cardinals"
        },
        "score": 3,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 669160,
+        "fullName": "Dustin May"
+       }
       },
       "home": {
        "team": {
@@ -333,7 +402,11 @@
         "name": "Arizona Diamondbacks"
        },
        "score": 5,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 694297,
+        "fullName": "Brandon Pfaadt"
+       }
       }
      },
      "venue": {
@@ -363,7 +436,11 @@
         "name": "Tampa Bay Rays"
        },
        "score": 6,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 693855,
+        "fullName": "Ian Seymour"
+       }
       },
       "home": {
        "team": {
@@ -371,7 +448,11 @@
         "name": "Boston Red Sox"
        },
        "score": 7,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 663776,
+        "fullName": "Patrick Sandoval"
+       }
       }
      },
      "venue": {
@@ -401,7 +482,11 @@
         "name": "Texas Rangers"
        },
        "score": 7,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 669022,
+        "fullName": "MacKenzie Gore"
+       }
       },
       "home": {
        "team": {
@@ -409,7 +494,11 @@
         "name": "Atlanta Braves"
        },
        "score": 6,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 702566,
+        "fullName": "Owen Murphy"
+       }
       }
      },
      "venue": {
@@ -439,7 +528,11 @@
         "name": "Miami Marlins"
        },
        "score": 6,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 676974,
+        "fullName": "Max Meyer"
+       }
       },
       "home": {
        "team": {
@@ -447,7 +540,11 @@
         "name": "Milwaukee Brewers"
        },
        "score": 8,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 675660,
+        "fullName": "Shane Drohan"
+       }
       }
      },
      "venue": {
@@ -477,7 +574,11 @@
         "name": "San Francisco Giants"
        },
        "score": 3,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 657277,
+        "fullName": "Logan Webb"
+       }
       },
       "home": {
        "team": {
@@ -485,7 +586,11 @@
         "name": "Seattle Mariners"
        },
        "score": 4,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 693433,
+        "fullName": "Bryan Woo"
+       }
       }
      },
      "venue": {
@@ -515,7 +620,11 @@
         "name": "Washington Nationals"
        },
        "score": 1,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 641793,
+        "fullName": "Zack Littell"
+       }
       },
       "home": {
        "team": {
@@ -523,7 +632,11 @@
         "name": "Athletics"
        },
        "score": 15,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 669372,
+        "fullName": "J.T. Ginn"
+       }
       }
      },
      "venue": {
@@ -553,7 +666,11 @@
         "name": "Detroit Tigers"
        },
        "score": 7,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 669373,
+        "fullName": "Tarik Skubal"
+       }
       },
       "home": {
        "team": {
@@ -561,7 +678,11 @@
         "name": "Los Angeles Angels"
        },
        "score": 0,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 680570,
+        "fullName": "Grayson Rodriguez"
+       }
       }
      },
      "venue": {
@@ -582,19 +703,28 @@
      "status": {
       "abstractGameState": "Final",
       "codedGameState": "D",
-      "detailedState": "Postponed"
+      "detailedState": "Postponed",
+      "reason": "Inclement Weather"
      },
      "teams": {
       "away": {
        "team": {
         "id": 119,
         "name": "Los Angeles Dodgers"
+       },
+       "probablePitcher": {
+        "id": 686218,
+        "fullName": "Emmet Sheehan"
        }
       },
       "home": {
        "team": {
         "id": 147,
         "name": "New York Yankees"
+       },
+       "probablePitcher": {
+        "id": 677960,
+        "fullName": "Ryan Weathers"
        }
       }
      },

@@ -1,0 +1,55 @@
+{
+ "dates": [
+  {
+   "date": "2026-10-24",
+   "games": [
+    {
+     "gamePk": 849802,
+     "gameType": "W",
+     "season": "2026",
+     "gameDate": "2026-10-25T00:00:00Z",
+     "officialDate": "2026-10-24",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 139,
+        "name": "Tampa Bay Rays"
+       },
+       "score": 4,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 656876,
+        "fullName": "Drew Rasmussen"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 158,
+        "name": "Milwaukee Brewers"
+       },
+       "score": 5,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 701656,
+        "fullName": "Logan Henderson"
+       }
+      }
+     },
+     "venue": {
+      "id": 32,
+      "name": "American Family Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    }
+   ]
+  }
+ ]
+}

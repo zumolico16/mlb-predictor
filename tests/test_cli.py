@@ -16,3 +16,25 @@ def test_ingest_command_loads_a_day_into_the_data_dir(tmp_path, capsys):
     assert exit_code == 0
     assert Store(data).query("SELECT count(*) AS n FROM games") == [{"n": 14}]
     assert "2026-07-17: 14 games" in capsys.readouterr().out
+
+
+def test_ingest_command_loads_a_date_range(tmp_path, capsys):
+    data = tmp_path / "data"
+
+    main(["ingest", "--from", "2026-07-17", "--to", "2026-07-18", "--data-dir", str(data),
+          "--replay", str(FIXTURES)])  # fmt: skip
+
+    assert Store(data).query("SELECT count(*) AS n FROM games") == [{"n": 29}]
+    assert "2026-07-17..2026-07-18: 29 games" in capsys.readouterr().out
+
+
+def test_update_command_runs_the_daily_update_at_a_simulated_time(tmp_path, capsys):
+    data = tmp_path / "data"
+    argv = ["update", "--now", "2026-07-18T04:00:00-04:00", "--data-dir", str(data),
+            "--replay", str(FIXTURES)]  # fmt: skip
+
+    assert main(argv) == 0
+    assert main(argv) == 0
+
+    assert Store(data).query("SELECT count(*) AS n FROM games") == [{"n": 29}]
+    assert "2026-07-17..2026-07-18: 29 games" in capsys.readouterr().out

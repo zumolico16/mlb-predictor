@@ -13,8 +13,8 @@ Only the partitions touched by a write are rewritten (atomically, via a temp
 file), which keeps old seasons' files unchanged in git.
 
 Reads go through `Store.query(sql)`, where every table is a view by name.
-New entities (players, lineups, predictions, odds, ...) are new `Table`s
-added to `TABLES`.
+A table with no files yet reads as empty with its schema. New entities
+(lineups, predictions, ...) are new `Table`s added to `TABLES`.
 """
 
 import os
@@ -50,6 +50,7 @@ GAMES = Table(
             ("status", pa.string()),
             ("status_code", pa.string()),
             ("detailed_state", pa.string()),
+            ("status_reason", pa.string()),
             ("away_team_id", pa.int32()),
             ("home_team_id", pa.int32()),
             ("away_score", pa.int32()),
@@ -61,6 +62,12 @@ GAMES = Table(
             ("game_number", pa.int32()),
             ("day_night", pa.string()),
             ("scheduled_innings", pa.int32()),
+            ("away_starter_id", pa.int64()),
+            ("home_starter_id", pa.int64()),
+            ("rescheduled_from_date", pa.date32()),
+            ("resumed_on", pa.date32()),
+            ("season_2020", pa.bool_()),  # the shortened pandemic season
+            ("rules_2023", pa.bool_()),  # pitch clock, shift ban, bigger bases
         ]
     ),
     key=("game_pk",),
@@ -73,7 +80,31 @@ TEAMS = Table(
     key=("team_id",),
 )
 
-TABLES: tuple[Table, ...] = (GAMES, TEAMS)
+PLAYERS = Table(
+    "players",
+    pa.schema([("player_id", pa.int64()), ("full_name", pa.string())]),
+    key=("player_id",),
+)
+
+# Bookmaker moneyline odds, for comparing predictions with the market later.
+# Defined now so that turning odds collection on needs no migration; nothing
+# writes to it yet. Prices are decimal odds; one row per quote snapshot.
+ODDS = Table(
+    "odds",
+    pa.schema(
+        [
+            ("game_pk", pa.int64()),
+            ("sportsbook", pa.string()),
+            ("market", pa.string()),  # "moneyline"
+            ("captured_at", pa.timestamp("us", tz="UTC")),
+            ("away_price", pa.float64()),
+            ("home_price", pa.float64()),
+        ]
+    ),
+    key=("game_pk", "sportsbook", "market", "captured_at"),
+)
+
+TABLES: tuple[Table, ...] = (GAMES, TEAMS, PLAYERS, ODDS)
 
 
 class Store:

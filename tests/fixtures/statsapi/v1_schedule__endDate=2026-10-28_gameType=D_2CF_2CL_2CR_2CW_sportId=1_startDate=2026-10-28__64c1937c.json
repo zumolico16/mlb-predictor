@@ -21,7 +21,11 @@
         "name": "Milwaukee Brewers"
        },
        "score": 4,
-       "isWinner": true
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 694819,
+        "fullName": "Jacob Misiorowski"
+       }
       },
       "home": {
        "team": {
@@ -29,7 +33,11 @@
         "name": "Tampa Bay Rays"
        },
        "score": 1,
-       "isWinner": false
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 656876,
+        "fullName": "Drew Rasmussen"
+       }
       }
      },
      "venue": {
