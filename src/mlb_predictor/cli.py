@@ -176,7 +176,7 @@ def _parser() -> argparse.ArgumentParser:
     expect_hour = argparse.ArgumentParser(add_help=False)
     expect_hour.add_argument(
         "--expect-et-hour",
-        type=_hours,
+        type=_hours_option,
         metavar="H or H-H",
         help="do nothing unless the New York hour is this one (or in this range)",
     )
@@ -348,7 +348,8 @@ def _model_command(args: argparse.Namespace, store: Store) -> int:
     return 0
 
 
-def _hours(text: str) -> tuple[range, str]:
+def parse_et_hours(text: str) -> range:
+    """The New York hours of an `--expect-et-hour` value: "4" or "11-22"."""
     first, _, last = text.partition("-")
     try:
         hours = range(int(first), int(last or first) + 1)
@@ -357,7 +358,11 @@ def _hours(text: str) -> tuple[range, str]:
         raise argparse.ArgumentTypeError(message) from None
     if not hours or hours.start < 0 or hours.stop > 24:
         raise argparse.ArgumentTypeError(f"hours go from 0 to 23, got {text!r}")
-    return hours, text
+    return hours
+
+
+def _hours_option(text: str) -> tuple[range, str]:
+    return parse_et_hours(text), text
 
 
 def _cadences(text: str) -> list[str]:

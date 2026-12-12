@@ -59,6 +59,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import yaml
 
+from mlb_predictor.cli import parse_et_hours
 from mlb_predictor.clock import ET, to_et
 from mlb_predictor.source import ELIGIBLE_GAME_TYPES
 from mlb_predictor.store import Store
@@ -419,7 +420,7 @@ def verify(rehearsal: Rehearsal, outcomes: Sequence[Outcome], first: date, last:
         if first <= o.event.day <= last:
             guard_days[o.event.workflow][(o.event.day, o.guarded)] += 1
     for workflow, counts in guard_days.items():
-        hours = _hours(plans[workflow].expect_et_hour)
+        hours = parse_et_hours(plans[workflow].expect_et_hour)
         for day in _days(first, last):
             ran, stopped = counts[(day, False)], counts[(day, True)]
             fired = sum(len(fire_times(c, *window(day, day))) for c in plans[workflow].crons) - len(
@@ -576,11 +577,6 @@ def _metrics(made: list[dict], games: dict[int, dict]) -> dict:
                 "accuracy": m.accuracy,
             }
     return out
-
-
-def _hours(text: str) -> range:
-    first, _, last = text.partition("-")
-    return range(int(first), int(last or first) + 1)
 
 
 def _days(first: date, last: date) -> list[date]:

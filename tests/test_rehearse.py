@@ -2,6 +2,7 @@
 played over past days against a store replay, and its checks."""
 
 import importlib.util
+import subprocess
 import sys
 from collections import Counter
 from datetime import UTC, date, datetime
@@ -82,9 +83,10 @@ def test_a_rehearsed_day_predicts_records_results_and_commits_only_real_changes(
     assert runs["lineup.yml"]["guarded"] == 2  # 23:05 ET, first run and its re-run
     assert runs["morning.yml"]["commits"] == 1
     assert all(r["failed runs"] == 0 for r in runs.values())
-    log = rehearsal.repo.joinpath(".git").exists() and rehearse._git(
-        rehearsal.repo, "log", "--format=%s"
-    )
+    log = subprocess.run(
+        ["git", "-C", str(rehearsal.repo), "log", "--format=%s"],
+        capture_output=True, text=True, check=True,
+    ).stdout  # fmt: skip
     assert "data: morning run 2026-07-18T14:05:00+00:00" in log
 
     pages = rehearse.check_app(rehearsal.repo / "data", day)

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from mlb_predictor.cli import _hours
+from mlb_predictor.cli import parse_et_hours
 from mlb_predictor.clock import to_et
 
 WORKFLOWS = Path(__file__).parent.parent / ".github" / "workflows"
@@ -57,7 +57,7 @@ def _guarded_runs(name: str, first: date, last: date) -> dict[date, list[int]]:
     """New York day -> New York hours of the runs that pass the guard, over [first, last]."""
     workflow = _load(name)
     crons = [entry["cron"] for entry in _triggers(workflow)["schedule"]]
-    guard, _ = _hours(_pipeline_job(workflow)["with"]["expect-et-hour"])
+    guard = parse_et_hours(_pipeline_job(workflow)["with"]["expect-et-hour"])
     runs: dict[date, list[int]] = {}
     at = datetime(first.year, first.month, first.day, tzinfo=UTC) - timedelta(days=1)
     while at < datetime(last.year, last.month, last.day, tzinfo=UTC) + timedelta(days=2):
