@@ -2,6 +2,8 @@
 
 Previsão da probabilidade de vitória em jogos da MLB, com app Streamlit. Spec: [`docs/SPEC.md`](docs/SPEC.md).
 
+**App:** https://mlb-predictor-ett8sdec9t89bgxwancwco.streamlit.app/ (Streamlit Community Cloud, ramo `main`, ficheiro `app/streamlit_app.py`, Python 3.12). Até ao Opening Day de 2027 mostra a época de 2026 simulada; os crons ligam-se com a variável `PIPELINE_ENABLED=true` (ver abaixo).
+
 ## Como correr
 
 É preciso ter o [`uv`](https://docs.astral.sh/uv/). O `uv` instala o Python 3.12 (fixado em `.python-version`) se ainda não existir.
