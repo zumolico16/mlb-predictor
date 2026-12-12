@@ -39,6 +39,15 @@ def test_today_shows_the_days_games_with_predictions_and_yesterdays_results(app)
     assert "Falhou" in text
 
 
+def test_every_game_card_links_to_its_detail(app):
+    app.query_params["data"] = "2026-07-18"
+    app.run()
+
+    links = [link for link in app.get("page_link") if link.label == "Detalhe do jogo"]
+    assert len(links) == 15
+    assert "jogo=824414" in str(links[0].proto)
+
+
 def test_today_flags_a_cancelled_game(app):
     app.query_params["data"] = "2026-09-27"
     app.run()
