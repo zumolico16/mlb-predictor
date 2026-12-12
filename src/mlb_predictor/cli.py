@@ -12,6 +12,8 @@
     mlb-predictor run --mode morning [--now 2026-07-18T10:00:00-04:00] [--expect-et-hour 10]
     mlb-predictor run --mode lineup --expect-et-hour 11-22
     mlb-predictor features --first 2015 [--last 2026]
+    mlb-predictor backtest-cadence --model lightgbm --from 2018 --to 2026 \
+        --cadences season,monthly,weekly [--param ...]
 
 All take `--data-dir` (default `data/`). `--replay DIR` reads recorded API
 answers instead of the network; `--record DIR` talks to the live API and saves
@@ -21,6 +23,12 @@ made). `update --now` simulates the run at that instant (default: real time).
 report; `train` fits a model on every stored season (up to `--through`),
 records the last season's walk-forward metrics and saves the version. Both
 take `--now` for the timestamps.
+
+`backtest-cadence` runs one walk-forward per retrain cadence (refitting at
+each daily/weekly/monthly/season boundary, see `evaluation.CADENCES`), saves
+each report and prints the cadence chosen from every stored cadence report
+of that model config (`evaluation.choose_cadence`), so cadences run over
+different season ranges (daily is slow) are compared on their common games.
 
 `features` computes the feature vectors of every stored game of the seasons
 (at its reference time, lineups included) into the `features` table.
@@ -44,7 +52,14 @@ from datetime import date, datetime
 from pathlib import Path
 
 from mlb_predictor.clock import Clock, FixedClock, SystemClock, to_et
-from mlb_predictor.evaluation import EvaluationReport, save_report, walk_forward
+from mlb_predictor.evaluation import (
+    CADENCES,
+    EvaluationReport,
+    cadence_reports,
+    choose_cadence,
+    save_report,
+    walk_forward,
+)
 from mlb_predictor.features import build_features
 from mlb_predictor.ingest import (
     games_missing_stats,
@@ -64,7 +79,7 @@ from mlb_predictor.store import DEFAULT_DATA_DIR, Store
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     store = Store(args.data_dir)
-    if args.command in ("evaluate", "train"):
+    if args.command in ("evaluate", "train", "backtest-cadence"):
         return _model_command(args, store)
     if args.command == "features":
         last = args.last or max(r["season"] for r in store.query("SELECT season FROM games"))
@@ -159,6 +174,12 @@ def _parser() -> argparse.ArgumentParser:
     )
     evaluate.add_argument("--from", dest="first", type=int, required=True, help="first test season")
     evaluate.add_argument("--to", dest="last", type=int, required=True, help="last test season")
+    cadence = commands.add_parser(
+        "backtest-cadence", parents=[modelling], help="compare retrain cadences, reports saved"
+    )
+    cadence.add_argument("--from", dest="first", type=int, required=True, help="first test season")
+    cadence.add_argument("--to", dest="last", type=int, required=True, help="last test season")
+    cadence.add_argument("--cadences", type=_cadences, default=list(CADENCES), metavar="A,B")
     training = commands.add_parser("train", parents=[modelling], help="train and save a version")
     training.add_argument("--through", type=int, help="last training season (default: all)")
     stats = commands.add_parser(
@@ -193,6 +214,18 @@ def _model_command(args: argparse.Namespace, store: Store) -> int:
         print(f"report {report.report_id} saved in {args.data_dir}")
         return 0
 
+    if args.command == "backtest-cadence":
+        for cadence in args.cadences:
+            report = walk_forward(
+                games, lambda: make_model(args.model, params, store=store),
+                args.first, args.last, clock, cadence=cadence,
+            )  # fmt: skip
+            save_report(store, report)
+            print(f"{cadence}: report {report.report_id} saved in {args.data_dir}")
+        reports = cadence_reports(store, report.model_kind, report.params)
+        _print_cadences(reports)
+        return 0
+
     last = max(g.season for g in games)
     check = walk_forward(
         games, lambda: make_model(args.model, params, store=store), last, last, clock
@@ -225,6 +258,14 @@ def _hours(text: str) -> tuple[range, str]:
     return hours, text
 
 
+def _cadences(text: str) -> list[str]:
+    names = [name.strip() for name in text.split(",") if name.strip()]
+    unknown = [name for name in names if name not in CADENCES]
+    if unknown or not names:
+        raise argparse.ArgumentTypeError(f"cadences are {', '.join(CADENCES)}, got {text!r}")
+    return names
+
+
 def _param(text: str) -> tuple[str, float]:
     name, sep, value = text.partition("=")
     if not sep:
@@ -238,6 +279,26 @@ def _print_report(report: EvaluationReport) -> None:
     for s in report.seasons:
         m = s.metrics
         print(f"{s.season}  {m.n_games:5d}  {m.log_loss:.4f}    {m.brier:.4f}  {m.accuracy:.4f}")
+
+
+def _print_cadences(reports: list[EvaluationReport]) -> None:
+    print("cadence  season  games  log-loss  brier   accuracy  ece")
+    for report in sorted(reports, key=lambda r: list(CADENCES).index(r.cadence), reverse=True):
+        for s in report.seasons:
+            m = s.metrics
+            ece = sum(b.n_games * abs(b.mean_predicted - b.observed) for b in m.calibration)
+            print(
+                f"{report.cadence:8} {s.season}  {m.n_games:5d}  {m.log_loss:.4f}    "
+                f"{m.brier:.4f}  {m.accuracy:.4f}    {ece / m.n_games:.4f}"
+            )
+    choice = choose_cadence(reports)
+    for c in choice.comparisons:
+        verdict = "measurable" if c.measurable else "not measurable"
+        print(
+            f"{c.cadence} vs {c.against}: log-loss gain {c.log_loss_gain:+.5f} per game "
+            f"(se {c.standard_error:.5f}, {c.n_games} games): {verdict}"
+        )
+    print(f"chosen cadence: {choice.cadence}")
 
 
 def _transport(args: argparse.Namespace) -> Transport:

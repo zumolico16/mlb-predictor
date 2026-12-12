@@ -149,3 +149,21 @@ def test_run_command_expected_hours_can_be_a_range(tmp_path, capsys):
     argv[3:5] = ["--expect-et-hour", "3-4"]
     assert main(argv) == 0
     assert "2026-07-17 night: results of 14 games recorded" in capsys.readouterr().out
+
+
+def test_backtest_cadence_command_saves_a_report_per_cadence_and_picks_one(tmp_path, capsys):
+    data = tmp_path / "data"
+    _ingest_two_seasons(data)
+
+    argv = ["backtest-cadence", "--model", "elo", "--from", "2026", "--to", "2026",
+            "--cadences", "season,weekly", "--data-dir", str(data),
+            "--now", "2026-12-11T12:00:00+00:00"]  # fmt: skip
+    assert main(argv) == 0
+
+    rows = Store(data).query("SELECT report_id FROM evaluation_reports ORDER BY report_id")
+    ids = [r["report_id"] for r in rows]
+    assert len(ids) == 2
+    assert ids[1] == ids[0] + "-weekly"
+    out = capsys.readouterr().out
+    assert "weekly" in out
+    assert "chosen cadence: season" in out  # Elo learns online: retraining adds nothing
