@@ -60,6 +60,9 @@ def _game(card: GameCard, tz: ZoneInfo) -> None:
         away, prob, home = st.columns([5, 4, 5])
         away.markdown(_team(card, "away"))
         home.markdown(_team(card, "home"))
+        home.page_link(
+            "pages/detalhe.py", label="Detalhe do jogo", query_params={"jogo": card.game_pk}
+        )
         if card.postponed or card.cancelled:
             prob.markdown(f":red[**{'Adiado' if card.postponed else 'Cancelado'}**]")
             prob.caption("Sem previsão válida para este jogo.")
