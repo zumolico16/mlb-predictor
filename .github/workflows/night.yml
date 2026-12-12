@@ -1,0 +1,48 @@
+name: Night results
+# Yesterday's results and box scores (04:00 ET).
+#
+# The cron is in UTC and fires at both possible offsets of New York time
+# (04:05 ET: 08:05 UTC in summer (EDT), 09:05 UTC in winter (EST)).
+# `--expect-et-hour 4` makes the run that falls outside the intended ET hour exit
+# at once, without touching anything.
+#
+# Scheduled runs are OFF until the repository variable PIPELINE_ENABLED is "true"
+# (Settings > Secrets and variables > Actions > Variables); see the README.
+# Until then GitHub still lists the scheduled runs, as skipped.
+
+on:
+  schedule:
+    - cron: "5 8,9 * * *"
+  workflow_dispatch:
+    inputs:
+      now:
+        description: "Simulated instant, ISO 8601 (e.g. 2026-07-18T10:00:00-04:00); empty = real time"
+        type: string
+        default: ""
+      dry_run:
+        description: "Dry run: show the data changes, commit nothing"
+        type: boolean
+        default: true
+      check_hour:
+        description: "Apply the ET hour guard as the scheduled run does (untick to run at any hour)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+# One pipeline run at a time across the three workflows: they all commit to data/.
+concurrency:
+  group: pipeline-data
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    if: github.event_name != 'schedule' || vars.PIPELINE_ENABLED == 'true'
+    uses: ./.github/workflows/pipeline.yml
+    with:
+      mode: night
+      expect-et-hour: "4"
+      check-hour: ${{ github.event_name == 'schedule' || inputs.check_hour == true }}
+      now: ${{ inputs.now }}
+      dry-run: ${{ inputs.dry_run == true }}
