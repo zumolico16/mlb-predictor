@@ -16,7 +16,7 @@ from mlb_predictor.clock import ET, FixedClock
 from mlb_predictor.elo import Elo
 from mlb_predictor.evaluation import reference_time, walk_forward
 from mlb_predictor.features import build_features
-from mlb_predictor.lightgbm_model import LightGbm
+from mlb_predictor.lightgbm_model import MODEL_FEATURES, LightGbm
 from mlb_predictor.model import History, load_games
 from mlb_predictor.registry import latest_model, load_model, make_model, save_model, train
 from mlb_predictor.store import GAMES, Store
@@ -149,3 +149,43 @@ def test_the_final_calibration_is_platt_or_isotonic(store):
     model.fit(History(g for g in load_games(store) if g.season < 2026))
 
     assert model.calibration in ("platt", "isotonic")
+
+
+def test_explanations_add_up_to_the_prediction_in_log_odds(store):
+    games = load_games(store)
+    model = LightGbm(store, **SMALL)
+    model.fit(History(g for g in games if g.season < 2026))
+    day = [g for g in games if g.official_date == date(2026, 6, 1)]
+    history = History(games).until(reference_time(day[0]))
+
+    explanations = model.explain(day, history)
+    p_home = model.predict(day, history)
+
+    assert len(explanations) == len(day)
+    for explanation in explanations:
+        names = [name for name, _ in explanation.contributions]
+        sizes = [abs(value) for _, value in explanation.contributions]
+        assert "elo_home_prob" in names  # Elo's baseline, the trees' starting point
+        assert set(names) <= set(MODEL_FEATURES)
+        assert sizes == sorted(sizes, reverse=True)
+    # The calibration is monotone: more log-odds, more P(home win).
+    log_odds = [e.log_odds for e in explanations]
+    ranked = [p for _, p in sorted(zip(log_odds, p_home, strict=True))]
+    assert ranked == sorted(ranked)
+    assert len(set(log_odds)) > 1
+
+
+def test_lineup_predictions_accept_the_lineup_flag(store):
+    games = load_games(store)
+    model = LightGbm(store, **SMALL)
+    model.fit(History(g for g in games if g.season < 2026))
+    day = [g for g in games if g.official_date == date(2026, 6, 1)]
+    history = History(games).until(reference_time(day[0]))
+
+    morning = model.predict(day, history)
+    final = model.predict(day, history, with_lineups=True)
+
+    # The league has no lineups: the lineup-aware booster sees them missing.
+    assert final == pytest.approx(morning, abs=0.05)
+    restored = LightGbm.load(model.params(), model.dump_state(), store)
+    assert restored.predict(day, history, with_lineups=True) == final

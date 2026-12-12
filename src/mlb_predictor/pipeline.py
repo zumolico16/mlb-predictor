@@ -33,6 +33,11 @@ Rules shared by all modes:
   there is nothing to do either.
 - *Append-only*: a prediction, once written, is never rewritten; re-running a
   mode only fills in the games still missing one (key: game_pk + kind).
+- *Explained*: every prediction records the model version that made it
+  and, for models that can `explain` themselves (LightGBM), its `TOP_SHAP`
+  largest SHAP values, biggest |value| first, in log-odds of a home win
+  (`lightgbm_model.Explanation`; with the Elo offset, Elo's own part is the
+  `elo_home_prob` entry). Elo predictions have none (top_shap NULL).
 - *Failure isolation*: a game that fails is logged and reported in the
   `RunResult`; the other games are still predicted and written.
 
@@ -57,6 +62,9 @@ from mlb_predictor.source import Game, MlbDataSource
 from mlb_predictor.store import PREDICTIONS, Store
 
 log = logging.getLogger(__name__)
+
+# SHAP values kept per prediction: the largest by absolute value.
+TOP_SHAP = 8
 
 # Games that will not be played on their listed day: postponed, cancelled.
 NOT_PLAYED = frozenset({"D", "C"})
@@ -147,12 +155,12 @@ def _predict_today(
     rows, failed = [], []
     for game in todo:
         try:
-            p_home = _predict(version.model, game, history, with_lineups=kind == "final")
+            p_home, top_shap = _predict(version.model, game, history, with_lineups=kind == "final")
         except Exception:
             log.exception("%s prediction of game %s failed", kind, game.game_pk)
             failed.append(game.game_pk)
             continue
-        rows.append(_prediction_row(game, kind, now, version, p_home))
+        rows.append(_prediction_row(game, kind, now, version, p_home, top_shap))
     store.upsert(PREDICTIONS, rows)
     return RunResult(
         mode,
@@ -166,16 +174,23 @@ def _predict_today(
 
 def _predict(
     win_model: model.WinModel, game: Game, history: model.History, *, with_lineups: bool
-) -> float:
-    """P(home win) of one game. A model whose `predict` takes a `with_lineups`
-    keyword (feature-based models) is told whether the confirmed lineups,
-    stored with the game, may be used; Elo ignores lineups."""
+) -> tuple[float, list[dict] | None]:
+    """P(home win) of one game, and its `TOP_SHAP` largest SHAP values for a
+    model that can `explain` its predictions (LightGBM; None for Elo). A model
+    whose `predict` takes a `with_lineups` keyword (feature-based models) is
+    told whether the confirmed lineups, stored with the game, may be used;
+    Elo ignores lineups."""
     games = [_model_game(game)]
+    kwargs = {}
     if "with_lineups" in inspect.signature(win_model.predict).parameters:
-        (p_home,) = win_model.predict(games, history, with_lineups=with_lineups)  # type: ignore[call-arg]
-    else:
-        (p_home,) = win_model.predict(games, history)
-    return p_home
+        kwargs["with_lineups"] = with_lineups
+    (p_home,) = win_model.predict(games, history, **kwargs)
+    explain = getattr(win_model, "explain", None)
+    if explain is None:
+        return p_home, None
+    (explanation,) = explain(games, history, **kwargs)
+    top = explanation.contributions[:TOP_SHAP]
+    return p_home, [{"feature": name, "value": value} for name, value in top]
 
 
 def night(
@@ -257,7 +272,12 @@ def _model_game(game: Game) -> model.Game:
 
 
 def _prediction_row(
-    game: Game, kind: str, made_at: datetime, version: ModelVersion, p_home: float
+    game: Game,
+    kind: str,
+    made_at: datetime,
+    version: ModelVersion,
+    p_home: float,
+    top_shap: list[dict] | None,
 ) -> dict:
     away, home = game.away_starter, game.home_starter
     return {
@@ -272,5 +292,5 @@ def _prediction_row(
         "away_pitcher_id": away.player_id if away else None,
         "home_pitcher_id": home.player_id if home else None,
         "low_confidence": away is None or home is None,
-        "top_shap": None,
+        "top_shap": top_shap,
     }

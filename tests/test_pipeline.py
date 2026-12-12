@@ -9,6 +9,7 @@ December 2026, probable starters all TBD. 2026-12-11, 2027-01-15: off-season.
 """
 
 import copy
+import random
 from dataclasses import replace
 from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
@@ -18,12 +19,13 @@ import pytest
 from mlb_predictor.clock import ET, FixedClock
 from mlb_predictor.elo import Elo
 from mlb_predictor.ingest import ingest_range
+from mlb_predictor.lightgbm_model import FINAL_FEATURES, LightGbm
 from mlb_predictor.model import History, load_games
 from mlb_predictor.pipeline import NoActiveModel, predictions_with_results, run
 from mlb_predictor.registry import active_model, save_model, train
 from mlb_predictor.source import StatsApiSource
 from mlb_predictor.statsapi import ReplayTransport
-from mlb_predictor.store import Store
+from mlb_predictor.store import GAMES, Store
 
 FIXTURES = Path(__file__).parent / "fixtures" / "statsapi"
 
@@ -136,6 +138,78 @@ def test_cancelled_games_get_no_prediction(source, store):
     assert len(predicted) == 14
     assert 823490 not in predicted  # rained out, coded C
     assert 823490 in result.skipped
+
+
+# --- LightGBM versions: predictions explained by their top SHAP values ---
+
+
+def _with_lightgbm_trained_on_a_past_season(store, source, trained_at):
+    """Ingest 2026-07-17, add a synthetic 2025 season between the same
+    teams (results only, the stronger team usually winning) and save a
+    LightGBM version trained on what was known at `trained_at`."""
+    ingest_range(date(2026, 7, 17), date(2026, 7, 17), source, store)
+    teams = sorted({t for g in load_games(store) for t in (g.home_team_id, g.away_team_id)})
+    rng = random.Random(7)
+    strength = {t: rng.random() for t in teams}
+    rows = []
+    for i in range(120):
+        day = date(2025, 4, 1) + timedelta(days=i)
+        order = rng.sample(teams, len(teams))
+        for home, away in zip(order[::2], order[1::2], strict=True):
+            home_win = rng.random() < 0.54 + 0.4 * (strength[home] - strength[away])
+            rows.append(
+                {
+                    "game_pk": 9_000_000 + len(rows),
+                    "season": 2025,
+                    "game_type": "R",
+                    "official_date": day,
+                    "start_time": datetime.combine(day, time(19, 5), ET),
+                    "status": "Final",
+                    "status_code": "F",
+                    "away_team_id": away,
+                    "home_team_id": home,
+                    "home_score": 5 if home_win else 2,
+                    "away_score": 2 if home_win else 5,
+                    "home_win": home_win,
+                    "venue_id": home,
+                    "day_night": "night",
+                }
+            )
+    store.upsert(GAMES, rows)
+    model = LightGbm(store, min_data_in_leaf=20, max_rounds=60)
+    version = train(model, History(load_games(store)).until(trained_at), FixedClock(trained_at))
+    save_model(store, version)
+    return version
+
+
+def _assert_explained(prediction, version):
+    shap = prediction["top_shap"]
+    assert prediction["model_version"] == version.version
+    assert 0 < len(shap) <= 8
+    assert {s["feature"] for s in shap} <= set(FINAL_FEATURES)
+    sizes = [abs(s["value"]) for s in shap]
+    assert sizes == sorted(sizes, reverse=True)
+    assert sizes[0] > 0
+
+
+def test_a_lightgbm_version_records_its_version_and_top_shap_values(source, store):
+    _with_elo_trained_on(  # an older Elo version: not the active one any more
+        store, source, date(2026, 7, 17), date(2026, 7, 17), datetime(2026, 7, 18, 4, tzinfo=ET)
+    )
+    lgbm = _with_lightgbm_trained_on_a_past_season(
+        store, source, datetime(2026, 7, 18, 5, tzinfo=ET)
+    )
+
+    run("morning", _morning(date(2026, 7, 18)), source, store)
+    run("lineup", _at(14), StatsApiSource(_BeforeTheGames(AT_2PM, started={824414})), store)
+
+    predictions = _predictions(store)
+    assert len(predictions) == 16  # 15 mornings, 1 final
+    for prediction in predictions.values():
+        _assert_explained(prediction, lgbm)  # the active version: the latest trained
+    morning, final = predictions[(824657, "morning")], predictions[(824657, "final")]
+    assert any(s["feature"] == "elo_home_prob" for s in morning["top_shap"])
+    assert 0.0 < final["p_home"] < 1.0
 
 
 def test_tbd_starters_give_low_confidence_predictions(source, store):
