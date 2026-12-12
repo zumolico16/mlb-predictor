@@ -15,7 +15,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 st.set_page_config(page_title="MLB Predictor", page_icon="⚾", layout="wide")
 
-PAGES = Path(__file__).parent / "pages"
+# Not "pages/": Streamlit auto-discovers a pages/ directory beside the entry script
+# (its legacy multipage mode), and a fresh server opened at /historico would then
+# show the file names in the sidebar and skip this script's layout.
+PAGES = Path(__file__).parent / "views"
 navigation = st.navigation(
     [
         st.Page(PAGES / "hoje.py", title="Hoje", default=True),

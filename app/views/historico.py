@@ -378,7 +378,7 @@ st.title("Histórico")
 all_rows = _load(str(store().data_dir))
 if not all_rows:
     st.info("Ainda não há previsões guardadas.")
-    st.page_link("pages/hoje.py", label="Voltar a Hoje")
+    st.page_link("views/hoje.py", label="Voltar a Hoje")
     st.stop()
 
 seasons = sorted({r.official_date.year for r in all_rows})

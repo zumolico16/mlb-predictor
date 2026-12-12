@@ -342,7 +342,7 @@ if game is not None:
     if game.shown is not None:
         st.caption(f"Versão do modelo da previsão mostrada: `{game.shown.model_version}`.")
 st.page_link(
-    "pages/hoje.py",
+    "views/hoje.py",
     label="Voltar a Hoje",
     query_params={"data": str(game.official_date)} if game else None,
 )

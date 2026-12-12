@@ -61,7 +61,7 @@ def _game(card: GameCard, tz: ZoneInfo) -> None:
         away.markdown(_team(card, "away"))
         home.markdown(_team(card, "home"))
         home.page_link(
-            "pages/detalhe.py", label="Detalhe do jogo", query_params={"jogo": card.game_pk}
+            "views/detalhe.py", label="Detalhe do jogo", query_params={"jogo": card.game_pk}
         )
         if card.postponed or card.cancelled:
             prob.markdown(f":red[**{'Adiado' if card.postponed else 'Cancelado'}**]")
@@ -136,8 +136,8 @@ if not state.in_season:
     )
     st.info(f"Fora da época: não há jogos da MLB. {opening}")
     st.markdown("Entretanto, veja como o modelo se portou:")
-    st.page_link("pages/historico.py", label="Histórico")
-    st.page_link("pages/modelo.py", label="Modelo")
+    st.page_link("views/historico.py", label="Histórico")
+    st.page_link("views/modelo.py", label="Modelo")
 else:
     if day.year in SIMULATED_SEASONS:
         st.info(

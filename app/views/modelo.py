@@ -38,6 +38,8 @@ def _series_scale() -> alt.Scale:
 
 
 def _seasons_range(seasons: list[int]) -> str:
+    if not seasons:  # a version trained before any result was known
+        return DASH
     return f"{min(seasons)}{DASH}{max(seasons)}" if len(seasons) > 1 else str(seasons[0])
 
 

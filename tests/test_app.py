@@ -78,14 +78,14 @@ def test_off_season_shows_the_next_opening_day_and_links_to_history_and_model(ap
 @pytest.mark.parametrize("page", ["detalhe.py", "historico.py", "modelo.py"])
 def test_the_other_pages_render(app, page):
     app.run()
-    app.switch_page(f"pages/{page}").run()
+    app.switch_page(f"views/{page}").run()
 
     assert not app.exception
 
 
 def _history(app):
     app.run()
-    app.switch_page("pages/historico.py").run()
+    app.switch_page("views/historico.py").run()
     assert not app.exception
     return app
 

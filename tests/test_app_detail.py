@@ -195,7 +195,7 @@ def _text(at):
 def test_the_detail_page_shows_a_game_chosen_by_link(app):
     app.query_params["jogo"] = str(TWINS_CUBS)
     app.run()
-    app.switch_page("pages/detalhe.py").run()
+    app.switch_page("views/detalhe.py").run()
 
     assert not app.exception
     text = _text(app)
@@ -213,7 +213,7 @@ def test_the_detail_page_shows_a_game_chosen_by_link(app):
 def test_without_a_game_the_page_offers_the_days_games(app):
     app.query_params["data"] = "2026-07-18"
     app.run()
-    app.switch_page("pages/detalhe.py").run()
+    app.switch_page("views/detalhe.py").run()
 
     assert not app.exception
     picker = app.selectbox(key="jogo")

@@ -98,4 +98,4 @@ Resultado em `data/` (LightGBM, retreino semanal: 32 versões): 207 dias, 2469 j
 uv run streamlit run app/streamlit_app.py      # http://localhost:8501 ; ?data=2026-07-18 mostra um dia de 2026
 ```
 
-A app (`app/`, páginas em `app/pages/`) só lê o armazenamento (`data/`, ou `MLB_PREDICTOR_DATA_DIR`) através de `mlb_predictor.app_data`; nunca calcula previsões. Página Hoje: jogos do dia (ET), probabilidades, titulares, previsão da manhã ou final, hora no fuso escolhido (por defeito Europe/Lisbon), baixa confiança, adiados/cancelados, resultados de ontem com acerto, e fora da época a data de abertura da próxima época.
+A app (`app/`, páginas em `app/views/`) só lê o armazenamento (`data/`, ou `MLB_PREDICTOR_DATA_DIR`) através de `mlb_predictor.app_data`; nunca calcula previsões. Página Hoje: jogos do dia (ET), probabilidades, titulares, previsão da manhã ou final, hora no fuso escolhido (por defeito Europe/Lisbon), baixa confiança, adiados/cancelados, resultados de ontem com acerto, e fora da época a data de abertura da próxima época.

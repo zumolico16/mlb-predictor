@@ -204,7 +204,7 @@ def _page(data_dir, monkeypatch):
     monkeypatch.setenv("MLB_PREDICTOR_DATA_DIR", str(data_dir))
     app = AppTest.from_file(str(APP), default_timeout=30)
     app.run()
-    app.switch_page("pages/modelo.py").run()
+    app.switch_page("views/modelo.py").run()
     assert not app.exception
     parts = [*app.markdown, *app.caption, *app.info, *app.warning, *app.success, *app.title,
              *app.subheader, *app.metric]  # fmt: skip
