@@ -235,6 +235,23 @@ EVALUATION_REPORTS = Table(
     key=("report_id", "season"),
 )
 
+# Every scored game's prediction in a walk-forward report (in prediction order).
+EVALUATION_PREDICTIONS = Table(
+    "evaluation_predictions",
+    pa.schema(
+        [
+            ("report_id", pa.string()),
+            ("season", pa.int32()),
+            ("game_pk", pa.int64()),
+            ("prediction_index", pa.int32()),  # order within the season
+            ("p_home", pa.float64()),
+            ("home_win", pa.bool_()),
+        ]
+    ),
+    key=("report_id", "game_pk"),
+    partition_by="season",
+)
+
 # Predictions, append-only (see `pipeline`): one "morning" and at most one
 # "final" prediction per game, never rewritten once made. Results are joined
 # later through game_pk.
@@ -290,6 +307,7 @@ TABLES: tuple[Table, ...] = (
     ODDS,
     MODELS,
     EVALUATION_REPORTS,
+    EVALUATION_PREDICTIONS,
     PREDICTIONS,
     FEATURES,
 )

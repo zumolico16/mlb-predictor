@@ -10,7 +10,9 @@ ignores them. Only games with a result (no ties, no cancellations) are
 scored. Regular season and postseason are both included.
 
 Reports are idempotent in the store: the id is derived from the model kind,
-its params and the season range, so re-running replaces the old report.
+its params and the season range, so re-running replaces the old report. The
+report keeps every scored game's prediction too (`SeasonReport.predictions`,
+stored in `evaluation_predictions`), e.g. for a backtest view of a season.
 """
 
 import hashlib
@@ -24,9 +26,16 @@ from typing import Any
 from mlb_predictor.clock import ET, Clock
 from mlb_predictor.metrics import CalibrationBin, Metrics, score
 from mlb_predictor.model import Game, History, WinModel
-from mlb_predictor.store import EVALUATION_REPORTS, Store
+from mlb_predictor.store import EVALUATION_PREDICTIONS, EVALUATION_REPORTS, Store
 
 MORNING = time(10, 0)  # ET
+
+
+@dataclass(frozen=True)
+class GamePrediction:
+    game_pk: int
+    p_home: float
+    home_win: bool
 
 
 @dataclass(frozen=True)
@@ -34,6 +43,7 @@ class SeasonReport:
     season: int
     training_seasons: list[int]
     metrics: Metrics
+    predictions: tuple[GamePrediction, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -77,11 +87,16 @@ def walk_forward(
         for as_of, batch in groupby(to_score, key=reference_time):
             batch_games = list(batch)
             probabilities += model.predict(batch_games, everything.until(as_of))
+        outcomes = [bool(g.home_win) for g in to_score]
         seasons.append(
             SeasonReport(
                 season=season,
                 training_seasons=sorted({g.season for g in training.games}),
-                metrics=score(probabilities, [bool(g.home_win) for g in to_score]),
+                metrics=score(probabilities, outcomes),
+                predictions=tuple(
+                    GamePrediction(g.game_pk, float(p), won)
+                    for g, p, won in zip(to_score, probabilities, outcomes, strict=True)
+                ),
             )
         )
     if kind is None or params is None:
@@ -119,6 +134,21 @@ def save_report(store: Store, report: EvaluationReport) -> None:
             for s in report.seasons
         ],
     )
+    store.upsert(
+        EVALUATION_PREDICTIONS,
+        [
+            {
+                "report_id": report.report_id,
+                "season": s.season,
+                "game_pk": p.game_pk,
+                "prediction_index": i,
+                "p_home": p.p_home,
+                "home_win": p.home_win,
+            }
+            for s in report.seasons
+            for i, p in enumerate(s.predictions)
+        ],
+    )
 
 
 def load_report(store: Store, report_id: str) -> EvaluationReport:
@@ -128,6 +158,15 @@ def load_report(store: Store, report_id: str) -> EvaluationReport:
     if not rows:
         raise KeyError(f"no evaluation report {report_id!r}")
     head = rows[0]
+    predictions: dict[int, list[GamePrediction]] = {}
+    for row in store.query(
+        "SELECT season, game_pk, p_home, home_win FROM evaluation_predictions "
+        "WHERE report_id = ? ORDER BY prediction_index",
+        [report_id],
+    ):
+        predictions.setdefault(row["season"], []).append(
+            GamePrediction(row["game_pk"], row["p_home"], row["home_win"])
+        )
     return EvaluationReport(
         report_id=report_id,
         created_at=head["created_at"],
@@ -146,6 +185,7 @@ def load_report(store: Store, report_id: str) -> EvaluationReport:
                     accuracy=row["accuracy"],
                     calibration=[CalibrationBin(**b) for b in row["calibration"]],
                 ),
+                predictions=tuple(predictions.get(row["season"], ())),
             )
             for row in rows
         ],
