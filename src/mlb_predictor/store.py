@@ -28,6 +28,8 @@ import duckdb
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from mlb_predictor.feature_catalog import FEATURE_NAMES
+
 DEFAULT_DATA_DIR = Path("data")
 
 
@@ -262,6 +264,22 @@ PREDICTIONS = Table(
     partition_by="season",
 )
 
+# Computed feature vectors (see `features` and `feature_catalog`): one row per
+# game, reference time and lineup choice. Features are float32 but `season`.
+FEATURES = Table(
+    "features",
+    pa.schema(
+        [
+            ("game_pk", pa.int64()),
+            ("as_of", pa.timestamp("us", tz="UTC")),
+            ("with_lineups", pa.bool_()),
+            *[(n, pa.int32() if n == "season" else pa.float32()) for n in FEATURE_NAMES],
+        ]
+    ),
+    key=("game_pk", "as_of", "with_lineups"),
+    partition_by="season",
+)
+
 TABLES: tuple[Table, ...] = (
     GAMES,
     TEAMS,
@@ -273,6 +291,7 @@ TABLES: tuple[Table, ...] = (
     MODELS,
     EVALUATION_REPORTS,
     PREDICTIONS,
+    FEATURES,
 )
 
 
@@ -297,6 +316,10 @@ class Store:
             result = con.execute(sql, params or [])
             columns = [d[0] for d in result.description]
             return [dict(zip(columns, row, strict=True)) for row in result.fetchall()]
+
+    def connect(self) -> duckdb.DuckDBPyConnection:
+        """A DuckDB connection with every table as a view (close it after use)."""
+        return self._connect()
 
     def _connect(self) -> duckdb.DuckDBPyConnection:
         con = duckdb.connect()

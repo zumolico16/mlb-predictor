@@ -9,6 +9,7 @@
     mlb-predictor stats --from 2026-07-01 --to 2026-07-04 [--workers 4]
     mlb-predictor stats --first 2015 --last 2026 --workers 4 --min-interval 0.15
     mlb-predictor run --mode morning [--now 2026-07-18T10:00:00-04:00]
+    mlb-predictor features --first 2015 [--last 2026]
 
 All take `--data-dir` (default `data/`). `--replay DIR` reads recorded API
 answers instead of the network; `--record DIR` talks to the live API and saves
@@ -18,6 +19,9 @@ made). `update --now` simulates the run at that instant (default: real time).
 report; `train` fits a model on every stored season (up to `--through`),
 records the last season's walk-forward metrics and saves the version. Both
 take `--now` for the timestamps.
+
+`features` computes the feature vectors of every stored game of the seasons
+(at its reference time, lineups included) into the `features` table.
 
 `stats` loads the boxscores (pitcher appearances, batter lines) of the stored
 games that are over and not loaded yet: ingest the games first. It is
@@ -35,6 +39,7 @@ from pathlib import Path
 
 from mlb_predictor.clock import Clock, FixedClock, SystemClock
 from mlb_predictor.evaluation import EvaluationReport, save_report, walk_forward
+from mlb_predictor.features import build_features
 from mlb_predictor.ingest import (
     games_missing_stats,
     ingest_game_stats,
@@ -55,6 +60,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     store = Store(args.data_dir)
     if args.command in ("evaluate", "train"):
         return _model_command(args, store)
+    if args.command == "features":
+        last = args.last or max(r["season"] for r in store.query("SELECT season FROM games"))
+        count = build_features(store, args.first, last)
+        print(f"{args.first}-{last}: features of {count} games stored in {args.data_dir}")
+        return 0
     source = StatsApiSource(_transport(args))
 
     if args.command == "ingest":
@@ -141,6 +151,10 @@ def _parser() -> argparse.ArgumentParser:
     stats.add_argument("--first", type=int, help="first season")
     stats.add_argument("--last", type=int, help="last season")
     stats.add_argument("--workers", type=int, default=1)
+    features = commands.add_parser("features", help="compute and store feature vectors")
+    features.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
+    features.add_argument("--first", type=int, required=True, help="first season")
+    features.add_argument("--last", type=int, help="last season (default: last stored)")
     return parser
 
 
