@@ -298,10 +298,12 @@ name = "mlb-predictor"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "altair" },
     { name = "duckdb" },
     { name = "httpx" },
     { name = "lightgbm" },
     { name = "numpy" },
+    { name = "pandas" },
     { name = "pyarrow" },
     { name = "scikit-learn" },
     { name = "scipy" },
@@ -318,10 +320,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "altair", specifier = ">=6.4.0" },
     { name = "duckdb", specifier = ">=2.0.1" },
     { name = "httpx", specifier = ">=0.29.0" },
     { name = "lightgbm", specifier = ">=4.7.0" },
     { name = "numpy", specifier = ">=2.5.5" },
+    { name = "pandas", specifier = ">=3.1.2" },
     { name = "pyarrow", specifier = ">=26.0.1" },
     { name = "scikit-learn", specifier = ">=1.10.0" },
     { name = "scipy", specifier = ">=1.13" },
