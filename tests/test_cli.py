@@ -1,0 +1,92 @@
+from pathlib import Path
+
+from mlb_predictor.cli import main
+from mlb_predictor.store import Store
+
+FIXTURES = Path(__file__).parent / "fixtures" / "statsapi"
+
+
+def test_ingest_command_loads_a_day_into_the_data_dir(tmp_path, capsys):
+    data = tmp_path / "data"
+
+    exit_code = main(
+        ["ingest", "--date", "2026-07-17", "--data-dir", str(data), "--replay", str(FIXTURES)]
+    )
+
+    assert exit_code == 0
+    assert Store(data).query("SELECT count(*) AS n FROM games") == [{"n": 14}]
+    assert "2026-07-17: 14 games" in capsys.readouterr().out
+
+
+def test_ingest_command_loads_a_date_range(tmp_path, capsys):
+    data = tmp_path / "data"
+
+    main(["ingest", "--from", "2026-07-17", "--to", "2026-07-18", "--data-dir", str(data),
+          "--replay", str(FIXTURES)])  # fmt: skip
+
+    assert Store(data).query("SELECT count(*) AS n FROM games") == [{"n": 29}]
+    assert "2026-07-17..2026-07-18: 29 games" in capsys.readouterr().out
+
+
+def test_update_command_runs_the_daily_update_at_a_simulated_time(tmp_path, capsys):
+    data = tmp_path / "data"
+    argv = ["update", "--now", "2026-07-18T04:00:00-04:00", "--data-dir", str(data),
+            "--replay", str(FIXTURES)]  # fmt: skip
+
+    assert main(argv) == 0
+    assert main(argv) == 0
+
+    assert Store(data).query("SELECT count(*) AS n FROM games") == [{"n": 29}]
+    assert "2026-07-17..2026-07-18: 29 games" in capsys.readouterr().out
+
+
+def _ingest_two_seasons(data):
+    for start, end in [("2024-08-27", "2024-08-28"), ("2026-07-17", "2026-07-18")]:
+        main(["ingest", "--from", start, "--to", end, "--data-dir", str(data),
+              "--replay", str(FIXTURES)])  # fmt: skip
+
+
+def test_evaluate_command_walks_forward_and_saves_the_report(tmp_path, capsys):
+    data = tmp_path / "data"
+    _ingest_two_seasons(data)
+
+    argv = ["evaluate", "--model", "elo", "--from", "2025", "--to", "2026",
+            "--param", "k=6", "--data-dir", str(data),
+            "--now", "2026-12-11T12:00:00+00:00"]  # fmt: skip
+    assert main(argv) == 0
+
+    rows = Store(data).query("SELECT season, n_games, params FROM evaluation_reports")
+    assert [(r["season"], r["n_games"]) for r in rows] == [
+        (2026, 29)
+    ]  # the PPD game is stored once, as played
+    assert '"k": 6.0' in rows[0]["params"]
+    out = capsys.readouterr().out
+    assert "2026" in out
+    assert "log-loss" in out
+
+
+def test_train_command_saves_a_versioned_model(tmp_path, capsys):
+    data = tmp_path / "data"
+    _ingest_two_seasons(data)
+
+    argv = ["train", "--model", "elo", "--data-dir", str(data),
+            "--now", "2026-12-11T12:00:00+00:00"]  # fmt: skip
+    assert main(argv) == 0
+
+    rows = Store(data).query("SELECT version, training_seasons, metrics FROM models")
+    assert [(r["version"], r["training_seasons"]) for r in rows] == [
+        ("elo-20261211T120000Z", [2024, 2026])
+    ]
+    assert "log_loss" in rows[0]["metrics"]
+    assert "elo-20261211T120000Z" in capsys.readouterr().out
+
+
+def test_stats_command_loads_boxscores_of_ingested_games(tmp_path, capsys):
+    data = tmp_path / "data"
+    common = ["--date", "2026-10-28", "--data-dir", str(data), "--replay", str(FIXTURES)]
+
+    main(["ingest", *common])
+    assert main(["stats", *common]) == 0
+
+    assert Store(data).query("SELECT count(*) AS n FROM pitcher_appearances") == [{"n": 11}]
+    assert "2026-10-28: stats of 1 games loaded, 0 left to load" in capsys.readouterr().out
