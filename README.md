@@ -30,11 +30,15 @@ uv run mlb-predictor update --now 2026-07-18T04:00:00-04:00    # o mesmo, numa h
 uv run mlb-predictor ingest --date 2026-07-04                  # um dia (ou --from D --to D)
 uv run mlb-predictor ingest --date 2026-07-04 --replay DIR     # respostas gravadas
 uv run mlb-predictor ingest --date 2026-07-04 --record tests/fixtures/statsapi --data-dir /tmp/x  # grava fixtures
+uv run mlb-predictor stats --date 2026-07-04                   # boxscores dos jogos já ingeridos e terminados
+uv run mlb-predictor stats --first 2015 --last 2026 --workers 8 --min-interval 0.1  # carga histórica (retomável)
 ```
 
 Só entram jogos da época regular (R) e do pós-época (F, D, L, W); Spring Training (S), exibições (E) e o All-Star Game (A) ficam de fora.
 
-Tabelas: `games` (estado, resultado, estádio, doubleheader, lançadores titulares, `rescheduled_from_date` dos jogos de compensação, `resumed_on` dos jogos suspensos, indicadores `season_2020` e `rules_2023`), `teams`, `players` (por agora só os titulares) e `odds` (definida, vazia). Os dados de 2015 a 2026 estão em `data/`, no repositório.
+Tabelas: `games` (estado, resultado, estádio, doubleheader, lançadores titulares, `rescheduled_from_date` dos jogos de compensação, `resumed_on` dos jogos suspensos, indicadores `season_2020` e `rules_2023`), `teams`, `players`, `lineups` (lineups publicados: uma linha por lugar no batting order; sem linhas = lineup ainda não confirmado), `pitcher_appearances` e `batter_games` (linhas de cada lançador e batedor por jogo, do boxscore; `sequence` 1 = titular) e `odds` (definida, vazia). O uso do bullpen por dia sai de `pitcher_appearances` (`mlb_predictor.bullpen`: `bullpen_usage`, `reliever_usage`).
+
+Os jogos e lineups vêm de um pedido ao calendário por intervalo; as estatísticas por jogo exigem um pedido de boxscore por jogo (`stats`, depois de `ingest`/`update`), que salta os jogos já carregados. Os dados de 2015 a 2026 estão em `data/`, no repositório.
 
 Notas sobre a API:
 

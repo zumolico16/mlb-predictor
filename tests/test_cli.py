@@ -38,3 +38,14 @@ def test_update_command_runs_the_daily_update_at_a_simulated_time(tmp_path, caps
 
     assert Store(data).query("SELECT count(*) AS n FROM games") == [{"n": 29}]
     assert "2026-07-17..2026-07-18: 29 games" in capsys.readouterr().out
+
+
+def test_stats_command_loads_boxscores_of_ingested_games(tmp_path, capsys):
+    data = tmp_path / "data"
+    common = ["--date", "2026-10-28", "--data-dir", str(data), "--replay", str(FIXTURES)]
+
+    main(["ingest", *common])
+    assert main(["stats", *common]) == 0
+
+    assert Store(data).query("SELECT count(*) AS n FROM pitcher_appearances") == [{"n": 11}]
+    assert "2026-10-28: stats of 1 games loaded, 0 left to load" in capsys.readouterr().out

@@ -1,0 +1,485 @@
+{
+ "dates": [
+  {
+   "date": "2027-03-25",
+   "games": [
+    {
+     "gamePk": 853719,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T17:10:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 145,
+        "name": "Chicago White Sox"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 116,
+        "name": "Detroit Tigers"
+       }
+      }
+     },
+     "venue": {
+      "id": 2394,
+      "name": "Comerica Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 852989,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T17:35:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 141,
+        "name": "Toronto Blue Jays"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 147,
+        "name": "New York Yankees"
+       }
+      }
+     },
+     "venue": {
+      "id": 3313,
+      "name": "Yankee Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 853235,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T18:10:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 108,
+        "name": "Los Angeles Angels"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 158,
+        "name": "Milwaukee Brewers"
+       }
+      }
+     },
+     "venue": {
+      "id": 32,
+      "name": "American Family Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 852663,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T20:05:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 115,
+        "name": "Colorado Rockies"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 137,
+        "name": "San Francisco Giants"
+       }
+      }
+     },
+     "venue": {
+      "id": 2395,
+      "name": "Oracle Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 852187,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T20:05:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 143,
+        "name": "Philadelphia Phillies"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 120,
+        "name": "Washington Nationals"
+       }
+      }
+     },
+     "venue": {
+      "id": 3309,
+      "name": "Nationals Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 852752,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T20:10:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 109,
+        "name": "Arizona Diamondbacks"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 135,
+        "name": "San Diego Padres"
+       }
+      }
+     },
+     "venue": {
+      "id": 2680,
+      "name": "Petco Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 853965,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T20:10:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 138,
+        "name": "St. Louis Cardinals"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 113,
+        "name": "Cincinnati Reds"
+       }
+      }
+     },
+     "venue": {
+      "id": 2602,
+      "name": "Great American Ball Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 852422,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T20:10:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 110,
+        "name": "Baltimore Orioles"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 139,
+        "name": "Tampa Bay Rays"
+       }
+      }
+     },
+     "venue": {
+      "id": 12,
+      "name": "Tropicana Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 853645,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T20:10:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 140,
+        "name": "Texas Rangers"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 117,
+        "name": "Houston Astros"
+       }
+      }
+     },
+     "venue": {
+      "id": 2392,
+      "name": "Daikin Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 853558,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T20:10:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 142,
+        "name": "Minnesota Twins"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 118,
+        "name": "Kansas City Royals"
+       }
+      }
+     },
+     "venue": {
+      "id": 7,
+      "name": "Kauffman Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 853317,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T20:10:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 121,
+        "name": "New York Mets"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 146,
+        "name": "Miami Marlins"
+       }
+      }
+     },
+     "venue": {
+      "id": 4169,
+      "name": "loanDepot park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 852822,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T20:12:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 133,
+        "name": "Athletics"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 134,
+        "name": "Pittsburgh Pirates"
+       }
+      }
+     },
+     "venue": {
+      "id": 31,
+      "name": "PNC Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 854131,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T08:33:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 114,
+        "name": "Cleveland Guardians"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 112,
+        "name": "Chicago Cubs"
+       }
+      }
+     },
+     "venue": {
+      "id": 17,
+      "name": "Wrigley Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    },
+    {
+     "gamePk": 853388,
+     "gameType": "R",
+     "season": "2027",
+     "gameDate": "2027-03-25T10:33:00Z",
+     "officialDate": "2027-03-25",
+     "status": {
+      "abstractGameState": "Preview",
+      "codedGameState": "S",
+      "detailedState": "Scheduled"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 144,
+        "name": "Atlanta Braves"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 119,
+        "name": "Los Angeles Dodgers"
+       }
+      }
+     },
+     "venue": {
+      "id": 22,
+      "name": "UNIQLO Field at Dodger Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9
+    }
+   ]
+  }
+ ]
+}

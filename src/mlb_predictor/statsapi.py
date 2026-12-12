@@ -17,6 +17,7 @@ request always maps to the same file whatever the param order.
 import hashlib
 import json
 import re
+import threading
 import time
 from collections.abc import Callable, Mapping
 from pathlib import Path
@@ -41,8 +42,9 @@ class FixtureNotFoundError(LookupError):
 
 
 class HttpTransport:
-    """The live API. Spaces requests by `min_interval` seconds and retries
-    transport errors, 429 and 5xx answers with exponential backoff."""
+    """The live API. Spaces requests by `min_interval` seconds (across threads:
+    it can be shared by concurrent workers) and retries transport errors, 429
+    and 5xx answers with exponential backoff."""
 
     _RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
 
@@ -63,6 +65,7 @@ class HttpTransport:
         self._sleep = sleep
         self._monotonic = monotonic
         self._last_request: float | None = None
+        self._turn = threading.Lock()
 
     def get(self, path: str, params: Params) -> Any:
         for attempt in range(1, self._max_attempts + 1):
@@ -80,11 +83,12 @@ class HttpTransport:
         raise AssertionError("unreachable")  # pragma: no cover
 
     def _wait_turn(self) -> None:
-        if self._last_request is not None:
-            elapsed = self._monotonic() - self._last_request
-            if elapsed < self._min_interval:
-                self._sleep(self._min_interval - elapsed)
-        self._last_request = self._monotonic()
+        with self._turn:
+            if self._last_request is not None:
+                elapsed = self._monotonic() - self._last_request
+                if elapsed < self._min_interval:
+                    self._sleep(self._min_interval - elapsed)
+            self._last_request = self._monotonic()
 
 
 class RecordingTransport:
