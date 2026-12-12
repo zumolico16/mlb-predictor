@@ -28,6 +28,8 @@ import duckdb
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from mlb_predictor.feature_catalog import FEATURE_NAMES
+
 DEFAULT_DATA_DIR = Path("data")
 
 
@@ -233,6 +235,68 @@ EVALUATION_REPORTS = Table(
     key=("report_id", "season"),
 )
 
+# Every scored game's prediction in a walk-forward report (in prediction order).
+EVALUATION_PREDICTIONS = Table(
+    "evaluation_predictions",
+    pa.schema(
+        [
+            ("report_id", pa.string()),
+            ("season", pa.int32()),
+            ("game_pk", pa.int64()),
+            ("prediction_index", pa.int32()),  # order within the season
+            ("p_home", pa.float64()),
+            ("home_win", pa.bool_()),
+        ]
+    ),
+    key=("report_id", "game_pk"),
+    partition_by="season",
+)
+
+# Predictions, append-only (see `pipeline`): one "morning" and at most one
+# "final" prediction per game, never rewritten once made. Results are joined
+# later through game_pk.
+PREDICTIONS = Table(
+    "predictions",
+    pa.schema(
+        [
+            ("game_pk", pa.int64()),
+            ("kind", pa.string()),  # morning | final
+            ("season", pa.int32()),
+            ("official_date", pa.date32()),
+            ("made_at", pa.timestamp("us", tz="UTC")),
+            ("model_version", pa.string()),
+            ("p_home", pa.float64()),
+            ("p_away", pa.float64()),
+            ("away_pitcher_id", pa.int64()),  # the starters the prediction assumed
+            ("home_pitcher_id", pa.int64()),
+            ("low_confidence", pa.bool_()),  # a starter was unknown (TBD)
+            # The largest SHAP values, biggest first; null for models without them (Elo).
+            (
+                "top_shap",
+                pa.list_(pa.struct([("feature", pa.string()), ("value", pa.float64())])),
+            ),
+        ]
+    ),
+    key=("game_pk", "kind"),
+    partition_by="season",
+)
+
+# Computed feature vectors (see `features` and `feature_catalog`): one row per
+# game, reference time and lineup choice. Features are float32 but `season`.
+FEATURES = Table(
+    "features",
+    pa.schema(
+        [
+            ("game_pk", pa.int64()),
+            ("as_of", pa.timestamp("us", tz="UTC")),
+            ("with_lineups", pa.bool_()),
+            *[(n, pa.int32() if n == "season" else pa.float32()) for n in FEATURE_NAMES],
+        ]
+    ),
+    key=("game_pk", "as_of", "with_lineups"),
+    partition_by="season",
+)
+
 TABLES: tuple[Table, ...] = (
     GAMES,
     TEAMS,
@@ -243,6 +307,9 @@ TABLES: tuple[Table, ...] = (
     ODDS,
     MODELS,
     EVALUATION_REPORTS,
+    EVALUATION_PREDICTIONS,
+    PREDICTIONS,
+    FEATURES,
 )
 
 
@@ -267,6 +334,10 @@ class Store:
             result = con.execute(sql, params or [])
             columns = [d[0] for d in result.description]
             return [dict(zip(columns, row, strict=True)) for row in result.fetchall()]
+
+    def connect(self) -> duckdb.DuckDBPyConnection:
+        """A DuckDB connection with every table as a view (close it after use)."""
+        return self._connect()
 
     def _connect(self) -> duckdb.DuckDBPyConnection:
         con = duckdb.connect()

@@ -1,13 +1,20 @@
 """Trained models are versioned with metadata and restored from the store."""
 
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 
 import pytest
 
 from mlb_predictor.clock import FixedClock
 from mlb_predictor.elo import Elo
 from mlb_predictor.model import Game, History
-from mlb_predictor.registry import latest_model, load_model, save_model, train
+from mlb_predictor.registry import (
+    active_model,
+    kind_of,
+    latest_model,
+    load_model,
+    save_model,
+    train,
+)
 from mlb_predictor.store import Store
 
 CLOCK = FixedClock(datetime(2026, 12, 11, 15, 30, tzinfo=UTC))
@@ -76,3 +83,19 @@ def test_an_unknown_version_is_an_error(tmp_path):
 
     with pytest.raises(KeyError, match="nope"):
         load_model(Store(tmp_path), "nope")
+
+
+def test_the_kind_of_a_version_is_read_from_its_id():
+    assert kind_of(train(Elo(k=5), History(GAMES), CLOCK).version) == "elo"
+    assert kind_of("lightgbm-20260325T090000Z") == "lightgbm"
+
+
+def test_the_active_model_is_the_newest_version_of_any_kind_trained_by_then(tmp_path):
+    store = Store(tmp_path)
+    first = datetime(2026, 3, 1, 9, tzinfo=UTC)
+    save_model(store, train(Elo(k=5), History(GAMES), FixedClock(first)))
+    save_model(store, train(Elo(k=6), History(GAMES), FixedClock(first + timedelta(days=7))))
+
+    assert active_model(store, first + timedelta(days=3)).version == "elo-20260301T090000Z"
+    assert active_model(store, first + timedelta(days=7)).params["k"] == 6
+    assert active_model(store, first - timedelta(seconds=1)) is None

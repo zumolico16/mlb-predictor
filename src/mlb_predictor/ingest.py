@@ -74,6 +74,12 @@ def ingest_range(start: date, end: date, source: MlbDataSource, store: Store) ->
     of games written.
     """
     games = [g for g in source.games_between(start, end) if g.is_eligible]
+    return store_games(games, store)
+
+
+def store_games(games: Sequence[Game], store: Store) -> int:
+    """Store games already fetched from the source (with their teams, starters
+    and lineups so far), updating them in place. Returns the number written."""
     teams = {t.team_id: t for g in games for t in (g.away_team, g.home_team)}
     players = {
         p.player_id: p for g in games for p in (g.away_starter, g.home_starter) if p is not None

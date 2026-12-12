@@ -1,0 +1,101 @@
+name: Pipeline run
+# Shared job of morning.yml, lineup.yml, night.yml and retrain.yml: runs
+# `mlb-predictor run --mode <mode>` (or `mlb-predictor retrain` for mode "retrain") and
+# commits what it changed in data/ (the Streamlit app reads data/ from the repository).
+# Off-season, outside the expected ET hour, or with no retrain due, nothing is written
+# and nothing is committed. A lineup run commits only when it wrote final predictions.
+
+on:
+  workflow_call:
+    inputs:
+      mode:
+        description: "Pipeline mode: morning, lineup or night; or retrain"
+        type: string
+        required: true
+      expect-et-hour:
+        description: "New York hour (H) or hours (H-H) this run is meant for"
+        type: string
+        required: true
+      check-hour:
+        description: "Do nothing outside expect-et-hour"
+        type: boolean
+        default: true
+      now:
+        description: "Simulated instant (ISO 8601); empty = real time"
+        type: string
+        default: ""
+      dry-run:
+        description: "Show the data changes, commit nothing"
+        type: boolean
+        default: false
+      force:
+        description: "retrain only: train a new version even if none is due"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Run the pipeline
+        id: run
+        env:
+          MODE: ${{ inputs.mode }}
+          EXPECT_ET_HOUR: ${{ inputs.expect-et-hour }}
+          CHECK_HOUR: ${{ inputs.check-hour }}
+          NOW: ${{ inputs.now }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$MODE" = "retrain" ]; then
+            args=(retrain)
+            if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          else
+            args=(run --mode "$MODE")
+          fi
+          if [ "$CHECK_HOUR" = "true" ]; then args+=(--expect-et-hour "$EXPECT_ET_HOUR"); fi
+          if [ -n "$NOW" ]; then args+=(--now "$NOW"); fi
+          echo "mlb-predictor ${args[*]}"
+          uv run mlb-predictor "${args[@]}"
+      - name: Show data changes
+        if: always() && steps.run.outcome != 'skipped'
+        run: git status --short -- data
+      # Also after a failed run: the games that did not fail were written.
+      - name: Commit data
+        if: always() && steps.run.outcome != 'skipped' && !inputs.dry-run
+        env:
+          MODE: ${{ inputs.mode }}
+          NOW: ${{ inputs.now }}
+        run: |
+          git add -A -- data
+          if git diff --cached --quiet; then
+            echo "No data changes: nothing to commit"
+            exit 0
+          fi
+          # Lineup runs refresh the game states every hour (Preview, Live, ...): that alone
+          # is not worth a commit (the night run records the day's games). Commit only
+          # when new final predictions were written.
+          if [ "$MODE" = "lineup" ] && git diff --cached --quiet -- data/predictions; then
+            echo "No new final predictions: nothing to commit (game states: night run)"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: $MODE run ${NOW:-at $(date -u +%Y-%m-%dT%H:%MZ)}"
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            echo "push attempt $attempt failed, retrying"
+            sleep $((attempt * 10))
+          done
+          exit 1

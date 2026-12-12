@@ -5,7 +5,9 @@
 the seasons it saw, its params and any metrics the caller measured (e.g. the
 last walk-forward season). `save_model` / `load_model` keep versions in the
 store's `models` table; `MODEL_KINDS` maps a kind to its class so a stored
-version can be rebuilt. Register new kinds (LightGBM) there.
+version can be rebuilt. Register new kinds there. A kind whose class sets
+`uses_store = True` (LightGBM, which reads features) gets the Store as
+`store=` when made or loaded; the store is not part of its params.
 """
 
 import json
@@ -16,10 +18,11 @@ from typing import Any
 
 from mlb_predictor.clock import Clock
 from mlb_predictor.elo import Elo
+from mlb_predictor.lightgbm_model import LightGbm
 from mlb_predictor.model import History, WinModel
 from mlb_predictor.store import MODELS, Store
 
-MODEL_KINDS: dict[str, type[WinModel]] = {Elo.kind: Elo}
+MODEL_KINDS: dict[str, type[WinModel]] = {Elo.kind: Elo, LightGbm.kind: LightGbm}
 
 
 @dataclass(frozen=True)
@@ -33,12 +36,18 @@ class ModelVersion:
     metrics: dict[str, Any] = field(default_factory=dict)
 
 
-def make_model(kind: str, params: Mapping[str, Any] | None = None) -> WinModel:
+def make_model(
+    kind: str, params: Mapping[str, Any] | None = None, *, store: Store | None = None
+) -> WinModel:
     try:
         cls = MODEL_KINDS[kind]
     except KeyError:
         raise ValueError(f"unknown model kind {kind!r}; known: {sorted(MODEL_KINDS)}") from None
-    return cls(**(params or {}))
+    return cls(**(params or {}), **_store_arg(cls, store))
+
+
+def _store_arg(cls: type[WinModel], store: Store | None) -> dict[str, Any]:
+    return {"store": store} if getattr(cls, "uses_store", False) else {}
 
 
 def train(
@@ -58,6 +67,11 @@ def train(
         model=model,
         metrics=dict(metrics or {}),
     )
+
+
+def kind_of(version: str) -> str:
+    """The model kind of a version id: "lightgbm-20260325T090000Z" -> "lightgbm"."""
+    return version.rsplit("-", 1)[0]
 
 
 def save_model(store: Store, version: ModelVersion) -> None:
@@ -81,7 +95,7 @@ def load_model(store: Store, version: str) -> ModelVersion:
     rows = store.query("SELECT * FROM models WHERE version = ?", [version])
     if not rows:
         raise KeyError(f"no model version {version!r}")
-    return _from_row(rows[0])
+    return _from_row(rows[0], store)
 
 
 def latest_model(store: Store, kind: str) -> ModelVersion | None:
@@ -89,17 +103,29 @@ def latest_model(store: Store, kind: str) -> ModelVersion | None:
         "SELECT * FROM models WHERE kind = ? ORDER BY trained_at DESC, version DESC LIMIT 1",
         [kind],
     )
-    return _from_row(rows[0]) if rows else None
+    return _from_row(rows[0], store) if rows else None
 
 
-def _from_row(row: Mapping[str, Any]) -> ModelVersion:
+def active_model(store: Store, as_of: datetime) -> ModelVersion | None:
+    """The version predictions use at `as_of`: the most recently trained one
+    (of any kind) that already existed then, so a simulated past run never
+    picks a model trained after it."""
+    rows = store.query(
+        "SELECT * FROM models WHERE trained_at <= ? ORDER BY trained_at DESC, version DESC LIMIT 1",
+        [as_of],
+    )
+    return _from_row(rows[0], store) if rows else None
+
+
+def _from_row(row: Mapping[str, Any], store: Store) -> ModelVersion:
     params = json.loads(row["params"])
+    cls = MODEL_KINDS[row["kind"]]
     return ModelVersion(
         version=row["version"],
         kind=row["kind"],
         trained_at=row["trained_at"],
         training_seasons=list(row["training_seasons"]),
         params=params,
-        model=MODEL_KINDS[row["kind"]].load(params, row["state"]),
+        model=cls.load(params, row["state"], **_store_arg(cls, store)),
         metrics=json.loads(row["metrics"]),
     )
