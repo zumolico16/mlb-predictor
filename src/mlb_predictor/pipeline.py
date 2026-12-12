@@ -33,6 +33,7 @@ Rules shared by all modes:
   there is nothing to do either.
 - *Append-only*: a prediction, once written, is never rewritten; re-running a
   mode only fills in the games still missing one (key: game_pk + kind).
+  `append_predictions` is the one write path (the simulation uses it too).
 - *Explained*: every prediction records the model version that made it
   and, for models that can `explain` themselves (LightGBM), its `TOP_SHAP`
   largest SHAP values, biggest |value| first, in log-odds of a home win
@@ -50,9 +51,10 @@ the replayed answers already contain them.
 
 import inspect
 import logging
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
+from typing import Any
 
 from mlb_predictor import model
 from mlb_predictor.clock import Clock, today_et
@@ -161,12 +163,12 @@ def _predict_today(
             failed.append(game.game_pk)
             continue
         rows.append(_prediction_row(game, kind, now, version, p_home, top_shap))
-    store.upsert(PREDICTIONS, rows)
+    written = append_predictions(store, rows)
     return RunResult(
         mode,
         day,
         in_season=True,
-        written=tuple(r["game_pk"] for r in rows),
+        written=tuple(r["game_pk"] for r in written),
         skipped=skipped,
         failed=tuple(failed),
     )
@@ -246,6 +248,21 @@ def _season_start(day: date) -> date:
 def _todays_games(day: date, source: MlbDataSource) -> list[Game]:
     # official_date: a suspended game resuming today still belongs to its first day.
     return [g for g in source.games_between(day, day) if g.is_eligible and g.official_date == day]
+
+
+def append_predictions(store: Store, rows: Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    """Write the prediction rows whose (game_pk, kind) is not stored yet, and
+    return them: a prediction once made is never rewritten (append-only)."""
+    stored = {
+        (r["game_pk"], r["kind"])
+        for r in store.query(
+            "SELECT game_pk, kind FROM predictions WHERE list_contains(?, game_pk)",
+            [sorted({r["game_pk"] for r in rows})],
+        )
+    }
+    new = [r for r in rows if (r["game_pk"], r["kind"]) not in stored]
+    store.upsert(PREDICTIONS, new)
+    return new
 
 
 def _predicted(store: Store, kind: str, game_pks: Sequence[int]) -> set[int]:

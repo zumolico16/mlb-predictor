@@ -21,7 +21,7 @@ from mlb_predictor.elo import Elo
 from mlb_predictor.ingest import ingest_range
 from mlb_predictor.lightgbm_model import FINAL_FEATURES, LightGbm
 from mlb_predictor.model import History, load_games
-from mlb_predictor.pipeline import NoActiveModel, predictions_with_results, run
+from mlb_predictor.pipeline import NoActiveModel, append_predictions, predictions_with_results, run
 from mlb_predictor.registry import active_model, save_model, train
 from mlb_predictor.source import StatsApiSource
 from mlb_predictor.statsapi import ReplayTransport
@@ -577,3 +577,25 @@ def test_final_predictions_ask_feature_models_for_the_lineup_features(source, st
     run("lineup", _at(14), StatsApiSource(_BeforeTheGames(AT_2PM)), store, version=version)
 
     assert spy.calls == [True, True]  # 824414 and 824657
+
+
+def _row(game_pk, kind, p_home):
+    day = date(2026, 7, 18)
+    return {
+        "game_pk": game_pk, "kind": kind, "season": 2026, "official_date": day,
+        "made_at": datetime.combine(day, time(10), ET), "model_version": "elo-20260718T090000Z",
+        "p_home": p_home, "p_away": 1 - p_home, "away_pitcher_id": None,
+        "home_pitcher_id": None, "low_confidence": False, "top_shap": None,
+    }  # fmt: skip
+
+
+def test_appending_predictions_adds_new_keys_and_never_rewrites_a_stored_one(store):
+    assert append_predictions(store, [_row(1, "morning", 0.6)]) == [_row(1, "morning", 0.6)]
+
+    written = append_predictions(
+        store, [_row(1, "morning", 0.4), _row(1, "final", 0.7), _row(2, "morning", 0.5)]
+    )
+
+    assert [(r["game_pk"], r["kind"]) for r in written] == [(1, "final"), (2, "morning")]
+    stored = {key: r["p_home"] for key, r in _predictions(store).items()}
+    assert stored == {(1, "morning"): 0.6, (1, "final"): 0.7, (2, "morning"): 0.5}

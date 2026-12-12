@@ -48,7 +48,7 @@ from mlb_predictor.source import (
     Player,
     Team,
 )
-from mlb_predictor.store import FEATURES, MODELS, PREDICTIONS, Store
+from mlb_predictor.store import FEATURES, MODELS, Store
 
 # How long before first pitch a stored lineup counts as published.
 LINEUP_LEAD = timedelta(hours=3)
@@ -374,9 +374,6 @@ def _publish(work: Store, store: Store, versions: list[str]) -> int:
         predictions = con.sql("SELECT * FROM predictions").to_arrow_table().to_pylist()
         models = con.sql("SELECT * FROM models").to_arrow_table().to_pylist()
     models = [r for r in models if r["version"] in versions]
-    have = {(r["game_pk"], r["kind"]) for r in store.query("SELECT game_pk, kind FROM predictions")}
-    new = [r for r in predictions if (r["game_pk"], r["kind"]) not in have]
     known = {r["version"] for r in store.query("SELECT version FROM models")}
     store.upsert(MODELS, [r for r in models if r["version"] not in known])
-    store.upsert(PREDICTIONS, new)
-    return len(new)
+    return len(pipeline.append_predictions(store, predictions))
