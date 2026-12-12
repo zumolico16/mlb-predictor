@@ -6,7 +6,7 @@ season. The pages call only this module (and `app_data`).
 """
 
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date
 
 from mlb_predictor.evaluation import (
     CADENCES,
@@ -18,8 +18,8 @@ from mlb_predictor.evaluation import (
     choose_cadence,
     load_report,
 )
+from mlb_predictor.formatting import decimal, integer
 from mlb_predictor.metrics import CalibrationBin, Metrics, score
-from mlb_predictor.registry import ModelVersion, active_model
 from mlb_predictor.store import Store
 
 KINDS = ("lightgbm", "elo")
@@ -166,16 +166,6 @@ CADENCE_NAMES = {"season": "por época", "monthly": "mensal", "weekly": "semanal
                  "daily": "diário"}  # fmt: skip
 
 
-def decimal(x: float, places: int) -> str:
-    """`x` with a decimal comma (Portuguese)."""
-    return f"{x:.{places}f}".replace(".", ",")
-
-
-def integer(n: int) -> str:
-    """`n` with a space between thousands (Portuguese)."""
-    return f"{n:,}".replace(",", " ")
-
-
 def explain_cadence(result: CadenceBacktest) -> list[str]:
     """Why the chosen cadence won, in Portuguese (markdown), one line per
     comparison and the choice last."""
@@ -217,12 +207,6 @@ def explain_cadence(result: CadenceBacktest) -> list[str]:
         "jogo e mais de 2 erros-padrão."
     )
     return lines
-
-
-def active_version(store: Store, now: datetime) -> ModelVersion | None:
-    """The version predictions use now (`registry.active_model`): its trained_at
-    is the date of the last training."""
-    return active_model(store, now)
 
 
 def last_result_day(store: Store) -> date | None:

@@ -1,6 +1,6 @@
 """The Modelo page's read-only queries: backtest, comparison, cadence, active version."""
 
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
@@ -8,7 +8,6 @@ from streamlit.testing.v1 import AppTest
 
 from mlb_predictor.app_model import (
     CadenceBacktest,
-    active_version,
     backtest,
     cadence_backtest,
     explain_cadence,
@@ -173,22 +172,6 @@ def _played(pk, day):
     return Game(pk, day.year, "R", day, start, 147, 111, home_win=pk % 2 == 0)
 
 
-def test_the_active_version_is_the_newest_one_trained_by_then(store):
-    games = History([_played(1, date(2025, 5, 1)), _played(2, date(2026, 5, 1))])
-    first = datetime(2026, 3, 1, 9, tzinfo=UTC)
-    for trained_at in (first, first + timedelta(days=7)):
-        save_model(store, train(Elo(k=5), games, FixedClock(trained_at), {"season": 2025}))
-
-    active = active_version(store, first + timedelta(days=3))
-
-    assert active.version == "elo-20260301T090000Z"
-    assert active.trained_at == first
-    assert active.training_seasons == [2025, 2026]
-    assert active.params["k"] == 5
-    assert active.metrics == {"season": 2025}
-    assert active_version(store, first - timedelta(seconds=1)) is None
-
-
 def test_the_last_result_day_is_the_latest_game_with_a_result(sample_store):
     assert last_result_day(sample_store) == date(2026, 9, 27)
 
@@ -200,9 +183,11 @@ def test_an_empty_store_has_no_last_result_day(tmp_path):
 APP = Path(__file__).parent.parent / "app" / "streamlit_app.py"
 
 
-def _page(data_dir, monkeypatch):
+def _page(data_dir, monkeypatch, day=None):
     monkeypatch.setenv("MLB_PREDICTOR_DATA_DIR", str(data_dir))
     app = AppTest.from_file(str(APP), default_timeout=30)
+    if day is not None:
+        app.query_params["data"] = day
     app.run()
     app.switch_page("views/modelo.py").run()
     assert not app.exception
@@ -236,3 +221,17 @@ def test_the_model_page_without_models_or_reports_says_so(tmp_path, monkeypatch)
 
     assert "Ainda não há nenhuma versão treinada" in text
     assert "Ainda não há relatórios de backtest" in text
+
+
+def test_the_model_page_on_a_replayed_day_shows_the_version_active_at_its_end(store, monkeypatch):
+    games = History([_played(1, date(2025, 5, 1))])
+    for day in (1, 10):
+        trained_at = datetime(2026, 3, day, 9, tzinfo=UTC)
+        save_model(store, train(Elo(), games, FixedClock(trained_at)))
+
+    replayed, _ = _page(store.data_dir, monkeypatch, day="2026-03-05")
+    today, _ = _page(store.data_dir, monkeypatch)
+
+    assert "elo-20260301T090000Z" in replayed
+    assert "elo-20260310T090000Z" not in replayed
+    assert "elo-20260310T090000Z" in today

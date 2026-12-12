@@ -1,26 +1,25 @@
 """Modelo: walk-forward backtest, LightGBM vs Elo, calibration, retrain cadence, active version."""
 
-from datetime import UTC, datetime
+from datetime import date
 
 import altair as alt
 import pandas as pd
 import streamlit as st
-from common import short_date, store
+from common import DASH, MODEL_NAMES, as_of, clock, game_day, short_date, store
 
 from mlb_predictor.app_model import (
     CADENCE_NAMES,
-    active_version,
     backtest,
     cadence_backtest,
-    decimal,
     explain_cadence,
-    integer,
     last_result_day,
 )
+from mlb_predictor.clock import today_et
+from mlb_predictor.formatting import decimal, integer, percent
 from mlb_predictor.metrics import Metrics
+from mlb_predictor.registry import active_model
+from mlb_predictor.store import Store
 
-DASH = "\u2013"  # between two seasons or percentages
-KIND_NAMES = {"lightgbm": "LightGBM", "elo": "Elo"}
 # Categorical slots 1 and 2 of the reference palette, stepped per theme.
 COLORS = {
     "light": {"LightGBM": "#257de0", "Elo": "#f47230", "reference": "#666666"},
@@ -43,15 +42,17 @@ def _seasons_range(seasons: list[int]) -> str:
     return f"{min(seasons)}{DASH}{max(seasons)}" if len(seasons) > 1 else str(seasons[0])
 
 
-def _active(data) -> None:
+def _active(data: Store, day: date) -> None:
     st.subheader("Versão ativa")
-    version = active_version(data, datetime.now(UTC))
+    version = active_model(data, as_of(day))
+    if day < today_et(clock()):
+        st.caption(f"A versão que estava ativa no fim de {short_date(day)} (`?data=`).")
     if version is None:
         st.warning("Ainda não há nenhuma versão treinada do modelo.")
         return
     st.markdown(f"Versão `{version.version}`")
     cols = st.columns(3)
-    cols[0].metric("Modelo", KIND_NAMES.get(version.kind, version.kind))
+    cols[0].metric("Modelo", MODEL_NAMES.get(version.kind, version.kind))
     cols[1].metric("Último treino", f"{version.trained_at:%d/%m/%Y}")
     cols[2].metric("Épocas de treino", _seasons_range(version.training_seasons))
     last = last_result_day(data)
@@ -122,20 +123,16 @@ def _verdict(lgbm: Metrics, elo: Metrics) -> str:
         return "**A complexidade não compensa:** a Elo prevê tão bem ou melhor que o LightGBM."
     return (
         f"**O LightGBM bate a Elo, por pouco:** menos {decimal(gain, 4)} de log-loss por jogo "
-        f"e acerto de {_percent(lgbm.accuracy)} contra {_percent(elo.accuracy)}. As features "
+        f"e acerto de {percent(lgbm.accuracy)} contra {percent(elo.accuracy)}. As features "
         "além da Elo (lançadores, bullpen, ataque) acrescentam pouco."
     )
-
-
-def _percent(p: float) -> str:
-    return f"{p:.1%}".replace(".", ",")
 
 
 def _log_loss_chart(seasons) -> None:
     rows = [
         {
             "Época": str(s.season),
-            "Modelo": KIND_NAMES[kind],
+            "Modelo": MODEL_NAMES[kind],
             "Log-loss": m.log_loss,
             "Jogos": m.n_games,
         }
@@ -180,7 +177,7 @@ def _season_table(seasons) -> pd.DataFrame:
         if m is None:
             return "—"
         value = getattr(m, field)
-        return _percent(value) if field == "accuracy" else decimal(value, places)
+        return percent(value) if field == "accuracy" else decimal(value, places)
 
     return pd.DataFrame(
         [
@@ -189,7 +186,7 @@ def _season_table(seasons) -> pd.DataFrame:
                 "Jogos": integer((s.lightgbm or s.elo).n_games),
                 "Log-loss LightGBM": cell(s.lightgbm, "log_loss"),
                 "Log-loss Elo": cell(s.elo, "log_loss"),
-                "Melhor": KIND_NAMES.get(s.winner, "—"),
+                "Melhor": MODEL_NAMES.get(s.winner, "—"),
                 "Acerto LightGBM": cell(s.lightgbm, "accuracy"),
                 "Acerto Elo": cell(s.elo, "accuracy"),
                 "Brier LightGBM": cell(s.lightgbm, "brier"),
@@ -214,10 +211,10 @@ def _calibration(result) -> None:
         if metrics is None:
             continue
         error = sum(b.n_games * abs(b.mean_predicted - b.observed) for b in metrics.calibration)
-        errors.append(f"{KIND_NAMES[kind]} {decimal(error / metrics.n_games, 4)}")
+        errors.append(f"{MODEL_NAMES[kind]} {decimal(error / metrics.n_games, 4)}")
         rows += [
             {
-                "Modelo": KIND_NAMES[kind],
+                "Modelo": MODEL_NAMES[kind],
                 "Prevista": b.mean_predicted,
                 "Observada": b.observed,
                 "Jogos": b.n_games,
@@ -264,14 +261,14 @@ def _calibration(result) -> None:
     )
     with st.expander("Tabela de calibração"):
         table = data.assign(
-            Prevista=data["Prevista"].map(_percent),
-            Observada=data["Observada"].map(_percent),
+            Prevista=data["Prevista"].map(percent),
+            Observada=data["Observada"].map(percent),
             Jogos=data["Jogos"].map(integer),
         )[["Modelo", "Intervalo", "Prevista", "Observada", "Jogos"]]
         st.dataframe(table, hide_index=True, width="stretch", height=_fit(len(table)))
 
 
-def _cadence(data, result) -> None:
+def _cadence(data: Store, result) -> None:
     st.subheader("Cadência de retreino")
     st.markdown(
         "Com que frequência vale a pena retreinar o LightGBM durante a época? O mesmo "
@@ -295,7 +292,7 @@ def _cadence(data, result) -> None:
                             "—" if r.season_log_loss is None else decimal(r.season_log_loss, 4)
                         ),
                         "Brier": decimal(r.metrics.brier, 4),
-                        "Acerto": _percent(r.metrics.accuracy),
+                        "Acerto": percent(r.metrics.accuracy),
                     }
                     for r in cadences.rows
                 ]
@@ -320,7 +317,7 @@ def _cadence(data, result) -> None:
 st.title("Modelo")
 data = store()
 result = backtest(data)
-_active(data)
+_active(data, game_day())
 _comparison(result)
 _calibration(result)
 _cadence(data, result)

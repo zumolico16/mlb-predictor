@@ -1,10 +1,19 @@
 """Hoje: today's games with their predictions, and yesterday's results."""
 
-from datetime import timedelta
+from datetime import date, timedelta
 from zoneinfo import ZoneInfo
 
 import streamlit as st
-from common import game_day, long_date, short_date, store
+from common import (
+    DASH,
+    PREDICTION_NAMES,
+    ROUNDS,
+    game_day,
+    long_date,
+    short_date,
+    simulation_notice,
+    store,
+)
 
 from mlb_predictor.app_data import SIMULATED_SEASONS, GameCard, day_state, games_on
 
@@ -13,10 +22,6 @@ TIMEZONES = [
     "America/Sao_Paulo", "America/New_York", "America/Chicago", "America/Denver",
     "America/Los_Angeles", "UTC",
 ]  # fmt: skip
-ROUNDS = {"F": "Wild Card", "D": "Division Series", "L": "Championship Series",
-          "W": "World Series"}  # fmt: skip
-DASH = "\u2013"  # between the two teams' numbers
-KINDS = {"morning": "Previsão da manhã", "final": "Previsão final (lineup confirmado)"}
 
 
 def _timezone() -> ZoneInfo:
@@ -30,11 +35,16 @@ def _timezone() -> ZoneInfo:
     return ZoneInfo(name)
 
 
-def _day():
-    day = st.sidebar.date_input("Dia (hora de Nova Iorque)", value=game_day(), format="DD/MM/YYYY")
-    if str(day) != st.query_params.get("data", str(game_day())):
+def _day() -> date:
+    shown = game_day()
+    day = st.sidebar.date_input("Dia (hora de Nova Iorque)", value=shown, format="DD/MM/YYYY")
+    if str(day) != st.query_params.get("data", str(shown)):
         st.query_params["data"] = str(day)
     return day
+
+
+def _kind(kind: str) -> str:
+    return PREDICTION_NAMES[kind].capitalize()
 
 
 def _percent(p: float | None) -> str:
@@ -68,7 +78,7 @@ def _game(card: GameCard, tz: ZoneInfo) -> None:
             prob.caption("Sem previsão válida para este jogo.")
             return
         prob.markdown(f"#### {_percent(card.away.p_win)} {DASH} {_percent(card.home.p_win)}")
-        notes = [KINDS[card.prediction_kind] if card.prediction_kind else "Ainda sem previsão"]
+        notes = [_kind(card.prediction_kind) if card.prediction_kind else "Ainda sem previsão"]
         if card.low_confidence:
             notes.append(":orange[Baixa confiança: lançador titular por anunciar]")
         if card.home_win is not None:
@@ -98,7 +108,7 @@ def _yesterday(cards: list[GameCard]) -> None:
         favourite = getattr(c, c.favourite).name if c.favourite else "—"
         p = None if c.favourite is None else getattr(c, c.favourite).p_win
         score = "—" if c.away.score is None else f"{c.away.score} {DASH} {c.home.score}"
-        notes = [KINDS.get(c.prediction_kind, "")] if c.prediction_kind else []
+        notes = [_kind(c.prediction_kind)] if c.prediction_kind else []
         if c.low_confidence:
             notes.append("Baixa confiança")
         rows.append(
@@ -140,10 +150,7 @@ if not state.in_season:
     st.page_link("views/modelo.py", label="Modelo")
 else:
     if day.year in SIMULATED_SEASONS:
-        st.info(
-            f"As previsões de {day.year} foram geradas por simulação: o pipeline foi corrido "
-            "dia a dia sobre a época, só com o que se sabia em cada momento."
-        )
+        st.info(simulation_notice(day.year))
     cards = games_on(data, day)
     if not cards:
         nxt = state.next_game_day

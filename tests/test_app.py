@@ -94,7 +94,8 @@ def test_history_shows_predictions_beside_results_and_the_metrics(app):
     _history(app)
 
     text = _text(app)
-    assert "simulad" in text  # 2026 is labelled simulated
+    assert "geradas por simulação" in text  # 2026 is labelled simulated
+    assert "retreinou o modelo todas as semanas" in text
     assert "Calibração" in text
     assert "Baixa confiança" in text
     assert "Manhã" in text

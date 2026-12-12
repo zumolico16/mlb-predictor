@@ -3,7 +3,16 @@
 import altair as alt
 import pandas as pd
 import streamlit as st
-from common import game_day, long_date, store
+from common import (
+    DASH,
+    PREDICTION_LABELS,
+    PREDICTION_NAMES,
+    ROUNDS,
+    game_day,
+    long_date,
+    simulation_notice,
+    store,
+)
 
 from mlb_predictor.app_data import SIMULATED_SEASONS, games_on
 from mlb_predictor.app_detail import (
@@ -18,10 +27,6 @@ from mlb_predictor.app_detail import (
 )
 from mlb_predictor.clock import ET
 
-DASH = "\u2013"
-KINDS = {"morning": "Manhã", "final": "Final (lineup confirmado)"}
-ROUNDS = {"F": "Wild Card", "D": "Division Series", "L": "Championship Series",
-          "W": "World Series"}  # fmt: skip
 BULLPEN_DAYS = 3
 # Diverging pair (dataviz reference palette): toward the home team / the away team.
 HOME_COLOR, AWAY_COLOR = "#257de0", "#ec4647"
@@ -114,10 +119,7 @@ def _header(game: GameDetail) -> None:
     else:
         st.caption(game.detailed_state)
     if game.official_date.year in SIMULATED_SEASONS:
-        st.info(
-            f"As previsões de {game.official_date.year} foram geradas por simulação: o "
-            "pipeline foi corrido dia a dia, só com o que se sabia em cada momento."
-        )
+        st.info(simulation_notice(game.official_date.year))
 
 
 def _predictions(game: GameDetail) -> None:
@@ -128,14 +130,14 @@ def _predictions(game: GameDetail) -> None:
     away, home = st.columns(2)
     away.metric(f"{game.away.name} (fora)", f"{shown.p_away:.0%}")
     home.metric(f"{game.home.name} (casa)", f"{shown.p_home:.0%}")
-    st.caption(f"Previsão mostrada: {KINDS[shown.kind].lower()}.")
+    st.caption(f"Previsão mostrada: {PREDICTION_NAMES[shown.kind]}.")
     if shown.low_confidence:
         st.warning("Baixa confiança: um lançador titular estava por anunciar.")
 
     st.subheader("Manhã contra final")
     rows = [
-        f"| {KINDS[p.kind]} | {p.made_at.astimezone(ET):%d/%m %H:%M} | {p.p_away:.0%} | "
-        f"{p.p_home:.0%} | `{p.model_version}` |"
+        f"| {PREDICTION_LABELS[p.kind]} | {p.made_at.astimezone(ET):%d/%m %H:%M} | "
+        f"{p.p_away:.0%} | {p.p_home:.0%} | `{p.model_version}` |"
         for p in game.predictions
     ]
     st.markdown(
@@ -169,7 +171,7 @@ def _shap(game: GameDetail) -> None:
     if len(explained) == 2:
         kind = st.radio(
             "Previsão", [p.kind for p in explained], index=1, horizontal=True,
-            format_func=KINDS.get, key="shap_kind",
+            format_func=PREDICTION_LABELS.get, key="shap_kind",
         )  # fmt: skip
         prediction = next(p for p in explained if p.kind == kind)
     frame = pd.DataFrame(

@@ -5,7 +5,15 @@ import math
 import altair as alt
 import pandas as pd
 import streamlit as st
-from common import MONTHS, short_date, store
+from common import (
+    DASH,
+    MODEL_NAMES,
+    MONTHS,
+    PREDICTION_LABELS,
+    short_date,
+    simulation_notice,
+    store,
+)
 
 from mlb_predictor.app_data import SIMULATED_SEASONS
 from mlb_predictor.app_history import (
@@ -20,11 +28,10 @@ from mlb_predictor.app_history import (
     teams_of,
     versions_of,
 )
+from mlb_predictor.formatting import decimal, percent
 from mlb_predictor.metrics import Metrics
 from mlb_predictor.store import Store
 
-DASH = "\u2013"
-KIND_LABELS = {"morning": "Manhã", "final": "Final"}
 KIND_COLORS = {"Manhã": "#257de0", "Final": "#f47230"}  # categorical slots 1 and 2
 REFERENCE = "#8c8c8c"
 # A coin flip (p = 0.5 every game) scores these: the line to beat.
@@ -56,8 +63,9 @@ def _filters(rows: list[PastPrediction]) -> tuple[list[PastPrediction], str]:
         "Modelo",
         list(versions),
         placeholder="Todos",
+        format_func=lambda kind: MODEL_NAMES.get(kind, kind),
         key="history_model_kinds",
-        help="Cada modelo tem várias versões (retreino semanal); escolha versões abaixo.",
+        help="Cada modelo tem várias versões (uma por retreino); escolha versões abaixo.",
     )
     view = kind_col.radio(
         "Previsão",
@@ -86,10 +94,6 @@ def _filters(rows: list[PastPrediction]) -> tuple[list[PastPrediction], str]:
     return filtered, view
 
 
-def _percent(x: float) -> str:
-    return f"{x:.1%}"
-
-
 def _scoreboard(rows: list[PastPrediction], view: str) -> list[PastPrediction]:
     """Headline metrics per prediction kind. Both kinds are compared on the
     games that have both; returns the rows the charts use."""
@@ -107,39 +111,43 @@ def _scoreboard(rows: list[PastPrediction], view: str) -> list[PastPrediction]:
         if m is None:
             continue
         base = scores.get("morning") if kind == "final" and view == "both" else None
-        st.markdown(f"**{KIND_LABELS[kind]}**")
+        st.markdown(f"**{PREDICTION_LABELS[kind]}**")
         cols = st.columns(4)
         cols[0].metric("Jogos avaliados", f"{m.n_games}")
         cols[1].metric(
             "Acerto (favorito ganhou)",
-            _percent(m.accuracy),
-            delta=f"{(m.accuracy - base.accuracy) * 100:+.1f} pp" if base else None,
+            percent(m.accuracy),
+            delta=f"{_signed((m.accuracy - base.accuracy) * 100, 1)} pp" if base else None,
         )
         cols[2].metric(
             "Log-loss",
-            f"{m.log_loss:.4f}",
+            decimal(m.log_loss, 4),
             delta_color="inverse",
-            delta=f"{m.log_loss - base.log_loss:+.4f}" if base else None,
+            delta=_signed(m.log_loss - base.log_loss, 4) if base else None,
         )
         cols[3].metric(
             "Brier",
-            f"{m.brier:.4f}",
+            decimal(m.brier, 4),
             delta_color="inverse",
-            delta=f"{m.brier - base.brier:+.4f}" if base else None,
+            delta=_signed(m.brier - base.brier, 4) if base else None,
         )
     st.caption(
         "Log-loss e Brier: quanto mais baixo, melhor. Atirar uma moeda ao ar dá acerto 50%, "
-        "log-loss 0.693 e Brier 0.250."
+        "log-loss 0,693 e Brier 0,250."
     )
     return compared
 
 
+def _signed(x: float, places: int) -> str:
+    return ("+" if x >= 0 else "") + decimal(x, places)
+
+
 def _kinds_in(rows: list[PastPrediction]) -> list[str]:
-    return [k for k in KIND_LABELS if any(r.kind == k for r in rows)]
+    return [k for k in PREDICTION_LABELS if any(r.kind == k for r in rows)]
 
 
 def _color(kinds: list[str]) -> alt.Color:
-    labels = [KIND_LABELS[k] for k in kinds]
+    labels = [PREDICTION_LABELS[k] for k in kinds]
     return alt.Color(
         "Previsão:N",
         scale=alt.Scale(domain=labels, range=[KIND_COLORS[x] for x in labels]),
@@ -158,7 +166,7 @@ def _over_time(rows: list[PastPrediction]) -> None:
     records = [
         {
             "Dia": pt.day,
-            "Previsão": KIND_LABELS[k],
+            "Previsão": PREDICTION_LABELS[k],
             "Jogos": pt.n_games,
             "Acerto": pt.accuracy,
             "Log-loss": pt.log_loss,
@@ -230,7 +238,7 @@ def _calibration(rows: list[PastPrediction]) -> None:
         for b in m.calibration if m else []:
             records.append(
                 {
-                    "Previsão": KIND_LABELS[k],
+                    "Previsão": PREDICTION_LABELS[k],
                     "Intervalo": f"{b.lower:.0%}{DASH}{b.upper:.0%}",
                     "Prevista": b.mean_predicted,
                     "Observada": b.observed,
@@ -304,7 +312,7 @@ def _low_confidence(rows: list[PastPrediction]) -> None:
             if m:
                 records.append(
                     {
-                        "Previsão": KIND_LABELS[k],
+                        "Previsão": PREDICTION_LABELS[k],
                         "Grupo": label,
                         "Jogos": m.n_games,
                         "Acerto": m.accuracy,
@@ -348,7 +356,7 @@ def _table(rows: list[PastPrediction]) -> None:
                 "Data": r.official_date,
                 "Visitante": r.away_team,
                 "Casa": r.home_team,
-                "Previsão": KIND_LABELS[r.kind],
+                "Previsão": PREDICTION_LABELS[r.kind],
                 "P(casa)": r.p_home,
                 "Favorito": r.home_team if r.favourite == "home" else r.away_team,
                 "Resultado": "—"
@@ -385,11 +393,8 @@ seasons = sorted({r.official_date.year for r in all_rows})
 simulated = [s for s in seasons if s in SIMULATED_SEASONS]
 if simulated:
     first, last = all_rows[0].official_date, all_rows[-1].official_date
-    st.info(
-        f"As previsões de {', '.join(map(str, simulated))} são simuladas: o pipeline foi corrido "
-        "dia a dia sobre a época, só com o que se sabia em cada momento (retreino semanal). "
-        f"Previsões guardadas de {short_date(first)} a {short_date(last)}."
-    )
+    notices = " ".join(simulation_notice(season) for season in simulated)
+    st.info(f"{notices} Previsões guardadas de {short_date(first)} a {short_date(last)}.")
 
 rows, view = _filters(all_rows)
 if not rows:
