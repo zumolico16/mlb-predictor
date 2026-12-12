@@ -14,6 +14,7 @@
     mlb-predictor features --first 2015 [--last 2026]
     mlb-predictor backtest-cadence --model lightgbm --from 2018 --to 2026 \
         --cadences season,monthly,weekly [--param ...]
+    mlb-predictor simulate --from 2026-03-25 --to 2026-11-01 [--model lightgbm] [--retrain-days 7]
 
 All take `--data-dir` (default `data/`). `--replay DIR` reads recorded API
 answers instead of the network; `--record DIR` talks to the live API and saves
@@ -33,6 +34,12 @@ different season ranges (daily is slow) are compared on their common games.
 `features` computes the feature vectors of every stored game of the seasons
 (at its reference time, lineups included) into the `features` table.
 
+`simulate` replays the pipeline day by day over stored games
+(`mlb_predictor.simulation`): night, retrain, morning and lineup runs at their
+ET hours with a fixed clock, over a copy of the store in `--work-dir` (default:
+a temporary directory). Only the new predictions and model versions are added
+to the data dir.
+
 `stats` loads the boxscores (pitcher appearances, batter lines) of the stored
 games that are over and not loaded yet: ingest the games first. It is
 resumable; `--workers` fetches concurrently, `--min-interval` (seconds, default
@@ -47,6 +54,7 @@ one run that falls on the intended ET hour.
 """
 
 import argparse
+import tempfile
 from collections.abc import Sequence
 from datetime import date, datetime
 from pathlib import Path
@@ -71,6 +79,7 @@ from mlb_predictor.ingest import (
 from mlb_predictor.model import History, load_games
 from mlb_predictor.pipeline import MODES, RunResult, run
 from mlb_predictor.registry import MODEL_KINDS, make_model, save_model, train
+from mlb_predictor.simulation import SimulatedDay, simulate
 from mlb_predictor.source import StatsApiSource
 from mlb_predictor.statsapi import HttpTransport, RecordingTransport, ReplayTransport, Transport
 from mlb_predictor.store import DEFAULT_DATA_DIR, Store
@@ -86,6 +95,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         count = build_features(store, args.first, last)
         print(f"{args.first}-{last}: features of {count} games stored in {args.data_dir}")
         return 0
+    if args.command == "simulate":
+        return _simulate(args, store)
     if args.command == "run" and args.expect_et_hour:
         clock: Clock = FixedClock(args.now) if args.now else SystemClock()
         hours, label = args.expect_et_hour
@@ -195,7 +206,42 @@ def _parser() -> argparse.ArgumentParser:
     features.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     features.add_argument("--first", type=int, required=True, help="first season")
     features.add_argument("--last", type=int, help="last season (default: last stored)")
+    sim = commands.add_parser("simulate", help="replay the pipeline over stored game days")
+    sim.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
+    sim.add_argument("--from", dest="start", type=date.fromisoformat, required=True)
+    sim.add_argument("--to", dest="end", type=date.fromisoformat, required=True)
+    sim.add_argument("--model", choices=sorted(MODEL_KINDS), default="lightgbm")
+    sim.add_argument("--retrain-days", type=int, default=7, help="days between retrains")
+    sim.add_argument("--work-dir", type=Path, help="working copy of the store (must not exist)")
     return parser
+
+
+def _simulate(args: argparse.Namespace, store: Store) -> int:
+    def report(day: SimulatedDay) -> None:
+        if day.in_season or day.retrained:
+            trained = f", trained {day.retrained}" if day.retrained else ""
+            failed = f", {day.failed} failed" if day.failed else ""
+            print(
+                f"{day.day}: {day.morning} morning, {day.final} final{failed}{trained}", flush=True
+            )
+
+    with tempfile.TemporaryDirectory() as tmp:
+        work_dir = args.work_dir or Path(tmp) / "data"
+        result = simulate(
+            store,
+            args.start,
+            args.end,
+            work_dir=work_dir,
+            model_kind=args.model,
+            retrain_days=args.retrain_days,
+            progress=report,
+        )
+    print(
+        f"{_span(args.start, args.end)}: {result.days} days ({result.in_season_days} with games), "
+        f"{result.predictions} predictions added to {args.data_dir}, "
+        f"{len(result.versions)} versions trained, {result.failed} failed"
+    )
+    return 1 if result.failed else 0
 
 
 def _model_command(args: argparse.Namespace, store: Store) -> int:

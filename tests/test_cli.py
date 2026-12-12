@@ -167,3 +167,18 @@ def test_backtest_cadence_command_saves_a_report_per_cadence_and_picks_one(tmp_p
     out = capsys.readouterr().out
     assert "weekly" in out
     assert "chosen cadence: season" in out  # Elo learns online: retraining adds nothing
+
+
+def test_simulate_command_adds_the_simulated_predictions_to_the_data_dir(tmp_path, capsys):
+    data = tmp_path / "data"
+    main(["ingest", "--from", "2026-07-17", "--to", "2026-07-18", "--replay", str(FIXTURES),
+          "--data-dir", str(data)])  # fmt: skip
+    capsys.readouterr()
+
+    code = main(["simulate", "--from", "2026-07-18", "--to", "2026-07-18", "--model", "elo",
+                 "--data-dir", str(data)])  # fmt: skip
+
+    assert code == 0
+    out = capsys.readouterr().out
+    assert "2026-07-18: 15 morning, 15 final, trained elo-20260718T090000Z" in out
+    assert "1 days (1 with games), 30 predictions added" in out
