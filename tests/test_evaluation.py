@@ -14,6 +14,7 @@ from mlb_predictor.evaluation import (
     EvaluationReport,
     GamePrediction,
     SeasonReport,
+    cadence_of,
     cadence_reports,
     choose_cadence,
     load_report,
@@ -328,6 +329,7 @@ def test_the_cadence_is_part_of_the_report_and_its_id(tmp_path):
     assert weekly.report_id == season.report_id + "-weekly"
     assert load_report(store, weekly.report_id) == weekly
     assert load_report(store, season.report_id).cadence == "season"
+    assert (cadence_of(season.report_id), cadence_of(weekly.report_id)) == ("season", "weekly")
 
 
 def test_an_unknown_cadence_is_refused():

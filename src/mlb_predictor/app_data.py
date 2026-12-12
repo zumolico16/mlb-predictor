@@ -12,6 +12,7 @@ start with the 2027 season (`SIMULATED_SEASONS`).
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 
+from mlb_predictor.metrics import favourite, favourite_won
 from mlb_predictor.store import Store
 
 # Seasons whose predictions come from the replay simulation, not live runs.
@@ -66,16 +67,14 @@ class GameCard:
     @property
     def favourite(self) -> str | None:
         """The side the shown prediction favours (home at exactly 50%)."""
-        if self.home.p_win is None:
-            return None
-        return "home" if self.home.p_win >= 0.5 else "away"
+        return None if self.home.p_win is None else favourite(self.home.p_win)
 
     @property
     def hit(self) -> bool | None:
         """Whether the favourite won; None until there is a winner and a prediction."""
-        if self.home_win is None or self.favourite is None:
+        if self.home_win is None or self.home.p_win is None:
             return None
-        return (self.favourite == "home") == self.home_win
+        return favourite_won(self.home.p_win, self.home_win)
 
 
 @dataclass(frozen=True)

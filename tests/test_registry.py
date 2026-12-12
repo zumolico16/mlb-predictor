@@ -7,7 +7,7 @@ import pytest
 from mlb_predictor.clock import FixedClock
 from mlb_predictor.elo import Elo
 from mlb_predictor.model import Game, History
-from mlb_predictor.registry import latest_model, load_model, save_model, train
+from mlb_predictor.registry import kind_of, latest_model, load_model, save_model, train
 from mlb_predictor.store import Store
 
 CLOCK = FixedClock(datetime(2026, 12, 11, 15, 30, tzinfo=UTC))
@@ -76,3 +76,8 @@ def test_an_unknown_version_is_an_error(tmp_path):
 
     with pytest.raises(KeyError, match="nope"):
         load_model(Store(tmp_path), "nope")
+
+
+def test_the_kind_of_a_version_is_read_from_its_id():
+    assert kind_of(train(Elo(k=5), History(GAMES), CLOCK).version) == "elo"
+    assert kind_of("lightgbm-20260325T090000Z") == "lightgbm"

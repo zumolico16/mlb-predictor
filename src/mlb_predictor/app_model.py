@@ -13,6 +13,7 @@ from mlb_predictor.evaluation import (
     MIN_LOG_LOSS_GAIN,
     CadenceChoice,
     EvaluationReport,
+    cadence_of,
     cadence_reports,
     choose_cadence,
     load_report,
@@ -108,13 +109,9 @@ def main_report(store: Store, kind: str) -> EvaluationReport | None:
         [kind],
     )
     for row in rows:
-        if _is_season_cadence(row["report_id"]):
+        if cadence_of(row["report_id"]) == "season":
             return load_report(store, row["report_id"])
     return None
-
-
-def _is_season_cadence(report_id: str) -> bool:
-    return report_id.rsplit("-", 1)[-1] not in CADENCES
 
 
 @dataclass(frozen=True)

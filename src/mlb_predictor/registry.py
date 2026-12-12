@@ -69,6 +69,11 @@ def train(
     )
 
 
+def kind_of(version: str) -> str:
+    """The model kind of a version id: "lightgbm-20260325T090000Z" -> "lightgbm"."""
+    return version.rsplit("-", 1)[0]
+
+
 def save_model(store: Store, version: ModelVersion) -> None:
     store.upsert(
         MODELS,

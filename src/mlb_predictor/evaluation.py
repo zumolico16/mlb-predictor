@@ -209,7 +209,7 @@ def cadence_reports(store: Store, kind: str, params: dict[str, Any]) -> list[Eva
     )
     best: dict[str, str] = {}
     for row in rows:
-        best.setdefault(_cadence_of(row["report_id"]), row["report_id"])
+        best.setdefault(cadence_of(row["report_id"]), row["report_id"])
     return [load_report(store, rid) for rid in best.values()]
 
 
@@ -300,7 +300,7 @@ def load_report(store: Store, report_id: str) -> EvaluationReport:
         params=json.loads(head["params"]),
         first_season=head["first_season"],
         last_season=head["last_season"],
-        cadence=_cadence_of(report_id),
+        cadence=cadence_of(report_id),
         seasons=[
             SeasonReport(
                 season=row["season"],
@@ -329,7 +329,8 @@ def report_id(
     return base if cadence == "season" else f"{base}-{cadence}"
 
 
-def _cadence_of(report_id: str) -> str:
+def cadence_of(report_id: str) -> str:
+    """The retrain cadence of a report, from its id (see `report_id`)."""
     last_part = report_id.rsplit("-", 1)[-1]
     return last_part if last_part in CADENCES else "season"
 

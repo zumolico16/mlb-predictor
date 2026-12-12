@@ -11,8 +11,9 @@ from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date
 
-from mlb_predictor.metrics import Metrics, score
+from mlb_predictor.metrics import Metrics, favourite, favourite_won, score
 from mlb_predictor.pipeline import predictions_with_results
+from mlb_predictor.registry import kind_of
 from mlb_predictor.store import Store
 
 
@@ -35,18 +36,15 @@ class PastPrediction:
 
     @property
     def model_kind(self) -> str:
-        """The model family of the version: "lightgbm-20260325T090000Z" -> "lightgbm"."""
-        return self.model_version.rsplit("-", 1)[0]
+        return kind_of(self.model_version)
 
     @property
     def favourite(self) -> str:
-        return "home" if self.p_home >= 0.5 else "away"  # like metrics.score
+        return favourite(self.p_home)
 
     @property
     def hit(self) -> bool | None:
-        if self.home_win is None:
-            return None
-        return (self.p_home >= 0.5) == self.home_win
+        return None if self.home_win is None else favourite_won(self.p_home, self.home_win)
 
 
 def past_predictions(store: Store) -> list[PastPrediction]:

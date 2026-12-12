@@ -33,6 +33,16 @@ class Metrics:
     calibration: list[CalibrationBin]
 
 
+def favourite(p_home: float) -> str:
+    """The side a home-win probability picks: "home" from 0.5 up, else "away"."""
+    return "home" if p_home >= 0.5 else "away"
+
+
+def favourite_won(p_home: float, home_win: bool) -> bool:
+    """Whether the side `p_home` picks won (what `score`'s accuracy counts)."""
+    return (favourite(p_home) == "home") == home_win
+
+
 def score(probabilities: Sequence[float], home_wins: Sequence[bool]) -> Metrics:
     if len(probabilities) != len(home_wins):
         raise ValueError("probabilities and results differ in length")
@@ -45,7 +55,7 @@ def score(probabilities: Sequence[float], home_wins: Sequence[bool]) -> Metrics:
         clipped = min(max(p, EPSILON), 1 - EPSILON)
         log_loss -= math.log(clipped if won else 1 - clipped)
         brier += (p - won) ** 2
-        correct += (p >= 0.5) == won
+        correct += favourite_won(p, won)
         bins.setdefault(min(int(p * N_BINS), N_BINS - 1), []).append((p, won))
     return Metrics(
         n_games=n,

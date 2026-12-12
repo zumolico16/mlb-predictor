@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from mlb_predictor.metrics import CalibrationBin, score
+from mlb_predictor.metrics import CalibrationBin, favourite, favourite_won, score
 
 
 def test_perfectly_confident_and_right_scores_zero_loss():
@@ -62,3 +62,15 @@ def test_calibration_groups_predictions_into_tenths_and_skips_empty_bins():
 def test_scoring_nothing_is_an_error():
     with pytest.raises(ValueError, match="no games"):
         score([], [])
+
+
+@pytest.mark.parametrize(
+    ("p_home", "side", "won_if_home_wins"),
+    [(0.62, "home", True), (0.5, "home", True), (0.41, "away", False)],
+)
+def test_the_favourite_is_home_from_even_odds_up_and_won_when_its_side_did(
+    p_home, side, won_if_home_wins
+):
+    assert favourite(p_home) == side
+    assert favourite_won(p_home, home_win=True) is won_if_home_wins
+    assert favourite_won(p_home, home_win=False) is not won_if_home_wins
