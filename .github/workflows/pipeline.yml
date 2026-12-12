@@ -3,7 +3,7 @@ name: Pipeline run
 # `mlb-predictor run --mode <mode>` (or `mlb-predictor retrain` for mode "retrain") and
 # commits what it changed in data/ (the Streamlit app reads data/ from the repository).
 # Off-season, outside the expected ET hour, or with no retrain due, nothing is written
-# and nothing is committed.
+# and nothing is committed. A lineup run commits only when it wrote final predictions.
 
 on:
   workflow_call:
@@ -81,6 +81,13 @@ jobs:
           git add -A -- data
           if git diff --cached --quiet; then
             echo "No data changes: nothing to commit"
+            exit 0
+          fi
+          # Lineup runs refresh the game states every hour (Preview, Live, ...): that alone
+          # is not worth a commit (the night run records the day's games). Commit only
+          # when new final predictions were written.
+          if [ "$MODE" = "lineup" ] && git diff --cached --quiet -- data/predictions; then
+            echo "No new final predictions: nothing to commit (game states: night run)"
             exit 0
           fi
           git config user.name "github-actions[bot]"

@@ -59,6 +59,8 @@ Três workflows chamam o pipeline (`mlb-predictor run`) e um quarto o retreino (
 
 O retreino corre todos os dias depois da noite, mas só treina uma versão nova quando a cadência escolhida pelo backtest o pede (com a cadência `season`, uma vez por ano, na primeira execução de janeiro); nos outros dias diz "nothing to do" e não há commit.
 
+As execuções de lineup atualizam o estado dos jogos de hora a hora (agendado, a decorrer, ...), mas só fazem commit quando escreveram previsões finais novas: o estado dos jogos fica para a execução da noite, que regista os resultados. Assim o histórico do git não cresce ~8 commits por dia só com mudanças de estado.
+
 O cron do GitHub é em UTC e não conhece a hora de verão, por isso dispara nos dois desvios de Nova Iorque (EDT, UTC−4, e EST, UTC−5); a execução que cai fora da hora ET pretendida sai logo, sem tocar em nada. O minuto 5 dá margem aos atrasos do agendador do GitHub (a guarda só olha para a hora). Os quatro workflows partilham um grupo de `concurrency` (`pipeline-data`), para que nunca corram dois ao mesmo tempo nem façam push em conflito; o commit é feito mesmo que um jogo falhe (`if: always()`), só se `data/` mudou, com `git pull --rebase` antes do push. Fora da época o pipeline não escreve nada e não há commit.
 
 ### Disparo manual (simulação)

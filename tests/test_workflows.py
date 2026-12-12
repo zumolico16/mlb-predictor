@@ -183,3 +183,60 @@ def _command_line(tmp_path: Path, **env: str) -> list[str]:
 )  # fmt: skip
 def test_the_pipeline_job_runs_the_mode_with_the_inputs_given(tmp_path, inputs, expected):
     assert _command_line(tmp_path, **inputs) == expected
+
+
+def _git(repo: Path, *args: str) -> str:
+    done = subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True, text=True)
+    return done.stdout
+
+
+def _commit_step(repo: Path, mode: str) -> None:
+    """The pipeline job's commit step, run in `repo` for a run of `mode`."""
+    (job,) = _load("pipeline.yml")["jobs"].values()
+    (step,) = [s for s in job["steps"] if s.get("name") == "Commit data"]
+    env = {**os.environ, "MODE": mode, "NOW": "2026-07-18T15:05:00+00:00"}
+    subprocess.run(["bash", "-e", "-c", step["run"]], cwd=repo, env=env, check=True)
+
+
+@pytest.fixture
+def repo(tmp_path):
+    """A clone with data/games committed and pushed to a local bare origin."""
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(tmp_path / "origin")],
+                   check=True)  # fmt: skip
+    repo = tmp_path / "repo"
+    subprocess.run(["git", "clone", "-q", str(tmp_path / "origin"), str(repo)], check=True)
+    (repo / "data" / "games").mkdir(parents=True)
+    (repo / "data" / "games" / "season=2026.parquet").write_text("Preview")
+    _git(repo, "add", "-A")
+    _git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "start")
+    _git(repo, "push", "-q", "origin", "HEAD:main")
+    _git(repo, "branch", "-q", "--set-upstream-to=origin/main")
+    return repo
+
+
+def test_a_lineup_run_that_only_refreshed_game_states_commits_nothing(repo):
+    (repo / "data" / "games" / "season=2026.parquet").write_text("Live")
+
+    _commit_step(repo, "lineup")
+
+    assert _git(repo, "log", "--format=%s").splitlines() == ["start"]
+
+
+def test_a_lineup_run_with_new_final_predictions_commits_them(repo):
+    (repo / "data" / "games" / "season=2026.parquet").write_text("Live")
+    (repo / "data" / "predictions").mkdir()
+    (repo / "data" / "predictions" / "season=2026.parquet").write_text("final")
+
+    _commit_step(repo, "lineup")
+
+    assert _git(repo, "log", "--format=%s").splitlines()[0].startswith("data: lineup run")
+    assert _git(repo, "status", "--short") == ""
+    assert _git(repo, "rev-parse", "HEAD") == _git(repo, "rev-parse", "origin/main")
+
+
+def test_the_night_run_commits_the_game_states(repo):
+    (repo / "data" / "games" / "season=2026.parquet").write_text("Final")
+
+    _commit_step(repo, "night")
+
+    assert _git(repo, "log", "--format=%s").splitlines()[0].startswith("data: night run")

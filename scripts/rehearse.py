@@ -16,7 +16,8 @@ must not touch GitHub, so it plays the workflows here, as the runner would:
   YAML, with the inputs the caller workflow passes: mode, expect-et-hour,
   check-hour, force; `now` = the cron instant, as a dispatch with `now`
   would), "Show data changes", then "Commit data" (git add/commit, then
-  `git pull --rebase && git push` to a local bare repository);
+  `git pull --rebase && git push` to a local bare repository); what a run
+  leaves uncommitted is thrown away, as with a runner's workspace;
 - `uv` is a stand-in that runs this checkout's `mlb-predictor` with
   `--replay-store <data dir>` added to `run` commands: the live API cannot
   tell what it said on a past day, so the games of the repository's data/
@@ -290,14 +291,16 @@ class Rehearsal:
         output = run.stdout + run.stderr
         show = self._step("Show data changes", {})
         output += f"\n$ git status --short -- data\n{show.stdout}"
-        if event.dry_run:
-            _git(self.repo, "checkout", "--", "data")  # the runner's workspace is thrown away
-            _git(self.repo, "clean", "-fdq", "--", "data")
-        else:
+        if not event.dry_run:
             commit = self._step("Commit data", {"MODE": event.mode, "NOW": event.at.isoformat()})
             output += commit.stdout + commit.stderr
             if commit.returncode:
                 raise RuntimeError(f"commit step failed for {event}:\n{output}")
+        # The runner's workspace is thrown away: what was not committed is lost (a dry
+        # run; a lineup run that only refreshed game states).
+        _git(self.repo, "reset", "-q", "--", "data")
+        _git(self.repo, "checkout", "--", "data")
+        _git(self.repo, "clean", "-fdq", "--", "data")
         before, self.predictions = self.predictions, self._predictions()
         changed = [
             f"{pk} {kind}"
