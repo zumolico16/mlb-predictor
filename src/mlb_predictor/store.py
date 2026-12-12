@@ -104,7 +104,58 @@ ODDS = Table(
     key=("game_pk", "sportsbook", "market", "captured_at"),
 )
 
-TABLES: tuple[Table, ...] = (GAMES, TEAMS, PLAYERS, ODDS)
+# Trained model versions (see `registry`): params, metrics and the model's
+# own state are JSON/text so that any model kind fits one schema.
+MODELS = Table(
+    "models",
+    pa.schema(
+        [
+            ("version", pa.string()),
+            ("kind", pa.string()),
+            ("trained_at", pa.timestamp("us", tz="UTC")),
+            ("training_seasons", pa.list_(pa.int32())),
+            ("params", pa.string()),  # JSON
+            ("metrics", pa.string()),  # JSON
+            ("state", pa.string()),
+        ]
+    ),
+    key=("version",),
+)
+
+_CALIBRATION_BIN = pa.struct(
+    [
+        ("lower", pa.float64()),
+        ("upper", pa.float64()),
+        ("n_games", pa.int32()),
+        ("mean_predicted", pa.float64()),
+        ("observed", pa.float64()),
+    ]
+)
+
+# Walk-forward evaluation reports (see `evaluation`): one row per test season.
+EVALUATION_REPORTS = Table(
+    "evaluation_reports",
+    pa.schema(
+        [
+            ("report_id", pa.string()),
+            ("created_at", pa.timestamp("us", tz="UTC")),
+            ("model_kind", pa.string()),
+            ("params", pa.string()),  # JSON
+            ("first_season", pa.int32()),
+            ("last_season", pa.int32()),
+            ("season", pa.int32()),
+            ("training_seasons", pa.list_(pa.int32())),
+            ("n_games", pa.int32()),
+            ("log_loss", pa.float64()),
+            ("brier", pa.float64()),
+            ("accuracy", pa.float64()),
+            ("calibration", pa.list_(_CALIBRATION_BIN)),
+        ]
+    ),
+    key=("report_id", "season"),
+)
+
+TABLES: tuple[Table, ...] = (GAMES, TEAMS, PLAYERS, ODDS, MODELS, EVALUATION_REPORTS)
 
 
 class Store:

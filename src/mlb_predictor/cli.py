@@ -4,11 +4,17 @@
     mlb-predictor ingest --from 2026-07-01 --to 2026-07-04
     mlb-predictor load-history --first 2015 --last 2026
     mlb-predictor update [--now 2026-07-18T04:00:00-04:00] [--lookback-days 1]
+    mlb-predictor evaluate --model elo --from 2016 --to 2026 [--param k=4 ...]
+    mlb-predictor train --model elo [--through 2026] [--param k=4 ...]
 
 All take `--data-dir` (default `data/`). `--replay DIR` reads recorded API
 answers instead of the network; `--record DIR` talks to the live API and saves
 every answer under DIR (how the test fixtures in tests/fixtures/statsapi are
 made). `update --now` simulates the run at that instant (default: real time).
+`evaluate` runs a walk-forward evaluation over stored games and saves the
+report; `train` fits a model on every stored season (up to `--through`),
+records the last season's walk-forward metrics and saves the version. Both
+take `--now` for the timestamps.
 """
 
 import argparse
@@ -17,7 +23,10 @@ from datetime import date, datetime
 from pathlib import Path
 
 from mlb_predictor.clock import Clock, FixedClock, SystemClock
+from mlb_predictor.evaluation import EvaluationReport, save_report, walk_forward
 from mlb_predictor.ingest import ingest_range, load_seasons, update
+from mlb_predictor.model import History, load_games
+from mlb_predictor.registry import MODEL_KINDS, make_model, save_model, train
 from mlb_predictor.source import StatsApiSource
 from mlb_predictor.statsapi import HttpTransport, RecordingTransport, ReplayTransport, Transport
 from mlb_predictor.store import DEFAULT_DATA_DIR, Store
@@ -25,8 +34,10 @@ from mlb_predictor.store import DEFAULT_DATA_DIR, Store
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    source = StatsApiSource(_transport(args))
     store = Store(args.data_dir)
+    if args.command in ("evaluate", "train"):
+        return _model_command(args, store)
+    source = StatsApiSource(_transport(args))
 
     if args.command == "ingest":
         start, end = (args.date, args.date) if args.date else (args.start, args.end)
@@ -67,7 +78,71 @@ def _parser() -> argparse.ArgumentParser:
     daily = commands.add_parser("update", parents=[common], help="incremental daily update")
     daily.add_argument("--now", type=datetime.fromisoformat, help="simulated instant (ISO 8601)")
     daily.add_argument("--lookback-days", type=int, default=1)
+
+    modelling = argparse.ArgumentParser(add_help=False)
+    modelling.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
+    modelling.add_argument("--model", choices=sorted(MODEL_KINDS), default="elo")
+    modelling.add_argument(
+        "--param", action="append", default=[], metavar="NAME=VALUE", help="model parameter"
+    )
+    modelling.add_argument("--now", type=datetime.fromisoformat, help="simulated instant")
+    evaluate = commands.add_parser(
+        "evaluate", parents=[modelling], help="walk-forward evaluation, report saved"
+    )
+    evaluate.add_argument("--from", dest="first", type=int, required=True, help="first test season")
+    evaluate.add_argument("--to", dest="last", type=int, required=True, help="last test season")
+    training = commands.add_parser("train", parents=[modelling], help="train and save a version")
+    training.add_argument("--through", type=int, help="last training season (default: all)")
     return parser
+
+
+def _model_command(args: argparse.Namespace, store: Store) -> int:
+    clock: Clock = FixedClock(args.now) if args.now else SystemClock()
+    params = dict(_param(p) for p in args.param)
+    games = load_games(store, last_season=getattr(args, "through", None))
+    if not games:
+        raise SystemExit(f"no games in {args.data_dir}")
+
+    if args.command == "evaluate":
+        report = walk_forward(
+            games, lambda: make_model(args.model, params), args.first, args.last, clock
+        )
+        save_report(store, report)
+        _print_report(report)
+        print(f"report {report.report_id} saved in {args.data_dir}")
+        return 0
+
+    last = max(g.season for g in games)
+    check = walk_forward(games, lambda: make_model(args.model, params), last, last, clock)
+    metrics = {}
+    if check.seasons:
+        m = check.seasons[0].metrics
+        metrics = {
+            "season": last, "n_games": m.n_games, "log_loss": m.log_loss,
+            "brier": m.brier, "accuracy": m.accuracy,
+        }  # fmt: skip
+    version = train(make_model(args.model, params), History(games), clock, metrics)
+    save_model(store, version)
+    seasons = version.training_seasons
+    print(
+        f"model {version.version} trained on {seasons[0]}-{seasons[-1]}, saved in {args.data_dir}"
+    )
+    return 0
+
+
+def _param(text: str) -> tuple[str, float]:
+    name, sep, value = text.partition("=")
+    if not sep:
+        raise SystemExit(f"--param wants NAME=VALUE, got {text!r}")
+    return name, float(value)
+
+
+def _print_report(report: EvaluationReport) -> None:
+    print(f"{report.model_kind} {report.params}")
+    print("season  games  log-loss  brier   accuracy")
+    for s in report.seasons:
+        m = s.metrics
+        print(f"{s.season}  {m.n_games:5d}  {m.log_loss:.4f}    {m.brier:.4f}  {m.accuracy:.4f}")
 
 
 def _transport(args: argparse.Namespace) -> Transport:
