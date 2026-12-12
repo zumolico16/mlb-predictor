@@ -1,0 +1,4365 @@
+{
+ "teams": {
+  "away": {
+   "team": {
+    "id": 120,
+    "abbreviation": "WSH"
+   },
+   "teamStats": {
+    "batting": {
+     "runs": 1,
+     "doubles": 1,
+     "triples": 0,
+     "homeRuns": 0,
+     "strikeOuts": 11,
+     "baseOnBalls": 4,
+     "intentionalWalks": 0,
+     "hits": 4,
+     "hitByPitch": 1,
+     "atBats": 30,
+     "caughtStealing": 0,
+     "stolenBases": 0,
+     "groundIntoDoublePlay": 0,
+     "plateAppearances": 36,
+     "rbi": 1,
+     "leftOnBase": 15,
+     "sacBunts": 0,
+     "sacFlies": 1
+    },
+    "pitching": {
+     "runs": 15,
+     "doubles": 3,
+     "triples": 0,
+     "homeRuns": 3,
+     "strikeOuts": 6,
+     "baseOnBalls": 7,
+     "intentionalWalks": 0,
+     "hits": 13,
+     "hitByPitch": 3,
+     "atBats": 36,
+     "caughtStealing": 0,
+     "stolenBases": 0,
+     "numberOfPitches": 152,
+     "earnedRuns": 15,
+     "battersFaced": 46,
+     "outs": 24,
+     "strikes": 92,
+     "rbi": 15,
+     "inheritedRunners": 0,
+     "inheritedRunnersScored": 0,
+     "sacBunts": 0,
+     "sacFlies": 0
+    }
+   },
+   "players": {
+    "ID695578": {
+     "person": {
+      "id": 695578,
+      "fullName": "James Wood"
+     },
+     "jerseyNumber": "29",
+     "position": {
+      "abbreviation": "RF"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "battingOrder": "100",
+     "stats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 3,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 4,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 4,
+       "rbi": 0,
+       "leftOnBase": 2,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 91,
+       "doubles": 23,
+       "triples": 1,
+       "homeRuns": 28,
+       "strikeOuts": 136,
+       "baseOnBalls": 80,
+       "intentionalWalks": 8,
+       "hits": 104,
+       "hitByPitch": 4,
+       "atBats": 378,
+       "caughtStealing": 2,
+       "stolenBases": 15,
+       "groundIntoDoublePlay": 3,
+       "plateAppearances": 464,
+       "rbi": 66,
+       "leftOnBase": 137,
+       "sacBunts": 0,
+       "sacFlies": 2
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "RF"
+      }
+     ]
+    },
+    "ID682928": {
+     "person": {
+      "id": 682928,
+      "fullName": "CJ Abrams"
+     },
+     "jerseyNumber": "5",
+     "position": {
+      "abbreviation": "SS"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "battingOrder": "400",
+     "stats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 1,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 4,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 4,
+       "rbi": 0,
+       "leftOnBase": 3,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 57,
+       "doubles": 18,
+       "triples": 2,
+       "homeRuns": 20,
+       "strikeOuts": 86,
+       "baseOnBalls": 34,
+       "intentionalWalks": 2,
+       "hits": 97,
+       "hitByPitch": 10,
+       "atBats": 354,
+       "caughtStealing": 4,
+       "stolenBases": 15,
+       "groundIntoDoublePlay": 5,
+       "plateAppearances": 404,
+       "rbi": 68,
+       "leftOnBase": 139,
+       "sacBunts": 0,
+       "sacFlies": 6
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "SS"
+      }
+     ]
+    },
+    "ID683083": {
+     "person": {
+      "id": 683083,
+      "fullName": "Nasim Nuñez"
+     },
+     "jerseyNumber": "26",
+     "position": {
+      "abbreviation": "2B"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "battingOrder": "700",
+     "stats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 1,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 2,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 41,
+       "doubles": 4,
+       "triples": 3,
+       "homeRuns": 1,
+       "strikeOuts": 73,
+       "baseOnBalls": 34,
+       "intentionalWalks": 0,
+       "hits": 67,
+       "hitByPitch": 1,
+       "atBats": 272,
+       "caughtStealing": 4,
+       "stolenBases": 35,
+       "groundIntoDoublePlay": 4,
+       "plateAppearances": 314,
+       "rbi": 28,
+       "leftOnBase": 119,
+       "sacBunts": 6,
+       "sacFlies": 1
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "2B"
+      }
+     ]
+    },
+    "ID676917": {
+     "person": {
+      "id": 676917,
+      "fullName": "Cade Cavalli"
+     },
+     "jerseyNumber": "24",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 53,
+       "doubles": 15,
+       "triples": 0,
+       "homeRuns": 9,
+       "strikeOuts": 119,
+       "baseOnBalls": 32,
+       "intentionalWalks": 0,
+       "hits": 105,
+       "hitByPitch": 12,
+       "atBats": 405,
+       "caughtStealing": 2,
+       "stolenBases": 6,
+       "numberOfPitches": 1777,
+       "wins": 6,
+       "losses": 4,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 44,
+       "battersFaced": 454,
+       "outs": 314,
+       "strikes": 1169,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 1,
+       "sacFlies": 4
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID695670": {
+     "person": {
+      "id": 695670,
+      "fullName": "Harry Ford"
+     },
+     "jerseyNumber": "17",
+     "position": {
+      "abbreviation": "C"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 3,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 1,
+       "strikeOuts": 2,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 2,
+       "hitByPitch": 0,
+       "atBats": 5,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 6,
+       "rbi": 3,
+       "leftOnBase": 2,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID665953": {
+     "person": {
+      "id": 665953,
+      "fullName": "Andrés Chaparro"
+     },
+     "jerseyNumber": "87",
+     "position": {
+      "abbreviation": "1B"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 13,
+       "doubles": 3,
+       "triples": 0,
+       "homeRuns": 3,
+       "strikeOuts": 18,
+       "baseOnBalls": 11,
+       "intentionalWalks": 0,
+       "hits": 13,
+       "hitByPitch": 1,
+       "atBats": 59,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 2,
+       "plateAppearances": 71,
+       "rbi": 15,
+       "leftOnBase": 18,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID696285": {
+     "person": {
+      "id": 696285,
+      "fullName": "Jacob Young"
+     },
+     "jerseyNumber": "30",
+     "position": {
+      "abbreviation": "CF"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 36,
+       "doubles": 12,
+       "triples": 2,
+       "homeRuns": 8,
+       "strikeOuts": 54,
+       "baseOnBalls": 17,
+       "intentionalWalks": 0,
+       "hits": 61,
+       "hitByPitch": 4,
+       "atBats": 272,
+       "caughtStealing": 2,
+       "stolenBases": 9,
+       "groundIntoDoublePlay": 5,
+       "plateAppearances": 294,
+       "rbi": 32,
+       "leftOnBase": 112,
+       "sacBunts": 1,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID664875": {
+     "person": {
+      "id": 664875,
+      "fullName": "Justin Lawrence"
+     },
+     "jerseyNumber": "44",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 35,
+       "doubles": 10,
+       "triples": 1,
+       "homeRuns": 9,
+       "strikeOuts": 43,
+       "baseOnBalls": 28,
+       "intentionalWalks": 1,
+       "hits": 39,
+       "hitByPitch": 6,
+       "atBats": 142,
+       "caughtStealing": 0,
+       "stolenBases": 4,
+       "numberOfPitches": 684,
+       "wins": 0,
+       "losses": 3,
+       "saves": 1,
+       "holds": 2,
+       "blownSaves": 1,
+       "earnedRuns": 28,
+       "battersFaced": 177,
+       "outs": 103,
+       "strikes": 401,
+       "rbi": 0,
+       "inheritedRunners": 9,
+       "inheritedRunnersScored": 5,
+       "sacBunts": 0,
+       "sacFlies": 1
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID683000": {
+     "person": {
+      "id": 683000,
+      "fullName": "Riley Cornelio"
+     },
+     "jerseyNumber": "74",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 12,
+       "doubles": 3,
+       "triples": 0,
+       "homeRuns": 1,
+       "strikeOuts": 17,
+       "baseOnBalls": 13,
+       "intentionalWalks": 0,
+       "hits": 16,
+       "hitByPitch": 0,
+       "atBats": 55,
+       "caughtStealing": 0,
+       "stolenBases": 1,
+       "numberOfPitches": 298,
+       "wins": 0,
+       "losses": 1,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 1,
+       "earnedRuns": 11,
+       "battersFaced": 72,
+       "outs": 44,
+       "strikes": 181,
+       "rbi": 0,
+       "inheritedRunners": 3,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 1,
+       "sacFlies": 3
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID687223": {
+     "person": {
+      "id": 687223,
+      "fullName": "Carson Palmquist"
+     },
+     "jerseyNumber": "51",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {
+       "runs": 1,
+       "doubles": 1,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 1,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 1,
+       "hitByPitch": 1,
+       "atBats": 2,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 7,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 1,
+       "battersFaced": 3,
+       "outs": 1,
+       "strikes": 4,
+       "rbi": 3,
+       "inheritedRunners": 2,
+       "inheritedRunnersScored": 2,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 7,
+       "doubles": 2,
+       "triples": 0,
+       "homeRuns": 1,
+       "strikeOuts": 12,
+       "baseOnBalls": 2,
+       "intentionalWalks": 0,
+       "hits": 12,
+       "hitByPitch": 2,
+       "atBats": 39,
+       "caughtStealing": 1,
+       "stolenBases": 3,
+       "numberOfPitches": 179,
+       "wins": 0,
+       "losses": 1,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 7,
+       "battersFaced": 43,
+       "outs": 29,
+       "strikes": 120,
+       "rbi": 3,
+       "inheritedRunners": 2,
+       "inheritedRunnersScored": 2,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "P"
+      }
+     ]
+    },
+    "ID687377": {
+     "person": {
+      "id": 687377,
+      "fullName": "Orlando Ribalta"
+     },
+     "jerseyNumber": "64",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 14,
+       "doubles": 5,
+       "triples": 0,
+       "homeRuns": 3,
+       "strikeOuts": 23,
+       "baseOnBalls": 11,
+       "intentionalWalks": 0,
+       "hits": 23,
+       "hitByPitch": 0,
+       "atBats": 101,
+       "caughtStealing": 1,
+       "stolenBases": 0,
+       "numberOfPitches": 499,
+       "wins": 0,
+       "losses": 1,
+       "saves": 2,
+       "holds": 8,
+       "blownSaves": 3,
+       "earnedRuns": 12,
+       "battersFaced": 114,
+       "outs": 83,
+       "strikes": 323,
+       "rbi": 0,
+       "inheritedRunners": 14,
+       "inheritedRunnersScored": 5,
+       "sacBunts": 1,
+       "sacFlies": 1
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID678391": {
+     "person": {
+      "id": 678391,
+      "fullName": "Jorbit Vivas"
+     },
+     "jerseyNumber": "84",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "battingOrder": "800",
+     "stats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 1,
+       "hitByPitch": 0,
+       "atBats": 2,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 4,
+       "rbi": 1,
+       "leftOnBase": 2,
+       "sacBunts": 0,
+       "sacFlies": 1
+      },
+      "pitching": {
+       "runs": 1,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 1,
+       "hitByPitch": 1,
+       "atBats": 4,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 17,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 1,
+       "battersFaced": 6,
+       "outs": 3,
+       "strikes": 7,
+       "rbi": 1,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 21,
+       "doubles": 8,
+       "triples": 0,
+       "homeRuns": 3,
+       "strikeOuts": 27,
+       "baseOnBalls": 20,
+       "intentionalWalks": 0,
+       "hits": 44,
+       "hitByPitch": 4,
+       "atBats": 184,
+       "caughtStealing": 1,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 3,
+       "plateAppearances": 214,
+       "rbi": 17,
+       "leftOnBase": 86,
+       "sacBunts": 2,
+       "sacFlies": 3
+      },
+      "pitching": {
+       "runs": 6,
+       "doubles": 3,
+       "triples": 0,
+       "homeRuns": 1,
+       "strikeOuts": 0,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 8,
+       "hitByPitch": 1,
+       "atBats": 16,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 39,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 5,
+       "battersFaced": 18,
+       "outs": 8,
+       "strikes": 23,
+       "rbi": 1,
+       "inheritedRunners": 2,
+       "inheritedRunnersScored": 2,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "3B"
+      },
+      {
+       "abbreviation": "2B"
+      },
+      {
+       "abbreviation": "P"
+      }
+     ]
+    },
+    "ID686611": {
+     "person": {
+      "id": 686611,
+      "fullName": "Dylan Crews"
+     },
+     "jerseyNumber": "3",
+     "position": {
+      "abbreviation": "CF"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "battingOrder": "900",
+     "stats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 1,
+       "atBats": 3,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 4,
+       "rbi": 0,
+       "leftOnBase": 2,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 27,
+       "doubles": 6,
+       "triples": 0,
+       "homeRuns": 6,
+       "strikeOuts": 44,
+       "baseOnBalls": 11,
+       "intentionalWalks": 0,
+       "hits": 38,
+       "hitByPitch": 5,
+       "atBats": 183,
+       "caughtStealing": 0,
+       "stolenBases": 6,
+       "groundIntoDoublePlay": 3,
+       "plateAppearances": 199,
+       "rbi": 19,
+       "leftOnBase": 77,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "CF"
+      }
+     ]
+    },
+    "ID641793": {
+     "person": {
+      "id": 641793,
+      "fullName": "Zack Littell"
+     },
+     "jerseyNumber": "18",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {
+       "runs": 8,
+       "doubles": 2,
+       "triples": 0,
+       "homeRuns": 2,
+       "strikeOuts": 4,
+       "baseOnBalls": 4,
+       "intentionalWalks": 0,
+       "hits": 8,
+       "hitByPitch": 1,
+       "atBats": 25,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 96,
+       "wins": 0,
+       "losses": 1,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 8,
+       "battersFaced": 30,
+       "outs": 18,
+       "strikes": 61,
+       "rbi": 8,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 64,
+       "doubles": 13,
+       "triples": 1,
+       "homeRuns": 25,
+       "strikeOuts": 61,
+       "baseOnBalls": 30,
+       "intentionalWalks": 0,
+       "hits": 100,
+       "hitByPitch": 3,
+       "atBats": 375,
+       "caughtStealing": 5,
+       "stolenBases": 8,
+       "numberOfPitches": 1532,
+       "wins": 7,
+       "losses": 7,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 57,
+       "battersFaced": 414,
+       "outs": 288,
+       "strikes": 994,
+       "rbi": 8,
+       "inheritedRunners": 3,
+       "inheritedRunnersScored": 3,
+       "sacBunts": 1,
+       "sacFlies": 5
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "P"
+      }
+     ]
+    },
+    "ID668820": {
+     "person": {
+      "id": 668820,
+      "fullName": "Max Kranick"
+     },
+     "jerseyNumber": "35",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {
+       "runs": 5,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 1,
+       "strikeOuts": 1,
+       "baseOnBalls": 2,
+       "intentionalWalks": 0,
+       "hits": 3,
+       "hitByPitch": 0,
+       "atBats": 5,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 32,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 5,
+       "battersFaced": 7,
+       "outs": 2,
+       "strikes": 20,
+       "rbi": 3,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 5,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 1,
+       "strikeOuts": 1,
+       "baseOnBalls": 2,
+       "intentionalWalks": 0,
+       "hits": 3,
+       "hitByPitch": 0,
+       "atBats": 5,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 32,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 5,
+       "battersFaced": 7,
+       "outs": 2,
+       "strikes": 20,
+       "rbi": 3,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "P"
+      }
+     ]
+    },
+    "ID660688": {
+     "person": {
+      "id": 660688,
+      "fullName": "Keibert Ruiz"
+     },
+     "jerseyNumber": "20",
+     "position": {
+      "abbreviation": "C"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "battingOrder": "500",
+     "stats": {
+      "batting": {
+       "runs": 1,
+       "doubles": 1,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 2,
+       "hitByPitch": 0,
+       "atBats": 4,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 4,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 30,
+       "doubles": 18,
+       "triples": 0,
+       "homeRuns": 7,
+       "strikeOuts": 27,
+       "baseOnBalls": 7,
+       "intentionalWalks": 0,
+       "hits": 57,
+       "hitByPitch": 2,
+       "atBats": 204,
+       "caughtStealing": 1,
+       "stolenBases": 2,
+       "groundIntoDoublePlay": 5,
+       "plateAppearances": 216,
+       "rbi": 35,
+       "leftOnBase": 96,
+       "sacBunts": 0,
+       "sacFlies": 3
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "C"
+      }
+     ]
+    },
+    "ID656492": {
+     "person": {
+      "id": 656492,
+      "fullName": "Foster Griffin"
+     },
+     "jerseyNumber": "22",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 39,
+       "doubles": 13,
+       "triples": 0,
+       "homeRuns": 17,
+       "strikeOuts": 109,
+       "baseOnBalls": 26,
+       "intentionalWalks": 0,
+       "hits": 86,
+       "hitByPitch": 7,
+       "atBats": 410,
+       "caughtStealing": 0,
+       "stolenBases": 6,
+       "numberOfPitches": 1771,
+       "wins": 10,
+       "losses": 2,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 34,
+       "battersFaced": 445,
+       "outs": 331,
+       "strikes": 1183,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 1,
+       "sacFlies": 1
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID690925": {
+     "person": {
+      "id": 690925,
+      "fullName": "Clayton Beeter"
+     },
+     "jerseyNumber": "39",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 11,
+       "doubles": 3,
+       "triples": 0,
+       "homeRuns": 4,
+       "strikeOuts": 31,
+       "baseOnBalls": 18,
+       "intentionalWalks": 3,
+       "hits": 18,
+       "hitByPitch": 2,
+       "atBats": 95,
+       "caughtStealing": 2,
+       "stolenBases": 6,
+       "numberOfPitches": 458,
+       "wins": 3,
+       "losses": 2,
+       "saves": 7,
+       "holds": 5,
+       "blownSaves": 5,
+       "earnedRuns": 11,
+       "battersFaced": 118,
+       "outs": 82,
+       "strikes": 279,
+       "rbi": 0,
+       "inheritedRunners": 24,
+       "inheritedRunnersScored": 8,
+       "sacBunts": 2,
+       "sacFlies": 1
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID676680": {
+     "person": {
+      "id": 676680,
+      "fullName": "Tom Cosgrove"
+     },
+     "jerseyNumber": "34",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 2,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 1,
+       "hitByPitch": 0,
+       "atBats": 6,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 33,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 2,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 7,
+       "outs": 6,
+       "strikes": 23,
+       "rbi": 0,
+       "inheritedRunners": 1,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID671277": {
+     "person": {
+      "id": 671277,
+      "fullName": "Luis García Jr."
+     },
+     "jerseyNumber": "2",
+     "position": {
+      "abbreviation": "1B"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "battingOrder": "200",
+     "stats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 3,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 4,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 4,
+       "rbi": 0,
+       "leftOnBase": 2,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 45,
+       "doubles": 16,
+       "triples": 3,
+       "homeRuns": 20,
+       "strikeOuts": 51,
+       "baseOnBalls": 15,
+       "intentionalWalks": 0,
+       "hits": 86,
+       "hitByPitch": 0,
+       "atBats": 307,
+       "caughtStealing": 1,
+       "stolenBases": 4,
+       "groundIntoDoublePlay": 6,
+       "plateAppearances": 323,
+       "rbi": 68,
+       "leftOnBase": 124,
+       "sacBunts": 0,
+       "sacFlies": 1
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "1B"
+      }
+     ]
+    },
+    "ID678554": {
+     "person": {
+      "id": 678554,
+      "fullName": "Curtis Mead"
+     },
+     "jerseyNumber": "45",
+     "position": {
+      "abbreviation": "3B"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "battingOrder": "701",
+     "stats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 2,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 2,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 2,
+       "rbi": 0,
+       "leftOnBase": 3,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 46,
+       "doubles": 16,
+       "triples": 1,
+       "homeRuns": 17,
+       "strikeOuts": 58,
+       "baseOnBalls": 33,
+       "intentionalWalks": 0,
+       "hits": 68,
+       "hitByPitch": 4,
+       "atBats": 267,
+       "caughtStealing": 2,
+       "stolenBases": 5,
+       "groundIntoDoublePlay": 6,
+       "plateAppearances": 304,
+       "rbi": 47,
+       "leftOnBase": 118,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "PH"
+      },
+      {
+       "abbreviation": "3B"
+      }
+     ]
+    },
+    "ID695734": {
+     "person": {
+      "id": 695734,
+      "fullName": "Daylen Lile"
+     },
+     "jerseyNumber": "4",
+     "position": {
+      "abbreviation": "LF"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "battingOrder": "600",
+     "stats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 1,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 1,
+       "hitByPitch": 0,
+       "atBats": 3,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 4,
+       "rbi": 0,
+       "leftOnBase": 1,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 50,
+       "doubles": 21,
+       "triples": 3,
+       "homeRuns": 11,
+       "strikeOuts": 74,
+       "baseOnBalls": 25,
+       "intentionalWalks": 1,
+       "hits": 94,
+       "hitByPitch": 5,
+       "atBats": 379,
+       "caughtStealing": 5,
+       "stolenBases": 9,
+       "groundIntoDoublePlay": 6,
+       "plateAppearances": 413,
+       "rbi": 48,
+       "leftOnBase": 176,
+       "sacBunts": 0,
+       "sacFlies": 4
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "LF"
+      }
+     ]
+    },
+    "ID677588": {
+     "person": {
+      "id": 677588,
+      "fullName": "José Tena"
+     },
+     "jerseyNumber": "8",
+     "position": {
+      "abbreviation": "2B"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "battingOrder": "300",
+     "stats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 1,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 3,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 4,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 24,
+       "doubles": 10,
+       "triples": 2,
+       "homeRuns": 5,
+       "strikeOuts": 57,
+       "baseOnBalls": 15,
+       "intentionalWalks": 0,
+       "hits": 42,
+       "hitByPitch": 2,
+       "atBats": 174,
+       "caughtStealing": 1,
+       "stolenBases": 3,
+       "groundIntoDoublePlay": 6,
+       "plateAppearances": 191,
+       "rbi": 20,
+       "leftOnBase": 88,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "DH"
+      },
+      {
+       "abbreviation": "2B"
+      }
+     ]
+    },
+    "ID674841": {
+     "person": {
+      "id": 674841,
+      "fullName": "Andrew Alvarez"
+     },
+     "jerseyNumber": "54",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 120,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 22,
+       "doubles": 11,
+       "triples": 3,
+       "homeRuns": 2,
+       "strikeOuts": 53,
+       "baseOnBalls": 22,
+       "intentionalWalks": 0,
+       "hits": 49,
+       "hitByPitch": 2,
+       "atBats": 186,
+       "caughtStealing": 2,
+       "stolenBases": 5,
+       "numberOfPitches": 855,
+       "wins": 2,
+       "losses": 3,
+       "saves": 1,
+       "holds": 2,
+       "blownSaves": 0,
+       "earnedRuns": 22,
+       "battersFaced": 212,
+       "outs": 147,
+       "strikes": 525,
+       "rbi": 0,
+       "inheritedRunners": 2,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 2
+      }
+     },
+     "gameStatus": {}
+    }
+   },
+   "batters": [
+    695578,
+    671277,
+    677588,
+    682928,
+    660688,
+    695734,
+    683083,
+    678554,
+    678391,
+    686611,
+    641793,
+    668820,
+    687223
+   ],
+   "pitchers": [
+    641793,
+    668820,
+    687223,
+    678391
+   ],
+   "bench": [
+    665953,
+    695670,
+    696285
+   ],
+   "bullpen": [
+    674841,
+    690925,
+    676917,
+    683000,
+    676680,
+    656492,
+    664875,
+    687377
+   ],
+   "battingOrder": [
+    695578,
+    671277,
+    677588,
+    682928,
+    660688,
+    695734,
+    678554,
+    678391,
+    686611
+   ],
+   "info": [
+    {},
+    {}
+   ],
+   "note": [
+    {}
+   ]
+  },
+  "home": {
+   "team": {
+    "id": 133,
+    "abbreviation": "ATH"
+   },
+   "teamStats": {
+    "batting": {
+     "runs": 15,
+     "doubles": 3,
+     "triples": 0,
+     "homeRuns": 3,
+     "strikeOuts": 6,
+     "baseOnBalls": 7,
+     "intentionalWalks": 0,
+     "hits": 13,
+     "hitByPitch": 3,
+     "atBats": 36,
+     "caughtStealing": 0,
+     "stolenBases": 0,
+     "groundIntoDoublePlay": 1,
+     "plateAppearances": 46,
+     "rbi": 15,
+     "leftOnBase": 19,
+     "sacBunts": 0,
+     "sacFlies": 0
+    },
+    "pitching": {
+     "runs": 1,
+     "doubles": 1,
+     "triples": 0,
+     "homeRuns": 0,
+     "strikeOuts": 11,
+     "baseOnBalls": 4,
+     "intentionalWalks": 0,
+     "hits": 4,
+     "hitByPitch": 1,
+     "atBats": 30,
+     "caughtStealing": 0,
+     "stolenBases": 0,
+     "numberOfPitches": 136,
+     "earnedRuns": 1,
+     "battersFaced": 36,
+     "outs": 27,
+     "strikes": 80,
+     "rbi": 1,
+     "inheritedRunners": 0,
+     "inheritedRunnersScored": 0,
+     "sacBunts": 0,
+     "sacFlies": 1
+    }
+   },
+   "players": {
+    "ID671732": {
+     "person": {
+      "id": 671732,
+      "fullName": "Lawrence Butler"
+     },
+     "jerseyNumber": "4",
+     "position": {
+      "abbreviation": "CF"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "battingOrder": "800",
+     "stats": {
+      "batting": {
+       "runs": 1,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 1,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 4,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 5,
+       "rbi": 1,
+       "leftOnBase": 3,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 32,
+       "doubles": 9,
+       "triples": 0,
+       "homeRuns": 5,
+       "strikeOuts": 76,
+       "baseOnBalls": 34,
+       "intentionalWalks": 1,
+       "hits": 48,
+       "hitByPitch": 1,
+       "atBats": 248,
+       "caughtStealing": 3,
+       "stolenBases": 6,
+       "groundIntoDoublePlay": 3,
+       "plateAppearances": 283,
+       "rbi": 23,
+       "leftOnBase": 104,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "CF"
+      }
+     ]
+    },
+    "ID641680": {
+     "person": {
+      "id": 641680,
+      "fullName": "Jonah Heim"
+     },
+     "jerseyNumber": "15",
+     "position": {
+      "abbreviation": "DH"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "battingOrder": "700",
+     "stats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 2,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 1,
+       "hitByPitch": 0,
+       "atBats": 5,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 5,
+       "rbi": 1,
+       "leftOnBase": 6,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 20,
+       "doubles": 9,
+       "triples": 0,
+       "homeRuns": 9,
+       "strikeOuts": 37,
+       "baseOnBalls": 13,
+       "intentionalWalks": 0,
+       "hits": 39,
+       "hitByPitch": 1,
+       "atBats": 169,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 3,
+       "plateAppearances": 185,
+       "rbi": 30,
+       "leftOnBase": 90,
+       "sacBunts": 0,
+       "sacFlies": 2
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "DH"
+      }
+     ]
+    },
+    "ID695720": {
+     "person": {
+      "id": 695720,
+      "fullName": "Tommy White"
+     },
+     "jerseyNumber": "47",
+     "position": {
+      "abbreviation": "1B"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 1,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 1,
+       "hitByPitch": 0,
+       "atBats": 4,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 4,
+       "rbi": 0,
+       "leftOnBase": 1,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID622268": {
+     "person": {
+      "id": 622268,
+      "fullName": "Donovan Walton"
+     },
+     "jerseyNumber": "29",
+     "position": {
+      "abbreviation": "2B"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "battingOrder": "600",
+     "stats": {
+      "batting": {
+       "runs": 2,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 3,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 1,
+       "atBats": 1,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 5,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 16,
+       "doubles": 8,
+       "triples": 0,
+       "homeRuns": 3,
+       "strikeOuts": 19,
+       "baseOnBalls": 9,
+       "intentionalWalks": 0,
+       "hits": 29,
+       "hitByPitch": 1,
+       "atBats": 95,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 2,
+       "plateAppearances": 106,
+       "rbi": 12,
+       "leftOnBase": 40,
+       "sacBunts": 1,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "2B"
+      }
+     ]
+    },
+    "ID669372": {
+     "person": {
+      "id": 669372,
+      "fullName": "J.T. Ginn"
+     },
+     "jerseyNumber": "35",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 7,
+       "baseOnBalls": 3,
+       "intentionalWalks": 0,
+       "hits": 1,
+       "hitByPitch": 0,
+       "atBats": 20,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 82,
+       "wins": 1,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 23,
+       "outs": 19,
+       "strikes": 50,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 46,
+       "doubles": 15,
+       "triples": 0,
+       "homeRuns": 13,
+       "strikeOuts": 100,
+       "baseOnBalls": 49,
+       "intentionalWalks": 1,
+       "hits": 84,
+       "hitByPitch": 6,
+       "atBats": 399,
+       "caughtStealing": 2,
+       "stolenBases": 8,
+       "numberOfPitches": 1728,
+       "wins": 8,
+       "losses": 6,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 1,
+       "earnedRuns": 42,
+       "battersFaced": 457,
+       "outs": 328,
+       "strikes": 1057,
+       "rbi": 0,
+       "inheritedRunners": 4,
+       "inheritedRunnersScored": 1,
+       "sacBunts": 1,
+       "sacFlies": 2
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "P"
+      }
+     ]
+    },
+    "ID664129": {
+     "person": {
+      "id": 664129,
+      "fullName": "Geoff Hartlieb"
+     },
+     "jerseyNumber": "31",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 5,
+       "doubles": 3,
+       "triples": 0,
+       "homeRuns": 1,
+       "strikeOuts": 3,
+       "baseOnBalls": 3,
+       "intentionalWalks": 0,
+       "hits": 11,
+       "hitByPitch": 0,
+       "atBats": 35,
+       "caughtStealing": 0,
+       "stolenBases": 1,
+       "numberOfPitches": 129,
+       "wins": 1,
+       "losses": 1,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 5,
+       "battersFaced": 39,
+       "outs": 26,
+       "strikes": 82,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 1
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID643446": {
+     "person": {
+      "id": 643446,
+      "fullName": "Jeff McNeil"
+     },
+     "jerseyNumber": "22",
+     "position": {
+      "abbreviation": "1B"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "battingOrder": "900",
+     "stats": {
+      "batting": {
+       "runs": 2,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 3,
+       "hitByPitch": 0,
+       "atBats": 5,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 5,
+       "rbi": 2,
+       "leftOnBase": 1,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 25,
+       "doubles": 11,
+       "triples": 0,
+       "homeRuns": 3,
+       "strikeOuts": 36,
+       "baseOnBalls": 21,
+       "intentionalWalks": 1,
+       "hits": 63,
+       "hitByPitch": 4,
+       "atBats": 270,
+       "caughtStealing": 2,
+       "stolenBases": 1,
+       "groundIntoDoublePlay": 9,
+       "plateAppearances": 299,
+       "rbi": 28,
+       "leftOnBase": 121,
+       "sacBunts": 1,
+       "sacFlies": 3
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "1B"
+      }
+     ]
+    },
+    "ID811965": {
+     "person": {
+      "id": 811965,
+      "fullName": "Joshua Kuroda-Grauer"
+     },
+     "jerseyNumber": "44",
+     "position": {
+      "abbreviation": "3B"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "battingOrder": "500",
+     "stats": {
+      "batting": {
+       "runs": 2,
+       "doubles": 1,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 1,
+       "hitByPitch": 0,
+       "atBats": 4,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 5,
+       "rbi": 2,
+       "leftOnBase": 2,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 7,
+       "doubles": 7,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 6,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 22,
+       "hitByPitch": 1,
+       "atBats": 53,
+       "caughtStealing": 1,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 3,
+       "plateAppearances": 55,
+       "rbi": 3,
+       "leftOnBase": 14,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "3B"
+      }
+     ]
+    },
+    "ID666126": {
+     "person": {
+      "id": 666126,
+      "fullName": "Carlos Cortes"
+     },
+     "jerseyNumber": "26",
+     "position": {
+      "abbreviation": "RF"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "battingOrder": "400",
+     "stats": {
+      "batting": {
+       "runs": 2,
+       "doubles": 1,
+       "triples": 0,
+       "homeRuns": 1,
+       "strikeOuts": 1,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 2,
+       "hitByPitch": 1,
+       "atBats": 4,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 1,
+       "plateAppearances": 5,
+       "rbi": 2,
+       "leftOnBase": 2,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 22,
+       "doubles": 12,
+       "triples": 1,
+       "homeRuns": 7,
+       "strikeOuts": 32,
+       "baseOnBalls": 22,
+       "intentionalWalks": 0,
+       "hits": 60,
+       "hitByPitch": 4,
+       "atBats": 212,
+       "caughtStealing": 0,
+       "stolenBases": 1,
+       "groundIntoDoublePlay": 9,
+       "plateAppearances": 239,
+       "rbi": 25,
+       "leftOnBase": 96,
+       "sacBunts": 0,
+       "sacFlies": 1
+      },
+      "pitching": {
+       "runs": 8,
+       "doubles": 2,
+       "triples": 0,
+       "homeRuns": 3,
+       "strikeOuts": 1,
+       "baseOnBalls": 5,
+       "intentionalWalks": 0,
+       "hits": 11,
+       "hitByPitch": 0,
+       "atBats": 27,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 99,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 7,
+       "battersFaced": 32,
+       "outs": 17,
+       "strikes": 56,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "RF"
+      }
+     ]
+    },
+    "ID660761": {
+     "person": {
+      "id": 660761,
+      "fullName": "José Suarez"
+     },
+     "jerseyNumber": "54",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 28,
+       "doubles": 13,
+       "triples": 0,
+       "homeRuns": 4,
+       "strikeOuts": 56,
+       "baseOnBalls": 22,
+       "intentionalWalks": 1,
+       "hits": 56,
+       "hitByPitch": 3,
+       "atBats": 199,
+       "caughtStealing": 2,
+       "stolenBases": 1,
+       "numberOfPitches": 885,
+       "wins": 1,
+       "losses": 2,
+       "saves": 1,
+       "holds": 1,
+       "blownSaves": 0,
+       "earnedRuns": 26,
+       "battersFaced": 227,
+       "outs": 154,
+       "strikes": 556,
+       "rbi": 0,
+       "inheritedRunners": 21,
+       "inheritedRunnersScored": 13,
+       "sacBunts": 2,
+       "sacFlies": 1
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID682052": {
+     "person": {
+      "id": 682052,
+      "fullName": "Jacob Lopez"
+     },
+     "jerseyNumber": "57",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 43,
+       "doubles": 12,
+       "triples": 0,
+       "homeRuns": 11,
+       "strikeOuts": 43,
+       "baseOnBalls": 34,
+       "intentionalWalks": 0,
+       "hits": 65,
+       "hitByPitch": 0,
+       "atBats": 222,
+       "caughtStealing": 2,
+       "stolenBases": 7,
+       "numberOfPitches": 1053,
+       "wins": 4,
+       "losses": 3,
+       "saves": 0,
+       "holds": 1,
+       "blownSaves": 0,
+       "earnedRuns": 42,
+       "battersFaced": 262,
+       "outs": 166,
+       "strikes": 635,
+       "rbi": 0,
+       "inheritedRunners": 1,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 2,
+       "sacFlies": 4
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID675961": {
+     "person": {
+      "id": 675961,
+      "fullName": "Alika Williams"
+     },
+     "jerseyNumber": "12",
+     "position": {
+      "abbreviation": "SS"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 12,
+       "doubles": 7,
+       "triples": 0,
+       "homeRuns": 2,
+       "strikeOuts": 27,
+       "baseOnBalls": 3,
+       "intentionalWalks": 0,
+       "hits": 22,
+       "hitByPitch": 0,
+       "atBats": 85,
+       "caughtStealing": 1,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 2,
+       "plateAppearances": 89,
+       "rbi": 8,
+       "leftOnBase": 37,
+       "sacBunts": 1,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID691016": {
+     "person": {
+      "id": 691016,
+      "fullName": "Tyler Soderstrom"
+     },
+     "jerseyNumber": "21",
+     "position": {
+      "abbreviation": "LF"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "battingOrder": "200",
+     "stats": {
+      "batting": {
+       "runs": 3,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 1,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 2,
+       "hitByPitch": 1,
+       "atBats": 4,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 5,
+       "rbi": 2,
+       "leftOnBase": 1,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 47,
+       "doubles": 21,
+       "triples": 2,
+       "homeRuns": 16,
+       "strikeOuts": 63,
+       "baseOnBalls": 45,
+       "intentionalWalks": 4,
+       "hits": 75,
+       "hitByPitch": 3,
+       "atBats": 306,
+       "caughtStealing": 1,
+       "stolenBases": 1,
+       "groundIntoDoublePlay": 7,
+       "plateAppearances": 355,
+       "rbi": 46,
+       "leftOnBase": 146,
+       "sacBunts": 0,
+       "sacFlies": 1
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "LF"
+      }
+     ]
+    },
+    "ID669620": {
+     "person": {
+      "id": 669620,
+      "fullName": "Brady Basso"
+     },
+     "jerseyNumber": "66",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 6,
+       "doubles": 7,
+       "triples": 1,
+       "homeRuns": 1,
+       "strikeOuts": 4,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 11,
+       "hitByPitch": 0,
+       "atBats": 26,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 98,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 1,
+       "blownSaves": 1,
+       "earnedRuns": 6,
+       "battersFaced": 28,
+       "outs": 16,
+       "strikes": 69,
+       "rbi": 0,
+       "inheritedRunners": 3,
+       "inheritedRunnersScored": 2,
+       "sacBunts": 0,
+       "sacFlies": 1
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID695611": {
+     "person": {
+      "id": 695611,
+      "fullName": "Gage Jump"
+     },
+     "jerseyNumber": "61",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 24,
+       "doubles": 13,
+       "triples": 0,
+       "homeRuns": 4,
+       "strikeOuts": 56,
+       "baseOnBalls": 17,
+       "intentionalWalks": 1,
+       "hits": 52,
+       "hitByPitch": 3,
+       "atBats": 197,
+       "caughtStealing": 2,
+       "stolenBases": 3,
+       "numberOfPitches": 897,
+       "wins": 3,
+       "losses": 5,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 22,
+       "battersFaced": 221,
+       "outs": 157,
+       "strikes": 597,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 4
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID665660": {
+     "person": {
+      "id": 665660,
+      "fullName": "Elvis Alvarado"
+     },
+     "jerseyNumber": "37",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 15,
+       "doubles": 7,
+       "triples": 0,
+       "homeRuns": 5,
+       "strikeOuts": 35,
+       "baseOnBalls": 10,
+       "intentionalWalks": 0,
+       "hits": 21,
+       "hitByPitch": 0,
+       "atBats": 98,
+       "caughtStealing": 3,
+       "stolenBases": 1,
+       "numberOfPitches": 472,
+       "wins": 3,
+       "losses": 3,
+       "saves": 2,
+       "holds": 4,
+       "blownSaves": 1,
+       "earnedRuns": 15,
+       "battersFaced": 109,
+       "outs": 82,
+       "strikes": 314,
+       "rbi": 0,
+       "inheritedRunners": 19,
+       "inheritedRunnersScored": 6,
+       "sacBunts": 0,
+       "sacFlies": 1
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID663687": {
+     "person": {
+      "id": 663687,
+      "fullName": "Hogan Harris"
+     },
+     "jerseyNumber": "36",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 1,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 2,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 11,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 2,
+       "outs": 2,
+       "strikes": 6,
+       "rbi": 0,
+       "inheritedRunners": 1,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 17,
+       "doubles": 5,
+       "triples": 0,
+       "homeRuns": 5,
+       "strikeOuts": 57,
+       "baseOnBalls": 27,
+       "intentionalWalks": 2,
+       "hits": 38,
+       "hitByPitch": 4,
+       "atBats": 163,
+       "caughtStealing": 0,
+       "stolenBases": 1,
+       "numberOfPitches": 822,
+       "wins": 3,
+       "losses": 0,
+       "saves": 6,
+       "holds": 10,
+       "blownSaves": 4,
+       "earnedRuns": 16,
+       "battersFaced": 195,
+       "outs": 128,
+       "strikes": 498,
+       "rbi": 0,
+       "inheritedRunners": 31,
+       "inheritedRunnersScored": 7,
+       "sacBunts": 0,
+       "sacFlies": 1
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "P"
+      }
+     ]
+    },
+    "ID665622": {
+     "person": {
+      "id": 665622,
+      "fullName": "Luis Medina"
+     },
+     "jerseyNumber": "46",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {
+       "runs": 1,
+       "doubles": 1,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 1,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 2,
+       "hitByPitch": 0,
+       "atBats": 4,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 12,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 1,
+       "battersFaced": 5,
+       "outs": 3,
+       "strikes": 9,
+       "rbi": 1,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 1
+      }
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 22,
+       "doubles": 9,
+       "triples": 1,
+       "homeRuns": 4,
+       "strikeOuts": 52,
+       "baseOnBalls": 22,
+       "intentionalWalks": 1,
+       "hits": 42,
+       "hitByPitch": 3,
+       "atBats": 164,
+       "caughtStealing": 1,
+       "stolenBases": 1,
+       "numberOfPitches": 737,
+       "wins": 1,
+       "losses": 1,
+       "saves": 0,
+       "holds": 5,
+       "blownSaves": 2,
+       "earnedRuns": 18,
+       "battersFaced": 193,
+       "outs": 131,
+       "strikes": 446,
+       "rbi": 1,
+       "inheritedRunners": 11,
+       "inheritedRunnersScored": 5,
+       "sacBunts": 1,
+       "sacFlies": 3
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "P"
+      }
+     ]
+    },
+    "ID703607": {
+     "person": {
+      "id": 703607,
+      "fullName": "Henry Bolte"
+     },
+     "jerseyNumber": "33",
+     "position": {
+      "abbreviation": "CF"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 18,
+       "doubles": 7,
+       "triples": 0,
+       "homeRuns": 3,
+       "strikeOuts": 57,
+       "baseOnBalls": 15,
+       "intentionalWalks": 0,
+       "hits": 47,
+       "hitByPitch": 8,
+       "atBats": 180,
+       "caughtStealing": 4,
+       "stolenBases": 11,
+       "groundIntoDoublePlay": 3,
+       "plateAppearances": 206,
+       "rbi": 17,
+       "leftOnBase": 61,
+       "sacBunts": 0,
+       "sacFlies": 2
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID687515": {
+     "person": {
+      "id": 687515,
+      "fullName": "Colby Thomas"
+     },
+     "jerseyNumber": "32",
+     "position": {
+      "abbreviation": "RF"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 11,
+       "doubles": 3,
+       "triples": 0,
+       "homeRuns": 4,
+       "strikeOuts": 31,
+       "baseOnBalls": 4,
+       "intentionalWalks": 0,
+       "hits": 20,
+       "hitByPitch": 0,
+       "atBats": 99,
+       "caughtStealing": 1,
+       "stolenBases": 1,
+       "groundIntoDoublePlay": 2,
+       "plateAppearances": 104,
+       "rbi": 11,
+       "leftOnBase": 46,
+       "sacBunts": 1,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID669127": {
+     "person": {
+      "id": 669127,
+      "fullName": "Shea Langeliers"
+     },
+     "jerseyNumber": "23",
+     "position": {
+      "abbreviation": "C"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "battingOrder": "300",
+     "stats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 1,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 1,
+       "baseOnBalls": 2,
+       "intentionalWalks": 0,
+       "hits": 1,
+       "hitByPitch": 0,
+       "atBats": 3,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 5,
+       "rbi": 3,
+       "leftOnBase": 1,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 53,
+       "doubles": 17,
+       "triples": 0,
+       "homeRuns": 22,
+       "strikeOuts": 89,
+       "baseOnBalls": 32,
+       "intentionalWalks": 2,
+       "hits": 92,
+       "hitByPitch": 5,
+       "atBats": 357,
+       "caughtStealing": 1,
+       "stolenBases": 2,
+       "groundIntoDoublePlay": 4,
+       "plateAppearances": 395,
+       "rbi": 50,
+       "leftOnBase": 154,
+       "sacBunts": 0,
+       "sacFlies": 1
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "C"
+      }
+     ]
+    },
+    "ID643410": {
+     "person": {
+      "id": 643410,
+      "fullName": "Mark Leiter Jr."
+     },
+     "jerseyNumber": "38",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 2,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 1,
+       "hitByPitch": 1,
+       "atBats": 4,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 31,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 6,
+       "outs": 3,
+       "strikes": 15,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 16,
+       "doubles": 5,
+       "triples": 0,
+       "homeRuns": 2,
+       "strikeOuts": 38,
+       "baseOnBalls": 11,
+       "intentionalWalks": 1,
+       "hits": 33,
+       "hitByPitch": 4,
+       "atBats": 128,
+       "caughtStealing": 2,
+       "stolenBases": 4,
+       "numberOfPitches": 551,
+       "wins": 0,
+       "losses": 1,
+       "saves": 4,
+       "holds": 5,
+       "blownSaves": 2,
+       "earnedRuns": 16,
+       "battersFaced": 144,
+       "outs": 101,
+       "strikes": 353,
+       "rbi": 0,
+       "inheritedRunners": 5,
+       "inheritedRunnersScored": 3,
+       "sacBunts": 0,
+       "sacFlies": 1
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "P"
+      }
+     ]
+    },
+    "ID814305": {
+     "person": {
+      "id": 814305,
+      "fullName": "Yunior Tur"
+     },
+     "jerseyNumber": "70",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 6,
+       "doubles": 2,
+       "triples": 0,
+       "homeRuns": 1,
+       "strikeOuts": 2,
+       "baseOnBalls": 1,
+       "intentionalWalks": 0,
+       "hits": 7,
+       "hitByPitch": 0,
+       "atBats": 13,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 47,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 6,
+       "battersFaced": 14,
+       "outs": 6,
+       "strikes": 34,
+       "rbi": 0,
+       "inheritedRunners": 2,
+       "inheritedRunnersScored": 2,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID678022": {
+     "person": {
+      "id": 678022,
+      "fullName": "Jack Perkins"
+     },
+     "jerseyNumber": "50",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 46,
+       "doubles": 8,
+       "triples": 2,
+       "homeRuns": 10,
+       "strikeOuts": 72,
+       "baseOnBalls": 23,
+       "intentionalWalks": 0,
+       "hits": 60,
+       "hitByPitch": 7,
+       "atBats": 231,
+       "caughtStealing": 0,
+       "stolenBases": 3,
+       "numberOfPitches": 1035,
+       "wins": 2,
+       "losses": 5,
+       "saves": 3,
+       "holds": 2,
+       "blownSaves": 2,
+       "earnedRuns": 44,
+       "battersFaced": 264,
+       "outs": 173,
+       "strikes": 675,
+       "rbi": 0,
+       "inheritedRunners": 4,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 3
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID605488": {
+     "person": {
+      "id": 605488,
+      "fullName": "Jeffrey Springs"
+     },
+     "jerseyNumber": "59",
+     "position": {
+      "abbreviation": "P"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "stats": {
+      "batting": {},
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 0,
+       "rbi": 0,
+       "leftOnBase": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {
+       "runs": 72,
+       "doubles": 16,
+       "triples": 3,
+       "homeRuns": 26,
+       "strikeOuts": 84,
+       "baseOnBalls": 37,
+       "intentionalWalks": 0,
+       "hits": 102,
+       "hitByPitch": 2,
+       "atBats": 386,
+       "caughtStealing": 2,
+       "stolenBases": 4,
+       "numberOfPitches": 1675,
+       "wins": 3,
+       "losses": 9,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 66,
+       "battersFaced": 430,
+       "outs": 293,
+       "strikes": 1058,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 5
+      }
+     },
+     "gameStatus": {}
+    },
+    "ID805779": {
+     "person": {
+      "id": 805779,
+      "fullName": "Jacob Wilson"
+     },
+     "jerseyNumber": "5",
+     "position": {
+      "abbreviation": "SS"
+     },
+     "status": {},
+     "parentTeamId": 133,
+     "battingOrder": "100",
+     "stats": {
+      "batting": {
+       "runs": 3,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 1,
+       "strikeOuts": 1,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 3,
+       "hitByPitch": 0,
+       "atBats": 6,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "groundIntoDoublePlay": 0,
+       "plateAppearances": 6,
+       "rbi": 2,
+       "leftOnBase": 3,
+       "sacBunts": 0,
+       "sacFlies": 0
+      },
+      "pitching": {}
+     },
+     "seasonStats": {
+      "batting": {
+       "runs": 28,
+       "doubles": 10,
+       "triples": 1,
+       "homeRuns": 5,
+       "strikeOuts": 29,
+       "baseOnBalls": 11,
+       "intentionalWalks": 0,
+       "hits": 67,
+       "hitByPitch": 0,
+       "atBats": 233,
+       "caughtStealing": 0,
+       "stolenBases": 2,
+       "groundIntoDoublePlay": 5,
+       "plateAppearances": 246,
+       "rbi": 28,
+       "leftOnBase": 100,
+       "sacBunts": 1,
+       "sacFlies": 1
+      },
+      "pitching": {
+       "runs": 0,
+       "doubles": 0,
+       "triples": 0,
+       "homeRuns": 0,
+       "strikeOuts": 0,
+       "baseOnBalls": 0,
+       "intentionalWalks": 0,
+       "hits": 0,
+       "hitByPitch": 0,
+       "atBats": 0,
+       "caughtStealing": 0,
+       "stolenBases": 0,
+       "numberOfPitches": 0,
+       "wins": 0,
+       "losses": 0,
+       "saves": 0,
+       "holds": 0,
+       "blownSaves": 0,
+       "earnedRuns": 0,
+       "battersFaced": 0,
+       "outs": 0,
+       "strikes": 0,
+       "rbi": 0,
+       "inheritedRunners": 0,
+       "inheritedRunnersScored": 0,
+       "sacBunts": 0,
+       "sacFlies": 0
+      }
+     },
+     "gameStatus": {},
+     "allPositions": [
+      {
+       "abbreviation": "SS"
+      }
+     ]
+    }
+   },
+   "batters": [
+    805779,
+    691016,
+    669127,
+    666126,
+    811965,
+    622268,
+    641680,
+    671732,
+    643446,
+    669372,
+    663687,
+    643410,
+    665622
+   ],
+   "pitchers": [
+    669372,
+    663687,
+    643410,
+    665622
+   ],
+   "bench": [
+    703607,
+    687515,
+    695720,
+    675961
+   ],
+   "bullpen": [
+    665660,
+    669620,
+    664129,
+    695611,
+    682052,
+    678022,
+    605488,
+    660761,
+    814305
+   ],
+   "battingOrder": [
+    805779,
+    691016,
+    669127,
+    666126,
+    811965,
+    622268,
+    641680,
+    671732,
+    643446
+   ],
+   "info": [
+    {}
+   ],
+   "note": []
+  }
+ }
+}

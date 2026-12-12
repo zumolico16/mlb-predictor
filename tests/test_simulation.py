@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from mlb_predictor.clock import ET, FixedClock
-from mlb_predictor.ingest import ingest_range
+from mlb_predictor.ingest import ingest_game_stats, ingest_range
 from mlb_predictor.simulation import StoreReplaySource, simulate
 from mlb_predictor.source import StatsApiSource
 from mlb_predictor.store import Store
@@ -82,6 +82,23 @@ def test_the_result_is_only_revealed_when_the_night_run_records_it(truth):
         1,
         False,
     )
+
+
+def test_a_box_score_is_served_once_the_result_is_known_as_the_api_gave_it(tmp_path):
+    truth = Store(tmp_path / "data")
+    api = StatsApiSource.replay(FIXTURES)
+    ingest_range(date(2026, 7, 17), date(2026, 7, 17), api, truth)
+    ingest_game_stats(date(2026, 7, 17), date(2026, 7, 17), api, truth)
+    pk = 824009  # 2026-07-17, result known at 04:00 ET on the 18th
+
+    with pytest.raises(LookupError):
+        StoreReplaySource(truth, _at(date(2026, 7, 18), 3, 59)).boxscore(pk)
+    served = StoreReplaySource(truth, _at(date(2026, 7, 18), 4)).boxscore(pk)
+
+    recorded = api.boxscore(pk)
+    assert served.game_pk == pk
+    assert sorted(served.pitchers, key=repr) == sorted(recorded.pitchers, key=repr)
+    assert sorted(served.batters, key=repr) == sorted(recorded.batters, key=repr)
 
 
 @pytest.fixture

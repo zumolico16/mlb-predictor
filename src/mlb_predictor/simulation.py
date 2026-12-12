@@ -17,15 +17,18 @@ serves the games already in the store through `StoreReplaySource`, an
   store keeps one row per game (the API's "Postponed" listing on the original
   day is lost); cancelled games keep their state all day.
 
-Box scores are not served: the simulation works on a copy of the store that
+A game's box score is served from the stored pitcher and batter lines once
+its result is known (before that, `LookupError`, as for a box score that
+failed to load). `simulate` never asks: it works on a copy of the store that
 already holds every stored box score, and the features only use a game's box
 score once its result is known (`features`), so having them early leaks
-nothing.
+nothing. The workflow rehearsal (`scripts/rehearse.py`) starts from a store
+without them and lets the night runs load them.
 """
 
 import shutil
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, fields, replace
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from typing import Any
@@ -36,7 +39,15 @@ from mlb_predictor.features import FeatureRequest, compute_features
 from mlb_predictor.model import Game as ModelGame
 from mlb_predictor.model import History, load_games
 from mlb_predictor.registry import MODEL_KINDS, make_model, save_model, train
-from mlb_predictor.source import Boxscore, Game, LineupSpot, Player, Team
+from mlb_predictor.source import (
+    BatterGame,
+    Boxscore,
+    Game,
+    LineupSpot,
+    PitcherAppearance,
+    Player,
+    Team,
+)
 from mlb_predictor.store import FEATURES, MODELS, PREDICTIONS, Store
 
 # How long before first pitch a stored lineup counts as published.
@@ -63,10 +74,32 @@ class StoreReplaySource:
         return listed
 
     def boxscore(self, game_pk: int) -> Boxscore:
-        raise LookupError(
-            f"box score of game {game_pk}: a store replay serves none (the simulation's "
-            "working copy of the store already holds every stored box score)"
+        rows = self.store.query("SELECT * FROM games WHERE game_pk = ?", [game_pk])
+        if not rows:
+            raise LookupError(f"box score of game {game_pk}: no such game stored")
+        game = ModelGame.from_row(rows[0])
+        if game.home_win is None or self.clock.now() < game.result_known_at:
+            raise LookupError(f"box score of game {game_pk}: not over at {self.clock.now()}")
+        return Boxscore(
+            game_pk,
+            pitchers=tuple(self._lines(PitcherAppearance, "pitcher_appearances", game_pk)),
+            batters=tuple(self._lines(BatterGame, "batter_games", game_pk)),
         )
+
+    def _lines(self, line: type, table: str, game_pk: int) -> list:
+        rows = self.store.query(
+            f"SELECT t.*, p.full_name FROM {table} t LEFT JOIN players p USING (player_id) "
+            "WHERE t.game_pk = ?",
+            [game_pk],
+        )
+        names = {f.name for f in fields(line)} - {"player"}
+        return [
+            line(
+                player=Player(r["player_id"], r["full_name"] or ""),
+                **{k: v for k, v in r.items() if k in names},
+            )
+            for r in rows
+        ]
 
     def _season(self, season: int) -> list[Game]:
         if season not in self._seasons:

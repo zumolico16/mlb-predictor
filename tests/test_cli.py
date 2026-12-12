@@ -182,3 +182,25 @@ def test_simulate_command_adds_the_simulated_predictions_to_the_data_dir(tmp_pat
     out = capsys.readouterr().out
     assert "2026-07-18: 15 morning, 15 final, trained elo-20260718T090000Z" in out
     assert "1 days (1 with games), 30 predictions added" in out
+
+
+def test_run_command_can_replay_a_store_of_past_games_as_known_at_now(tmp_path, capsys):
+    # The workflow rehearsal runs the pipeline over past days: the store's games
+    # as they were at --now stand in for the live API.
+    truth = tmp_path / "truth"
+    for command in ("ingest", "stats"):
+        main([command, "--date", "2026-07-17", "--data-dir", str(truth), "--replay", str(FIXTURES)])
+    capsys.readouterr()
+    night = ["run", "--mode", "night", "--now", "2026-07-18T04:00:00-04:00"]
+
+    main([*night, "--data-dir", str(tmp_path / "api"), "--replay", str(FIXTURES)])
+    from_api = capsys.readouterr().out
+    assert main([*night, "--data-dir", str(tmp_path / "data"), "--replay-store", str(truth)]) == 0
+
+    assert capsys.readouterr().out == from_api
+    assert from_api.startswith("2026-07-17 night: results of 14 games recorded")
+    assert Store(tmp_path / "data").query(
+        "SELECT count(DISTINCT game_pk) AS n FROM pitcher_appearances"
+    ) == Store(tmp_path / "api").query(
+        "SELECT count(DISTINCT game_pk) AS n FROM pitcher_appearances"
+    )

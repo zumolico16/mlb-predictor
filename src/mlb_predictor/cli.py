@@ -53,7 +53,10 @@ resumable; `--workers` fetches concurrently, `--min-interval` (seconds, default
 0.5) spaces requests across all workers.
 
 `run` is the prediction pipeline (`mlb_predictor.pipeline`) at `--now`
-(default: real time). It exits 1 if a game failed (the others are written).
+(default: real time). `--replay-store DIR` serves the games of another data
+dir as they were known at `--now` (`simulation.StoreReplaySource`) instead
+of the API: how the workflow rehearsal (`scripts/rehearse.py`) replays 2026.
+It exits 1 if a game failed (the others are written).
 `--expect-et-hour H` (or `H-H`) makes it do nothing, exit 0, unless the New
 York wall-clock hour at `--now` is H (in the range): the GitHub workflows'
 UTC crons fire at both possible UTC offsets (EDT and EST) and this keeps the
@@ -87,8 +90,8 @@ from mlb_predictor.model import History, load_games
 from mlb_predictor.pipeline import MODES, RunResult, run
 from mlb_predictor.registry import MODEL_KINDS, make_model, save_model, train
 from mlb_predictor.retrain import retrain
-from mlb_predictor.simulation import SimulatedDay, simulate
-from mlb_predictor.source import StatsApiSource
+from mlb_predictor.simulation import SimulatedDay, StoreReplaySource, simulate
+from mlb_predictor.source import MlbDataSource, StatsApiSource
 from mlb_predictor.statsapi import HttpTransport, RecordingTransport, ReplayTransport, Transport
 from mlb_predictor.store import DEFAULT_DATA_DIR, Store
 
@@ -109,7 +112,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     if args.command == "retrain":
         return _retrain(args, store)
-    source = StatsApiSource(_transport(args))
+    source: MlbDataSource = StatsApiSource(_transport(args))
 
     if args.command == "ingest":
         start, end = (args.date, args.date) if args.date else (args.start, args.end)
@@ -132,6 +135,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"{_span(start, end)}: stats of {count} games loaded, {left} left to load")
     elif args.command == "run":
         clock = FixedClock(args.now) if args.now else SystemClock()
+        if args.replay_store:
+            source = StoreReplaySource(Store(args.replay_store), clock)
         outcome = run(args.mode, clock, source, store)
         print(_run_summary(outcome))
         return 1 if outcome.failed else 0
@@ -179,6 +184,12 @@ def _parser() -> argparse.ArgumentParser:
         "run", parents=[common, expect_hour], help="run the prediction pipeline"
     )
     pipeline.add_argument("--mode", choices=sorted(MODES), required=True)
+    pipeline.add_argument(
+        "--replay-store",
+        type=Path,
+        metavar="DIR",
+        help="serve the games of this data dir as known at --now (no network; rehearsals)",
+    )
     pipeline.add_argument("--now", type=datetime.fromisoformat, help="simulated instant (ISO 8601)")
 
     modelling = argparse.ArgumentParser(add_help=False)
