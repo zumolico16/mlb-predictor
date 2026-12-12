@@ -31,7 +31,7 @@ on:
 permissions:
   contents: write
 
-# One pipeline run at a time across the three workflows: they all commit to data/.
+# One run at a time across the pipeline and retrain workflows: they all commit to data/.
 concurrency:
   group: pipeline-data
   cancel-in-progress: false

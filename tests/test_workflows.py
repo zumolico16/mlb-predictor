@@ -1,6 +1,8 @@
 """The pipeline workflows' UTC crons, filtered by `--expect-et-hour`, give one run per
 intended New York hour every day, in summer (EDT) and winter (EST) alike."""
 
+import os
+import subprocess
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -17,6 +19,7 @@ EXPECTED = {
     "morning.yml": ("morning", {10}),
     "lineup.yml": ("lineup", set(range(11, 23))),
     "night.yml": ("night", {4}),
+    "retrain.yml": ("retrain", {5}),
 }
 
 
@@ -118,10 +121,65 @@ def test_the_pipeline_job_runs_the_command_and_commits_data_even_after_a_failure
     (job,) = pipeline["jobs"].values()
     steps = {step.get("name"): step for step in job["steps"]}
 
-    assert "uv run mlb-predictor run" in steps["Run the pipeline"]["run"]
+    assert 'uv run mlb-predictor "${args[@]}"' in steps["Run the pipeline"]["run"]
     commit = steps["Commit data"]
     assert commit["if"].startswith("always()")
     assert "git pull --rebase" in commit["run"]
     assert pipeline["permissions"] == {"contents": "write"} or job["permissions"] == {
         "contents": "write"
     }
+
+
+def test_the_retrain_workflow_can_be_forced_by_hand():
+    workflow = _load("retrain.yml")
+    inputs = _triggers(workflow)["workflow_dispatch"]["inputs"]
+
+    assert inputs["force"] == {
+        "description": inputs["force"]["description"],
+        "type": "boolean",
+        "default": False,
+    }
+    assert _pipeline_job(workflow)["with"]["force"] == "${{ inputs.force == true }}"
+
+
+def _command_line(tmp_path: Path, **env: str) -> list[str]:
+    """The arguments the pipeline job's run step gives `uv`, with these inputs."""
+    (job,) = _load("pipeline.yml")["jobs"].values()
+    (step,) = [s for s in job["steps"] if s.get("name") == "Run the pipeline"]
+    fake = tmp_path / "bin"
+    fake.mkdir(exist_ok=True)
+    (fake / "uv").write_text('#!/usr/bin/env bash\nprintf "%s\\n" "$@" > "$UV_ARGS"\n')
+    (fake / "uv").chmod(0o755)
+    record = tmp_path / "args"
+    environ = {"PATH": f"{fake}:{os.environ['PATH']}", "UV_ARGS": str(record), **env}
+    subprocess.run(["bash", "-e", "-c", step["run"]], env=environ, check=True, capture_output=True)
+    return record.read_text().splitlines()
+
+
+@pytest.mark.parametrize(
+    ("inputs", "expected"),
+    [
+        (
+            {"MODE": "morning", "EXPECT_ET_HOUR": "10", "CHECK_HOUR": "true", "NOW": ""},
+            ["run", "mlb-predictor", "run", "--mode", "morning", "--expect-et-hour", "10"],
+        ),
+        (
+            {"MODE": "lineup", "EXPECT_ET_HOUR": "11-22", "CHECK_HOUR": "false",
+             "NOW": "2026-07-18T14:00:00-04:00"},
+            ["run", "mlb-predictor", "run", "--mode", "lineup",
+             "--now", "2026-07-18T14:00:00-04:00"],
+        ),
+        (
+            {"MODE": "retrain", "EXPECT_ET_HOUR": "5", "CHECK_HOUR": "true", "NOW": "",
+             "FORCE": "false"},
+            ["run", "mlb-predictor", "retrain", "--expect-et-hour", "5"],
+        ),
+        (
+            {"MODE": "retrain", "EXPECT_ET_HOUR": "5", "CHECK_HOUR": "false",
+             "NOW": "2027-01-02T05:00:00-05:00", "FORCE": "true"},
+            ["run", "mlb-predictor", "retrain", "--force", "--now", "2027-01-02T05:00:00-05:00"],
+        ),
+    ],
+)  # fmt: skip
+def test_the_pipeline_job_runs_the_mode_with_the_inputs_given(tmp_path, inputs, expected):
+    assert _command_line(tmp_path, **inputs) == expected

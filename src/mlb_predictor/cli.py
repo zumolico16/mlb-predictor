@@ -16,6 +16,7 @@
         --cadences season,monthly,weekly [--param ...]
     mlb-predictor simulate --from 2026-03-25 --to 2026-11-01 [--model lightgbm] [--retrain-days 7]
     mlb-predictor retrain [--model lightgbm] [--now 2027-01-01T10:00:00Z] [--force] [--param ...]
+    mlb-predictor retrain --expect-et-hour 5
 
 All take `--data-dir` (default `data/`). `--replay DIR` reads recorded API
 answers instead of the network; `--record DIR` talks to the live API and saves
@@ -43,7 +44,8 @@ to the data dir.
 
 `retrain` trains and saves a new version (active from then on) if the
 retrain cadence chosen by the stored backtest says one is due at `--now`
-(`mlb_predictor.retrain`); `--force` trains anyway (manual dispatch).
+(`mlb_predictor.retrain`); `--force` trains anyway (manual dispatch). It
+takes `--expect-et-hour` like `run` (below), for the retrain workflow.
 
 `stats` loads the boxscores (pitcher appearances, batter lines) of the stored
 games that are over and not loaded yet: ingest the games first. It is
@@ -103,15 +105,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     if args.command == "simulate":
         return _simulate(args, store)
+    if args.command in ("run", "retrain") and not _at_expected_hour(args):
+        return 0
     if args.command == "retrain":
         return _retrain(args, store)
-    if args.command == "run" and args.expect_et_hour:
-        clock: Clock = FixedClock(args.now) if args.now else SystemClock()
-        hours, label = args.expect_et_hour
-        local = to_et(clock.now())
-        if local.hour not in hours:
-            print(f"{local:%H:%M} ET, not the expected hour ({label}): nothing done")
-            return 0
     source = StatsApiSource(_transport(args))
 
     if args.command == "ingest":
@@ -171,15 +168,18 @@ def _parser() -> argparse.ArgumentParser:
     daily = commands.add_parser("update", parents=[common], help="incremental daily update")
     daily.add_argument("--now", type=datetime.fromisoformat, help="simulated instant (ISO 8601)")
     daily.add_argument("--lookback-days", type=int, default=1)
-    pipeline = commands.add_parser("run", parents=[common], help="run the prediction pipeline")
-    pipeline.add_argument("--mode", choices=sorted(MODES), required=True)
-    pipeline.add_argument("--now", type=datetime.fromisoformat, help="simulated instant (ISO 8601)")
-    pipeline.add_argument(
+    expect_hour = argparse.ArgumentParser(add_help=False)
+    expect_hour.add_argument(
         "--expect-et-hour",
         type=_hours,
         metavar="H or H-H",
         help="do nothing unless the New York hour is this one (or in this range)",
     )
+    pipeline = commands.add_parser(
+        "run", parents=[common, expect_hour], help="run the prediction pipeline"
+    )
+    pipeline.add_argument("--mode", choices=sorted(MODES), required=True)
+    pipeline.add_argument("--now", type=datetime.fromisoformat, help="simulated instant (ISO 8601)")
 
     modelling = argparse.ArgumentParser(add_help=False)
     modelling.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
@@ -221,13 +221,29 @@ def _parser() -> argparse.ArgumentParser:
     sim.add_argument("--model", choices=sorted(MODEL_KINDS), default="lightgbm")
     sim.add_argument("--retrain-days", type=int, default=7, help="days between retrains")
     sim.add_argument("--work-dir", type=Path, help="working copy of the store (must not exist)")
-    again = commands.add_parser("retrain", help="train a new version if the cadence says so")
+    again = commands.add_parser(
+        "retrain", parents=[expect_hour], help="train a new version if the cadence says so"
+    )
     again.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     again.add_argument("--model", choices=sorted(MODEL_KINDS), default="lightgbm")
     again.add_argument("--param", action="append", default=[], metavar="NAME=VALUE")
     again.add_argument("--now", type=datetime.fromisoformat, help="simulated instant")
     again.add_argument("--force", action="store_true", help="train whatever the cadence says")
     return parser
+
+
+def _at_expected_hour(args: argparse.Namespace) -> bool:
+    """False (and says so) when `--expect-et-hour` is given and the New York
+    hour at `--now` (default: real time) is not one of its hours."""
+    if not args.expect_et_hour:
+        return True
+    clock: Clock = FixedClock(args.now) if args.now else SystemClock()
+    hours, label = args.expect_et_hour
+    local = to_et(clock.now())
+    if local.hour not in hours:
+        print(f"{local:%H:%M} ET, not the expected hour ({label}): nothing done")
+        return False
+    return True
 
 
 def _retrain(args: argparse.Namespace, store: Store) -> int:

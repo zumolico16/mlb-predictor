@@ -1,14 +1,15 @@
 name: Pipeline run
-# Shared job of morning.yml, lineup.yml and night.yml: runs `mlb-predictor run` and
+# Shared job of morning.yml, lineup.yml, night.yml and retrain.yml: runs
+# `mlb-predictor run --mode <mode>` (or `mlb-predictor retrain` for mode "retrain") and
 # commits what it changed in data/ (the Streamlit app reads data/ from the repository).
-# Off-season, or outside the expected ET hour, the pipeline writes nothing and nothing
-# is committed.
+# Off-season, outside the expected ET hour, or with no retrain due, nothing is written
+# and nothing is committed.
 
 on:
   workflow_call:
     inputs:
       mode:
-        description: "Pipeline mode: morning, lineup or night"
+        description: "Pipeline mode: morning, lineup or night; or retrain"
         type: string
         required: true
       expect-et-hour:
@@ -27,6 +28,10 @@ on:
         description: "Show the data changes, commit nothing"
         type: boolean
         default: false
+      force:
+        description: "retrain only: train a new version even if none is due"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,7 +39,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions:
       contents: write
     steps:
@@ -51,12 +56,18 @@ jobs:
           EXPECT_ET_HOUR: ${{ inputs.expect-et-hour }}
           CHECK_HOUR: ${{ inputs.check-hour }}
           NOW: ${{ inputs.now }}
+          FORCE: ${{ inputs.force }}
         run: |
-          args=(--mode "$MODE")
+          if [ "$MODE" = "retrain" ]; then
+            args=(retrain)
+            if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          else
+            args=(run --mode "$MODE")
+          fi
           if [ "$CHECK_HOUR" = "true" ]; then args+=(--expect-et-hour "$EXPECT_ET_HOUR"); fi
           if [ -n "$NOW" ]; then args+=(--now "$NOW"); fi
-          echo "mlb-predictor run ${args[*]}"
-          uv run mlb-predictor run "${args[@]}"
+          echo "mlb-predictor ${args[*]}"
+          uv run mlb-predictor "${args[@]}"
       - name: Show data changes
         if: always() && steps.run.outcome != 'skipped'
         run: git status --short -- data

@@ -190,3 +190,18 @@ def test_the_retrain_command_trains_when_due_and_then_does_nothing(tmp_path, cap
         "elo-20261212T100000Z",
         "elo-20261213T110000Z",
     ]
+
+
+def test_the_retrain_command_does_nothing_outside_the_expected_new_york_hour(tmp_path, capsys):
+    # The retrain workflow's cron fires at 09:05 and 10:05 UTC to hit 05:05 ET in
+    # summer (EDT) and in winter (EST); the other run must not touch anything.
+    data = tmp_path / "data"
+    argv = ["retrain", "--model", "elo", "--data-dir", str(data), "--expect-et-hour", "5"]
+
+    assert main([*argv, "--now", "2026-07-18T10:05:00+00:00", "--force"]) == 0
+    assert not data.exists()
+    assert "06:05 ET, not the expected hour (5): nothing done" in capsys.readouterr().out
+
+    league(Store(data))
+    assert main([*argv, "--now", "2026-12-12T10:05:00+00:00"]) == 0
+    assert capsys.readouterr().out.startswith("weekly: model elo-20261212T100500Z trained")

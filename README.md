@@ -48,15 +48,18 @@ Notas sobre a API:
 
 ## Workflows agendados (GitHub Actions)
 
-Três workflows chamam o pipeline (`mlb-predictor run`) e fazem commit do que mudou em `data/` (a app lê os dados do repositório). O trabalho comum está em `.github/workflows/pipeline.yml`.
+Três workflows chamam o pipeline (`mlb-predictor run`) e um quarto o retreino (`mlb-predictor retrain`); todos fazem commit do que mudou em `data/` (a app lê os dados do repositório). O trabalho comum está em `.github/workflows/pipeline.yml`.
 
 | Workflow | Modo | Hora ET | Cron (UTC) | Guarda |
 |---|---|---|---|---|
 | `morning.yml` | `morning` | 10:05 | `5 14,15 * * *` | `--expect-et-hour 10` |
 | `lineup.yml` | `lineup` | 11:05–22:05, de hora a hora | `5 15-23,0-3 * * *` | `--expect-et-hour 11-22` |
 | `night.yml` | `night` | 04:05 | `5 8,9 * * *` | `--expect-et-hour 4` |
+| `retrain.yml` | `retrain` | 05:05 | `5 9,10 * * *` | `--expect-et-hour 5` |
 
-O cron do GitHub é em UTC e não conhece a hora de verão, por isso dispara nos dois desvios de Nova Iorque (EDT, UTC−4, e EST, UTC−5); a execução que cai fora da hora ET pretendida sai logo, sem tocar em nada. O minuto 5 dá margem aos atrasos do agendador do GitHub (a guarda só olha para a hora). Os três workflows partilham um grupo de `concurrency` (`pipeline-data`), para que nunca corram dois ao mesmo tempo nem façam push em conflito; o commit é feito mesmo que um jogo falhe (`if: always()`), só se `data/` mudou, com `git pull --rebase` antes do push. Fora da época o pipeline não escreve nada e não há commit.
+O retreino corre todos os dias depois da noite, mas só treina uma versão nova quando a cadência escolhida pelo backtest o pede (com a cadência `season`, uma vez por ano, na primeira execução de janeiro); nos outros dias diz "nothing to do" e não há commit.
+
+O cron do GitHub é em UTC e não conhece a hora de verão, por isso dispara nos dois desvios de Nova Iorque (EDT, UTC−4, e EST, UTC−5); a execução que cai fora da hora ET pretendida sai logo, sem tocar em nada. O minuto 5 dá margem aos atrasos do agendador do GitHub (a guarda só olha para a hora). Os quatro workflows partilham um grupo de `concurrency` (`pipeline-data`), para que nunca corram dois ao mesmo tempo nem façam push em conflito; o commit é feito mesmo que um jogo falhe (`if: always()`), só se `data/` mudou, com `git pull --rebase` antes do push. Fora da época o pipeline não escreve nada e não há commit.
 
 ### Disparo manual (simulação)
 
@@ -65,6 +68,7 @@ Em Actions › (workflow) › Run workflow:
 - `now`: instante simulado em ISO 8601 (por exemplo `2026-07-18T04:00:00-04:00`); vazio = hora real.
 - `dry_run` (ligado por defeito): mostra as alterações em `data/` sem fazer commit. Desligue-o para fazer commit (por exemplo, para recuperar uma execução falhada).
 - `check_hour` (ligado por defeito): aplica a guarda da hora ET como a execução agendada; desligue-o para correr a qualquer hora.
+- `force` (só `retrain.yml`, desligado por defeito): treina uma versão nova mesmo que a cadência não a peça.
 
 O mesmo, localmente: `uv run mlb-predictor run --mode night --expect-et-hour 4 --now 2026-07-18T04:00:00-04:00 --data-dir /tmp/copia-de-data`.
 

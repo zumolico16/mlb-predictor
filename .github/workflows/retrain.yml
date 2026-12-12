@@ -1,0 +1,57 @@
+name: Retrain
+# Retrains the model when the retrain cadence chosen by the backtest says a new
+# version is due (05:00 ET, after the night run has recorded yesterday's results).
+# With the "season" cadence that is once a year, at the first run of January; every
+# other day `mlb-predictor retrain` says "nothing to do" and nothing is committed.
+# A manual dispatch with `force` trains a new version whatever the cadence says.
+#
+# The cron is in UTC and fires at both possible offsets of New York time
+# (05:05 ET: 09:05 UTC in summer (EDT), 10:05 UTC in winter (EST)).
+# `--expect-et-hour 5` makes the run that falls outside the intended ET hour exit
+# at once, without touching anything.
+#
+# Scheduled runs are OFF until the repository variable PIPELINE_ENABLED is "true"
+# (Settings > Secrets and variables > Actions > Variables); see the README.
+# Until then GitHub still lists the scheduled runs, as skipped.
+
+on:
+  schedule:
+    - cron: "5 9,10 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Train a new version even if the cadence says none is due"
+        type: boolean
+        default: false
+      now:
+        description: "Simulated instant, ISO 8601 (e.g. 2027-01-02T05:00:00-05:00); empty = real time"
+        type: string
+        default: ""
+      dry_run:
+        description: "Dry run: show the data changes, commit nothing"
+        type: boolean
+        default: true
+      check_hour:
+        description: "Apply the ET hour guard as the scheduled run does (untick to run at any hour)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+# One run at a time across the pipeline and retrain workflows: they all commit to data/.
+concurrency:
+  group: pipeline-data
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    if: github.event_name != 'schedule' || vars.PIPELINE_ENABLED == 'true'
+    uses: ./.github/workflows/pipeline.yml
+    with:
+      mode: retrain
+      expect-et-hour: "5"
+      check-hour: ${{ github.event_name == 'schedule' || inputs.check_hour == true }}
+      now: ${{ inputs.now }}
+      dry-run: ${{ inputs.dry_run == true }}
+      force: ${{ inputs.force == true }}
