@@ -45,3 +45,22 @@ Notas sobre a API:
 - Um jogo adiado fica na data em que foi realmente jogado (`official_date`), com estado Final; os cancelados e (presumivelmente) os adiados ainda sem nova data (`status_code` D / C) ficam com o seu estado e motivo (`status_reason`).
 - Um jogo suspenso fica no dia em que começou (`official_date`, `start_time`), com `resumed_on` = dia em que acabou; ingerir o dia da retoma atualiza o resultado.
 - Os titulares vêm do `probablePitcher` do calendário: antes do jogo são os prováveis; depois do jogo a API mostra quem realmente começou (incluindo openers). Faltam em ~0,1% dos jogos jogados.
+
+## Simulação da época de 2026
+
+```sh
+uv run mlb-predictor simulate --from 2026-03-25 --to 2026-11-01   # LightGBM, retreino semanal
+uv run mlb-predictor simulate --from 2026-07-18 --to 2026-07-19 --model elo --retrain-days 1
+```
+
+`simulate` (`mlb_predictor.simulation`) corre o pipeline dia a dia como se fosse ao vivo: noite às 04:00 ET, retreino às 05:00 ET (no primeiro dia e de `--retrain-days` em `--retrain-days` dias; a versão fica com `trained_at` = esse instante), manhã às 10:00 ET e lineup de hora a hora entre as 11:00 e as 22:00 ET, sempre com um `FixedClock`. A fonte de dados é um replay do próprio armazenamento (`StoreReplaySource`) que só mostra o que se sabia nesse instante: antes do primeiro lançamento o jogo está agendado, sem resultado; depois está a decorrer; o resultado só aparece às 04:00 ET do dia seguinte. Aproximações: os titulares prováveis são os titulares guardados (os que realmente começaram, ~0,3% diferem do anunciado); o lineup conta como publicado 3 h antes do jogo; um jogo adiado e depois jogado só aparece no dia em que foi jogado. Os runs escrevem numa cópia do armazenamento (`--work-dir`, por defeito temporária); no fim só as previsões e as versões novas são acrescentadas a `data/` (nunca se reescreve uma previsão existente).
+
+Resultado em `data/` (LightGBM, retreino semanal: 32 versões): 207 dias, 2469 jogos, 4938 previsões (manhã + final), taxa de acerto 56,0% (manhã; log-loss 0,6827, Brier 0,2448) e 55,9% (final; 0,6830). As previsões de 2026 em `data/predictions` vêm desta simulação (`made_at` = instante simulado, versões `lightgbm-2026MMDDT090000Z`); as execuções reais começam em 2027 e não colidem com elas (chave = jogo + tipo).
+
+## App
+
+```sh
+uv run streamlit run app/streamlit_app.py      # http://localhost:8501 ; ?data=2026-07-18 mostra um dia de 2026
+```
+
+A app (`app/`, páginas em `app/pages/`) só lê o armazenamento (`data/`, ou `MLB_PREDICTOR_DATA_DIR`) através de `mlb_predictor.app_data`; nunca calcula previsões. Página Hoje: jogos do dia (ET), probabilidades, titulares, previsão da manhã ou final, hora no fuso escolhido (por defeito Europe/Lisbon), baixa confiança, adiados/cancelados, resultados de ontem com acerto, e fora da época a data de abertura da próxima época.
