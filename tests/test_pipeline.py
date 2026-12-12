@@ -8,6 +8,7 @@ only. 2026-03-24: exhibitions only. 2027-03-25: Opening Day as listed in
 December 2026, probable starters all TBD. 2026-12-11, 2027-01-15: off-season.
 """
 
+import copy
 from dataclasses import replace
 from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
@@ -19,8 +20,9 @@ from mlb_predictor.elo import Elo
 from mlb_predictor.ingest import ingest_range
 from mlb_predictor.model import History, load_games
 from mlb_predictor.pipeline import NoActiveModel, predictions_with_results, run
-from mlb_predictor.registry import save_model, train
+from mlb_predictor.registry import active_model, save_model, train
 from mlb_predictor.source import StatsApiSource
+from mlb_predictor.statsapi import ReplayTransport
 from mlb_predictor.store import Store
 
 FIXTURES = Path(__file__).parent / "fixtures" / "statsapi"
@@ -323,3 +325,181 @@ def test_a_night_after_a_day_without_eligible_games_writes_nothing(source, store
 
     assert result.in_season is False
     assert _snapshot(store) == before
+
+
+# --- lineup (hourly, 11:00-22:00 ET): final predictions once both lineups are out ---
+#
+# Recorded answers for past days are all post-game (every lineup out, every
+# game final), and in December no game is upcoming. So the pre-game answers
+# below are derived from the real 2026-07-18 recording: statuses set back to
+# Scheduled (or In Progress), scores and winners removed, and only the chosen
+# sides' lineups kept (the API omits a side's key until it is published).
+
+
+class _BeforeTheGames:
+    """The replayed API as it would have answered during 2026-07-18."""
+
+    def __init__(self, lineups, started=()):
+        self.inner = ReplayTransport(FIXTURES)
+        self.lineups, self.started = lineups, set(started)
+
+    def get(self, path, params):
+        payload = copy.deepcopy(self.inner.get(path, params))
+        if path == "/v1/schedule":
+            for listing in payload.get("dates", []):
+                for raw in listing["games"]:
+                    self._rewind(raw)
+        return payload
+
+    def _rewind(self, raw):
+        if raw["status"]["codedGameState"] in ("D", "C"):
+            return
+        if raw["gamePk"] in self.started:
+            raw["status"] = {"abstractGameState": "Live", "codedGameState": "I",
+                             "detailedState": "In Progress"}  # fmt: skip
+        else:
+            raw["status"] = {"abstractGameState": "Preview", "codedGameState": "S",
+                             "detailedState": "Scheduled"}  # fmt: skip
+        for side in ("away", "home"):
+            raw["teams"][side].pop("isWinner", None)
+            if raw["gamePk"] not in self.started:
+                raw["teams"][side].pop("score", None)
+        published = self.lineups.get(raw["gamePk"], ())
+        kept = {f"{s}Players": raw["lineups"][f"{s}Players"] for s in published}
+        if kept:
+            raw["lineups"] = kept
+        else:
+            raw.pop("lineups", None)
+
+
+# At 14:00 ET: game 1 of the doubleheader (824414, 17:10Z) is under way;
+# 824657 (18:20Z) has both lineups; 823441 (19:05Z) only the home one.
+AT_2PM = {824414: ("away", "home"), 824657: ("away", "home"), 823441: ("home",)}
+# At 16:00 ET: 823441 and the doubleheader's game 2 (824412, 23:10Z) have both.
+AT_4PM = {**AT_2PM, 823441: ("away", "home"), 824412: ("away", "home")}
+
+
+def _at(hour):
+    return FixedClock(datetime(2026, 7, 18, hour, tzinfo=ET))
+
+
+def _lineup_ready(store, source):
+    """A store with the 2026-07-18 morning predictions made."""
+    _with_elo_trained_on(
+        store, source, date(2026, 7, 17), date(2026, 7, 17), datetime(2026, 7, 18, 5, tzinfo=ET)
+    )
+    run("morning", _morning(date(2026, 7, 18)), source, store)
+
+
+def test_lineup_writes_a_final_prediction_only_once_both_lineups_are_confirmed(source, store):
+    _lineup_ready(store, source)
+    at_2pm = StatsApiSource(_BeforeTheGames(AT_2PM, started={824414}))
+
+    result = run("lineup", _at(14), at_2pm, store)
+
+    assert result.written == (824657,)
+    finals = {pk: p for (pk, kind), p in _predictions(store).items() if kind == "final"}
+    assert set(finals) == {824657}
+    final, morning = finals[824657], _predictions(store)[(824657, "morning")]
+    assert final["made_at"] == datetime(2026, 7, 18, 18, 0, tzinfo=UTC)
+    assert final["model_version"] == morning["model_version"]
+    assert (final["away_pitcher_id"], final["home_pitcher_id"]) == (
+        morning["away_pitcher_id"],
+        morning["home_pitcher_id"],
+    )
+    assert final["p_home"] + final["p_away"] == pytest.approx(1.0)
+    assert 823441 not in result.written  # only the home lineup is out
+
+
+def test_each_game_gets_one_final_prediction_however_many_hourly_runs(source, store):
+    _lineup_ready(store, source)
+    at_2pm = StatsApiSource(_BeforeTheGames(AT_2PM, started={824414}))
+    at_4pm = StatsApiSource(_BeforeTheGames(AT_4PM, started={824414, 824657}))
+    run("lineup", _at(14), at_2pm, store)
+    first_final = _predictions(store)[(824657, "final")]
+
+    later = run("lineup", _at(16), at_4pm, store)
+    again = run("lineup", _at(17), at_4pm, store)
+
+    assert set(later.written) == {823441, 824412}
+    assert again.written == ()
+    finals = {pk: p for (pk, kind), p in _predictions(store).items() if kind == "final"}
+    assert set(finals) == {824657, 823441, 824412}
+    assert finals[824657] == first_final  # untouched by the later runs
+    assert finals[823441]["made_at"] == datetime(2026, 7, 18, 20, 0, tzinfo=UTC)
+    assert len([kind for _, kind in _predictions(store) if kind == "morning"]) == 15
+
+
+def test_a_game_already_under_way_gets_no_final_prediction(source, store):
+    _lineup_ready(store, source)
+    at_2pm = StatsApiSource(_BeforeTheGames(AT_2PM, started={824414}))
+
+    result = run("lineup", _at(14), at_2pm, store)
+
+    assert 824414 in result.skipped  # both lineups are out, but it started at 13:10
+    assert (824414, "final") not in _predictions(store)
+
+
+def test_without_confirmed_lineups_no_final_prediction_is_written(source, store):
+    _lineup_ready(store, source)
+    before = _predictions(store)
+
+    result = run("lineup", _at(11), StatsApiSource(_BeforeTheGames({})), store)
+
+    assert result.written == ()
+    assert len(result.skipped) == 15
+    assert _predictions(store) == before
+
+
+def test_a_lineup_run_on_a_day_without_eligible_games_writes_nothing(source, store):
+    _lineup_ready(store, source)
+    before = _snapshot(store)
+
+    result = run("lineup", FixedClock(datetime(2026, 12, 11, 15, tzinfo=ET)), source, store)
+
+    assert result.in_season is False
+    assert _snapshot(store) == before
+
+
+def test_a_failing_final_prediction_does_not_stop_the_others_and_is_retried(source, store):
+    _lineup_ready(store, source)
+    good = active_model(store, datetime(2026, 7, 18, 16, tzinfo=ET))
+    at_4pm = StatsApiSource(_BeforeTheGames(AT_4PM))
+    broken = replace(good, model=_FailsOn(good.model, 823441))
+
+    result = run("lineup", _at(16), at_4pm, store, version=broken)
+
+    assert result.failed == (823441,)
+    assert set(result.written) == {824414, 824657, 824412}
+
+    retry = run("lineup", _at(17), at_4pm, store)
+
+    assert retry.written == (823441,)
+
+
+class _LineupAware:
+    """A feature-based model's `predict`: takes `with_lineups`."""
+
+    kind = "spy"
+
+    def __init__(self):
+        self.calls = []
+
+    def predict(self, games, history, *, with_lineups=False):
+        self.calls.append(with_lineups)
+        return [0.5 for _ in games]
+
+
+def test_final_predictions_ask_feature_models_for_the_lineup_features(source, store):
+    elo = _with_elo_trained_on(
+        store, source, date(2026, 7, 17), date(2026, 7, 17), datetime(2026, 7, 18, 5, tzinfo=ET)
+    )
+    spy = _LineupAware()
+    version = replace(elo, model=spy)
+
+    run("morning", _morning(date(2026, 7, 18)), source, store, version=version)
+    assert set(spy.calls) == {False}
+    spy.calls.clear()
+    run("lineup", _at(14), StatsApiSource(_BeforeTheGames(AT_2PM)), store, version=version)
+
+    assert spy.calls == [True, True]  # 824414 and 824657

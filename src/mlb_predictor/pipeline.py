@@ -1,6 +1,6 @@
 """The prediction pipeline: one entry point, one mode per scheduled run.
 
-    run("morning", clock, source, store)
+    run("morning" | "lineup" | "night", clock, source, store)
 
 Every mode depends only on a `Clock` (the reference time: "today" is the game
 day in New York, `today_et`), an `MlbDataSource` and the `Store`, so a run at
@@ -15,14 +15,22 @@ any past instant can be replayed from recorded API answers.
   game_pk (`predictions_with_results`). Box scores missing from any earlier
   day of the season (a failed fetch, a suspended game finished later) are
   retried too, so a failure heals on the next run.
-- **lineup** (#10) is a new function added to `MODES`.
+- **lineup** (hourly, 11:00-22:00 ET): refresh today's games (the schedule
+  carries the lineups published so far) and write one "final" prediction for
+  each game whose two lineups are both confirmed, that has not started yet
+  (abstract state Preview: games under way, over, postponed or cancelled are
+  skipped, a prediction made after first pitch would not be one) and that has
+  no final prediction yet. Feature-based models are asked for the lineup
+  features (`predict(..., with_lineups=True)` when their `predict` takes that
+  keyword); for Elo the final equals the morning probability, modulo results
+  learned in between (none: results arrive at night).
 
 Rules shared by all modes:
 
 - *Off-season*: a day (for night: the previous day) whose schedule lists no
   eligible game (regular season or postseason) ends the run before anything
-  is written. This also covers
-  off days in season (the All-Star break), where there is nothing to do either.
+  is written. This also covers off days in season (the All-Star break), where
+  there is nothing to do either.
 - *Append-only*: a prediction, once written, is never rewritten; re-running a
   mode only fills in the games still missing one (key: game_pk + kind).
 - *Failure isolation*: a game that fails is logged and reported in the
@@ -35,6 +43,7 @@ at the run's instant (`History.until(now)`), never today's results, even when
 the replayed answers already contain them.
 """
 
+import inspect
 import logging
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -86,18 +95,49 @@ def run(
 def morning(
     clock: Clock, source: MlbDataSource, store: Store, version: ModelVersion | None = None
 ) -> RunResult:
+    return _predict_today(
+        "morning", clock, source, store, version, lambda g: g.status_code not in NOT_PLAYED
+    )
+
+
+def lineup(
+    clock: Clock, source: MlbDataSource, store: Store, version: ModelVersion | None = None
+) -> RunResult:
+    return _predict_today("final", clock, source, store, version, _final_due, mode="lineup")
+
+
+def _final_due(game: Game) -> bool:
+    """Both lineups confirmed and the game not started yet. A game already
+    under way (or over, postponed, cancelled: abstract state Final) gets no
+    final prediction: it would not be a prediction any more."""
+    return game.status == "Preview" and bool(game.away_lineup) and bool(game.home_lineup)
+
+
+def _predict_today(
+    kind: str,
+    clock: Clock,
+    source: MlbDataSource,
+    store: Store,
+    version: ModelVersion | None,
+    due: Callable[[Game], bool],
+    *,
+    mode: str | None = None,
+) -> RunResult:
+    """Refresh today's games, then write one `kind` prediction for each game
+    that is `due` and has none yet."""
+    mode = mode or kind
     now, day = clock.now(), today_et(clock)
     games = _todays_games(day, source)
     if not games:
         log.info("%s: no eligible game, nothing to do", day)
-        return RunResult("morning", day, in_season=False)
+        return RunResult(mode, day, in_season=False)
     store_games(games, store)
 
-    done = _predicted(store, "morning", [g.game_pk for g in games])
-    todo = [g for g in games if g.game_pk not in done and g.status_code not in NOT_PLAYED]
+    done = _predicted(store, kind, [g.game_pk for g in games])
+    todo = [g for g in games if g.game_pk not in done and due(g)]
     skipped = tuple(sorted({g.game_pk for g in games} - {g.game_pk for g in todo}))
     if not todo:
-        return RunResult("morning", day, in_season=True, skipped=skipped)
+        return RunResult(mode, day, in_season=True, skipped=skipped)
 
     version = version or active_model(store, now)
     if version is None:
@@ -107,21 +147,35 @@ def morning(
     rows, failed = [], []
     for game in todo:
         try:
-            (p_home,) = version.model.predict([_model_game(game)], history)
+            p_home = _predict(version.model, game, history, with_lineups=kind == "final")
         except Exception:
-            log.exception("morning prediction of game %s failed", game.game_pk)
+            log.exception("%s prediction of game %s failed", kind, game.game_pk)
             failed.append(game.game_pk)
             continue
-        rows.append(_prediction_row(game, "morning", now, version, p_home))
+        rows.append(_prediction_row(game, kind, now, version, p_home))
     store.upsert(PREDICTIONS, rows)
     return RunResult(
-        "morning",
+        mode,
         day,
         in_season=True,
         written=tuple(r["game_pk"] for r in rows),
         skipped=skipped,
         failed=tuple(failed),
     )
+
+
+def _predict(
+    win_model: model.WinModel, game: Game, history: model.History, *, with_lineups: bool
+) -> float:
+    """P(home win) of one game. A model whose `predict` takes a `with_lineups`
+    keyword (feature-based models) is told whether the confirmed lineups,
+    stored with the game, may be used; Elo ignores lineups."""
+    games = [_model_game(game)]
+    if "with_lineups" in inspect.signature(win_model.predict).parameters:
+        (p_home,) = win_model.predict(games, history, with_lineups=with_lineups)  # type: ignore[call-arg]
+    else:
+        (p_home,) = win_model.predict(games, history)
+    return p_home
 
 
 def night(
@@ -156,7 +210,7 @@ def night(
 
 
 Mode = Callable[[Clock, MlbDataSource, Store, ModelVersion | None], RunResult]
-MODES: dict[str, Mode] = {"morning": morning, "night": night}
+MODES: dict[str, Mode] = {"morning": morning, "lineup": lineup, "night": night}
 
 
 def predictions_with_results(store: Store) -> list[dict]:
