@@ -45,3 +45,35 @@ Notas sobre a API:
 - Um jogo adiado fica na data em que foi realmente jogado (`official_date`), com estado Final; os cancelados e (presumivelmente) os adiados ainda sem nova data (`status_code` D / C) ficam com o seu estado e motivo (`status_reason`).
 - Um jogo suspenso fica no dia em que começou (`official_date`, `start_time`), com `resumed_on` = dia em que acabou; ingerir o dia da retoma atualiza o resultado.
 - Os titulares vêm do `probablePitcher` do calendário: antes do jogo são os prováveis; depois do jogo a API mostra quem realmente começou (incluindo openers). Faltam em ~0,1% dos jogos jogados.
+
+## Workflows agendados (GitHub Actions)
+
+Três workflows chamam o pipeline (`mlb-predictor run`) e fazem commit do que mudou em `data/` (a app lê os dados do repositório). O trabalho comum está em `.github/workflows/pipeline.yml`.
+
+| Workflow | Modo | Hora ET | Cron (UTC) | Guarda |
+|---|---|---|---|---|
+| `morning.yml` | `morning` | 10:05 | `5 14,15 * * *` | `--expect-et-hour 10` |
+| `lineup.yml` | `lineup` | 11:05–22:05, de hora a hora | `5 15-23,0-3 * * *` | `--expect-et-hour 11-22` |
+| `night.yml` | `night` | 04:05 | `5 8,9 * * *` | `--expect-et-hour 4` |
+
+O cron do GitHub é em UTC e não conhece a hora de verão, por isso dispara nos dois desvios de Nova Iorque (EDT, UTC−4, e EST, UTC−5); a execução que cai fora da hora ET pretendida sai logo, sem tocar em nada. O minuto 5 dá margem aos atrasos do agendador do GitHub (a guarda só olha para a hora). Os três workflows partilham um grupo de `concurrency` (`pipeline-data`), para que nunca corram dois ao mesmo tempo nem façam push em conflito; o commit é feito mesmo que um jogo falhe (`if: always()`), só se `data/` mudou, com `git pull --rebase` antes do push. Fora da época o pipeline não escreve nada e não há commit.
+
+### Disparo manual (simulação)
+
+Em Actions › (workflow) › Run workflow:
+
+- `now`: instante simulado em ISO 8601 (por exemplo `2026-07-18T04:00:00-04:00`); vazio = hora real.
+- `dry_run` (ligado por defeito): mostra as alterações em `data/` sem fazer commit. Desligue-o para fazer commit (por exemplo, para recuperar uma execução falhada).
+- `check_hour` (ligado por defeito): aplica a guarda da hora ET como a execução agendada; desligue-o para correr a qualquer hora.
+
+O mesmo, localmente: `uv run mlb-predictor run --mode night --expect-et-hour 4 --now 2026-07-18T04:00:00-04:00 --data-dir /tmp/copia-de-data`.
+
+### Ativar os crons no Opening Day
+
+Os `schedule:` estão nos ficheiros, mas o job só corre em execuções agendadas quando a variável do repositório `PIPELINE_ENABLED` é `true` (até lá, o GitHub mostra-as como *skipped*, sem gastar minutos). Para ativar:
+
+1. Settings › Secrets and variables › Actions › Variables › New repository variable: nome `PIPELINE_ENABLED`, valor `true` (ou `gh variable set PIPELINE_ENABLED --body true`).
+2. Confirmar em Settings › Actions › General › Workflow permissions que o `GITHUB_TOKEN` pode escrever ("Read and write permissions"), ou que a política da organização permite o `permissions: contents: write` dos workflows; se `main` tiver proteção de ramo, permitir o push do `github-actions[bot]`.
+3. No dia, verificar a primeira execução de `morning.yml` em Actions (ou disparar à mão com `dry_run` desligado).
+
+Para desligar, apagar a variável ou pô-la a `false`. Notas: o GitHub só corre `schedule` no ramo por defeito, e desativa os agendamentos de repositórios públicos sem atividade durante 60 dias (se isso acontecer fora da época, reativar em Actions › workflow › Enable workflow).
