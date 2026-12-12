@@ -153,6 +153,7 @@ dependencies = [
     { name = "numpy" },
     { name = "pyarrow" },
     { name = "scikit-learn" },
+    { name = "scipy" },
     { name = "tzdata" },
 ]
 
@@ -170,6 +171,7 @@ requires-dist = [
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pyarrow", specifier = ">=26.0.1" },
     { name = "scikit-learn", specifier = ">=1.10.0" },
+    { name = "scipy", specifier = ">=1.13" },
     { name = "tzdata", specifier = ">=2024.1" },
 ]
 

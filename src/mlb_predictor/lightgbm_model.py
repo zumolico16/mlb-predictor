@@ -21,6 +21,12 @@ Training:
   the calibration: Platt (logistic on the logit) or isotonic, whichever has
   the lowest log-loss in a two-fold split of the chunk (fit on one half,
   score on the other, both ways); the winner is then fit on the whole chunk.
+  Both are guarded against small chunks, where a free calibration fits noise
+  and undoes a good booster: Platt's slope and intercept are shrunk toward
+  the identity (an L2 prior worth `PLATT_PRIOR_GAMES` games, negligible on
+  thousands of MLB games), and isotonic is only a candidate from
+  `MIN_ISOTONIC_GAMES` games up (it overfits below ~1000, see scikit-learn's
+  calibration guide).
   The test season is never seen: only `fit`'s history is used. (On MLB data
   Platt wins and stays close to the identity: with the Elo offset and the
   log-loss objective the trees come out nearly calibrated already.)
@@ -42,8 +48,8 @@ from typing import Any, ClassVar, Self
 import lightgbm as lgb
 import numpy as np
 import pyarrow as pa
+from scipy.optimize import minimize
 from sklearn.isotonic import IsotonicRegression
-from sklearn.linear_model import LogisticRegression
 
 from mlb_predictor.evaluation import reference_time
 from mlb_predictor.feature_catalog import FEATURE_NAMES, TEAM_FEATURES
@@ -53,6 +59,8 @@ from mlb_predictor.store import Store
 
 EPSILON = 1e-6
 CALIBRATIONS = ("platt", "isotonic")
+PLATT_PRIOR_GAMES = 100.0
+MIN_ISOTONIC_GAMES = 1000
 
 
 class LightGbm:
@@ -272,7 +280,8 @@ def _choose_calibration(raw: np.ndarray, y: np.ndarray) -> dict[str, Any]:
     half = len(y) // 2
     folds = [(slice(0, half), slice(half, None)), (slice(half, None), slice(0, half))]
     losses = {}
-    for method in CALIBRATIONS:
+    candidates = [m for m in CALIBRATIONS if m != "isotonic" or half >= MIN_ISOTONIC_GAMES]
+    for method in candidates:
         total = 0.0
         for fit_on, score_on in folds:
             if len(set(y[fit_on])) < 2:
@@ -281,14 +290,14 @@ def _choose_calibration(raw: np.ndarray, y: np.ndarray) -> dict[str, Any]:
             calibration = _fit_calibration(method, raw[fit_on], y[fit_on])
             total += _log_loss(_calibrate(calibration, raw[score_on]), y[score_on])
         losses[method] = total
-    best = min(CALIBRATIONS, key=lambda m: losses[m])
+    best = min(candidates, key=lambda m: losses[m])
     return _fit_calibration(best, raw, y) | {"cv_log_loss": {m: losses[m] / 2 for m in losses}}
 
 
 def _fit_calibration(method: str, raw: np.ndarray, y: np.ndarray) -> dict[str, Any]:
     if method == "platt":
-        fit = LogisticRegression(alpha=1e-6).fit(_logit(raw).reshape(-1, 1), y)
-        return {"method": "platt", "a": float(fit.coef_[0][0]), "b": float(fit.intercept_[0])}
+        a, b = _fit_platt(_logit(raw), y)
+        return {"method": "platt", "a": a, "b": b}
     if method == "isotonic":
         fit = IsotonicRegression(y_min=0.01, y_max=0.99, out_of_bounds="clip").fit(raw, y)
         return {
@@ -297,6 +306,19 @@ def _fit_calibration(method: str, raw: np.ndarray, y: np.ndarray) -> dict[str, A
             "y": [float(v) for v in fit.y_thresholds_],
         }
     return {"method": "none"}
+
+
+def _fit_platt(z: np.ndarray, y: np.ndarray) -> tuple[float, float]:
+    """P = sigmoid(a z + b) by maximum likelihood, with a Gaussian prior on
+    (a, b) centred on the identity (1, 0) worth `PLATT_PRIOR_GAMES` games."""
+
+    def loss(ab: np.ndarray) -> float:
+        t = ab[0] * z + ab[1]
+        nll = float(np.sum(np.logaddexp(0.0, t) - y * t))
+        return nll + PLATT_PRIOR_GAMES / 2 * ((ab[0] - 1.0) ** 2 + ab[1] ** 2)
+
+    a, b = minimize(loss, np.array([1.0, 0.0]), method="BFGS").x
+    return float(a), float(b)
 
 
 def _calibrate(calibration: Mapping[str, Any], raw: np.ndarray) -> np.ndarray:

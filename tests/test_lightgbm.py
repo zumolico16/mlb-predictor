@@ -79,7 +79,10 @@ def test_elo_and_lightgbm_run_through_the_same_interface(store):
     assert [s.season for s in lgbm.seasons] == [2025, 2026]
     assert [s.metrics.n_games for s in lgbm.seasons] == [s.metrics.n_games for s in elo.seasons]
     assert [s.training_seasons for s in lgbm.seasons] == [[2024], [2024, 2025]]
-    assert lgbm.seasons[-1].metrics.log_loss < 0.67  # learned the strengths (coin flip: 0.693)
+    # Learned the strengths (coin flip: 0.693), as well as Elo does (Elo is
+    # near the best possible here: the strengths are fixed and Elo-shaped).
+    assert lgbm.seasons[-1].metrics.log_loss < 0.67
+    assert lgbm.seasons[-1].metrics.log_loss < elo.seasons[-1].metrics.log_loss + 0.01
 
 
 def test_a_saved_lightgbm_version_predicts_exactly_like_the_trained_one(store):
