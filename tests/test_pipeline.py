@@ -9,7 +9,7 @@ December 2026, probable starters all TBD. 2026-12-11, 2027-01-15: off-season.
 """
 
 from dataclasses import replace
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 
 import pytest
@@ -18,7 +18,7 @@ from mlb_predictor.clock import ET, FixedClock
 from mlb_predictor.elo import Elo
 from mlb_predictor.ingest import ingest_range
 from mlb_predictor.model import History, load_games
-from mlb_predictor.pipeline import NoActiveModel, run
+from mlb_predictor.pipeline import NoActiveModel, predictions_with_results, run
 from mlb_predictor.registry import save_model, train
 from mlb_predictor.source import StatsApiSource
 from mlb_predictor.store import Store
@@ -216,3 +216,110 @@ def test_todays_results_in_the_replayed_answers_do_not_leak_into_predictions(sou
     run("morning", _morning(date(2026, 7, 18)), source, store)
 
     assert _predictions(store)[(824657, "morning")]["p_home"] == pytest.approx(expected)
+
+
+# --- night (04:00 ET): the previous game day's results and boxscore stats ---
+
+
+def _night_after(day):
+    """04:00 ET of the next day."""
+    return FixedClock(datetime.combine(day + timedelta(days=1), time(4), ET))
+
+
+def _predicted_on_the_morning_of_july_17(source, store):
+    """Morning predictions for 2026-07-17 (14 games; 824414 was postponed),
+    with an Elo that knew no result yet."""
+    _with_elo_trained_on(
+        store, source, date(2026, 7, 17), date(2026, 7, 17), datetime(2026, 7, 17, 5, tzinfo=ET)
+    )
+    run("morning", _morning(date(2026, 7, 17)), source, store)
+
+
+def test_night_records_the_previous_days_results_linked_to_the_predictions(source, store):
+    _predicted_on_the_morning_of_july_17(source, store)
+
+    result = run("night", _night_after(date(2026, 7, 17)), source, store)
+
+    assert result.day == date(2026, 7, 17)
+    assert result.in_season is True
+    linked = {r["game_pk"]: r for r in predictions_with_results(store)}
+    assert len(linked) == 14
+    dodgers_yankees = linked[823524]  # Dodgers 2 @ Yankees 1
+    assert dodgers_yankees["kind"] == "morning"
+    assert (dodgers_yankees["away_score"], dodgers_yankees["home_score"]) == (2, 1)
+    assert dodgers_yankees["home_win"] is False
+    assert all(r["home_win"] is not None for r in linked.values())
+
+
+def test_night_loads_the_box_score_stats_of_every_game_played(source, store):
+    _predicted_on_the_morning_of_july_17(source, store)
+
+    result = run("night", _night_after(date(2026, 7, 17)), source, store)
+
+    assert len(result.written) == 14
+    assert 824414 not in result.written  # postponed: listed (and played) the next day
+    with_stats = store.query("SELECT DISTINCT game_pk FROM pitcher_appearances")
+    assert {r["game_pk"] for r in with_stats} == set(result.written)
+
+
+def test_rerunning_the_night_duplicates_nothing_and_leaves_predictions_alone(source, store):
+    _predicted_on_the_morning_of_july_17(source, store)
+    run("night", _night_after(date(2026, 7, 17)), source, store)
+    tables = ("games", "pitcher_appearances", "batter_games", "predictions")
+    before = {t: store.query(f"SELECT * FROM {t} ORDER BY ALL") for t in tables}
+
+    again = run("night", _night_after(date(2026, 7, 17)), source, store)
+
+    assert {t: store.query(f"SELECT * FROM {t} ORDER BY ALL") for t in tables} == before
+    assert again.written == ()
+    assert len(again.skipped) == 14
+
+
+class _BoxscoreFailsFor:
+    """The replayed API, but one game's box score cannot be fetched."""
+
+    def __init__(self, inner, game_pk):
+        self.inner, self.game_pk = inner, game_pk
+
+    def games_between(self, start, end):
+        return self.inner.games_between(start, end)
+
+    def boxscore(self, game_pk):
+        if game_pk == self.game_pk:
+            raise ConnectionError("statsapi.mlb.com unreachable")
+        return self.inner.boxscore(game_pk)
+
+
+def test_a_box_score_that_fails_does_not_stop_the_others_and_is_retried(source, store):
+    _predicted_on_the_morning_of_july_17(source, store)
+
+    result = run("night", _night_after(date(2026, 7, 17)), _BoxscoreFailsFor(source, 823524), store)
+
+    assert result.failed == (823524,)
+    assert len(result.written) == 13
+    # Its result is recorded all the same: it comes with the schedule.
+    linked = {r["game_pk"]: r for r in predictions_with_results(store)}
+    assert linked[823524]["home_win"] is False
+
+    retry = run("night", _night_after(date(2026, 7, 17)), source, store)
+
+    assert retry.written == (823524,)
+    assert retry.failed == ()
+
+
+@pytest.mark.parametrize(
+    "day",
+    [
+        date(2026, 12, 11),  # off-season
+        date(2026, 7, 14),  # All-Star Game only
+        date(2026, 3, 24),  # Spring Training: exhibitions only
+    ],
+)
+def test_a_night_after_a_day_without_eligible_games_writes_nothing(source, store, day):
+    _predicted_on_the_morning_of_july_17(source, store)
+    before = _snapshot(store)
+
+    result = run("night", _night_after(day), source, store)
+
+    assert result.in_season is False
+    assert _snapshot(store) == before

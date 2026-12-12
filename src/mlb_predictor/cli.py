@@ -8,7 +8,8 @@
     mlb-predictor train --model elo [--through 2026] [--param k=4 ...]
     mlb-predictor stats --from 2026-07-01 --to 2026-07-04 [--workers 4]
     mlb-predictor stats --first 2015 --last 2026 --workers 4 --min-interval 0.15
-    mlb-predictor run --mode morning [--now 2026-07-18T10:00:00-04:00]
+    mlb-predictor run --mode morning [--now 2026-07-18T10:00:00-04:00] [--expect-et-hour 10]
+    mlb-predictor run --mode lineup --expect-et-hour 11-22
     mlb-predictor features --first 2015 [--last 2026]
 
 All take `--data-dir` (default `data/`). `--replay DIR` reads recorded API
@@ -30,6 +31,10 @@ resumable; `--workers` fetches concurrently, `--min-interval` (seconds, default
 
 `run` is the prediction pipeline (`mlb_predictor.pipeline`) at `--now`
 (default: real time). It exits 1 if a game failed (the others are written).
+`--expect-et-hour H` (or `H-H`) makes it do nothing, exit 0, unless the New
+York wall-clock hour at `--now` is H (in the range): the GitHub workflows'
+UTC crons fire at both possible UTC offsets (EDT and EST) and this keeps the
+one run that falls on the intended ET hour.
 """
 
 import argparse
@@ -37,7 +42,7 @@ from collections.abc import Sequence
 from datetime import date, datetime
 from pathlib import Path
 
-from mlb_predictor.clock import Clock, FixedClock, SystemClock
+from mlb_predictor.clock import Clock, FixedClock, SystemClock, to_et
 from mlb_predictor.evaluation import EvaluationReport, save_report, walk_forward
 from mlb_predictor.features import build_features
 from mlb_predictor.ingest import (
@@ -65,6 +70,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         count = build_features(store, args.first, last)
         print(f"{args.first}-{last}: features of {count} games stored in {args.data_dir}")
         return 0
+    if args.command == "run" and args.expect_et_hour:
+        clock: Clock = FixedClock(args.now) if args.now else SystemClock()
+        hours, label = args.expect_et_hour
+        local = to_et(clock.now())
+        if local.hour not in hours:
+            print(f"{local:%H:%M} ET, not the expected hour ({label}): nothing done")
+            return 0
     source = StatsApiSource(_transport(args))
 
     if args.command == "ingest":
@@ -87,7 +99,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         left = len(games_missing_stats(start, end, store))
         print(f"{_span(start, end)}: stats of {count} games loaded, {left} left to load")
     elif args.command == "run":
-        clock: Clock = FixedClock(args.now) if args.now else SystemClock()
+        clock = FixedClock(args.now) if args.now else SystemClock()
         outcome = run(args.mode, clock, source, store)
         print(_run_summary(outcome))
         return 1 if outcome.failed else 0
@@ -127,6 +139,12 @@ def _parser() -> argparse.ArgumentParser:
     pipeline = commands.add_parser("run", parents=[common], help="run the prediction pipeline")
     pipeline.add_argument("--mode", choices=sorted(MODES), required=True)
     pipeline.add_argument("--now", type=datetime.fromisoformat, help="simulated instant (ISO 8601)")
+    pipeline.add_argument(
+        "--expect-et-hour",
+        type=_hours,
+        metavar="H or H-H",
+        help="do nothing unless the New York hour is this one (or in this range)",
+    )
 
     modelling = argparse.ArgumentParser(add_help=False)
     modelling.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
@@ -192,6 +210,18 @@ def _model_command(args: argparse.Namespace, store: Store) -> int:
     return 0
 
 
+def _hours(text: str) -> tuple[range, str]:
+    first, _, last = text.partition("-")
+    try:
+        hours = range(int(first), int(last or first) + 1)
+    except ValueError:
+        message = f"want an hour (4) or a range (11-22), got {text!r}"
+        raise argparse.ArgumentTypeError(message) from None
+    if not hours or hours.start < 0 or hours.stop > 24:
+        raise argparse.ArgumentTypeError(f"hours go from 0 to 23, got {text!r}")
+    return hours, text
+
+
 def _param(text: str) -> tuple[str, float]:
     name, sep, value = text.partition("=")
     if not sep:
@@ -220,8 +250,12 @@ def _run_summary(result: RunResult) -> str:
     head = f"{result.day.isoformat()} {result.mode}"
     if not result.in_season:
         return f"{head}: no eligible games (off-season), nothing written"
-    text = f"{head}: {len(result.written)} predictions written"
-    if result.skipped:
+    if result.mode == "night":
+        games = len(result.written) + len(result.skipped) + len(result.failed)
+        text = f"{head}: results of {games} games recorded, {len(result.written)} box scores loaded"
+    else:
+        text = f"{head}: {len(result.written)} predictions written"
+    if result.skipped and result.mode != "night":
         text += f", {len(result.skipped)} skipped"
     if result.failed:
         text += f", {len(result.failed)} failed: {', '.join(map(str, result.failed))}"

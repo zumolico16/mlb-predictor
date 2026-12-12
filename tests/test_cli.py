@@ -117,3 +117,35 @@ def test_run_command_off_season_says_so(tmp_path, capsys):
     assert "2026-12-11 morning: no eligible games (off-season), nothing written" in (
         capsys.readouterr().out
     )
+
+
+def test_run_command_night_records_the_previous_days_results(tmp_path, capsys):
+    argv = ["run", "--mode", "night", "--now", "2026-07-18T04:00:00-04:00",
+            "--data-dir", str(tmp_path / "data"), "--replay", str(FIXTURES)]  # fmt: skip
+
+    assert main(argv) == 0
+    assert "2026-07-17 night: results of 14 games recorded" in capsys.readouterr().out
+
+
+def test_run_command_does_nothing_outside_the_expected_new_york_hour(tmp_path, capsys):
+    # The workflow's UTC cron fires at 14:00 and 15:00 UTC to hit 10:00 ET both
+    # in summer (EDT, UTC-4) and in winter (EST, UTC-5); only one run is meant.
+    data = tmp_path / "data"
+    argv = ["run", "--mode", "morning", "--expect-et-hour", "10", "--now", "2026-07-18T15:00:00Z",
+            "--data-dir", str(data), "--replay", str(tmp_path / "no-fixtures")]  # fmt: skip
+
+    assert main(argv) == 0
+    assert not data.exists()
+    assert "11:00 ET, not the expected hour (10): nothing done" in capsys.readouterr().out
+
+
+def test_run_command_expected_hours_can_be_a_range(tmp_path, capsys):
+    argv = ["run", "--mode", "night", "--expect-et-hour", "11-22",
+            "--now", "2026-07-18T04:00:00-04:00",
+            "--data-dir", str(tmp_path / "data"), "--replay", str(FIXTURES)]  # fmt: skip
+    assert main(argv) == 0
+    assert "04:00 ET, not the expected hour (11-22): nothing done" in capsys.readouterr().out
+
+    argv[3:5] = ["--expect-et-hour", "3-4"]
+    assert main(argv) == 0
+    assert "2026-07-17 night: results of 14 games recorded" in capsys.readouterr().out

@@ -9,12 +9,19 @@ any past instant can be replayed from recorded API answers.
 - **morning** (10:00 ET): refresh today's games in the store and write one
   "morning" prediction for each game that will be played, with the active
   model version (`registry.active_model`).
-- **lineup** (#10) and **night** (#9) are new functions added to `MODES`.
+- **night** (04:00 ET): record the previous game day's games (final scores,
+  winners, statuses) and load the box score stats of the games that are over.
+  Results are not copied next to the predictions: they are linked through
+  game_pk (`predictions_with_results`). Box scores missing from any earlier
+  day of the season (a failed fetch, a suspended game finished later) are
+  retried too, so a failure heals on the next run.
+- **lineup** (#10) is a new function added to `MODES`.
 
 Rules shared by all modes:
 
-- *Off-season*: a day whose schedule lists no eligible game (regular season or
-  postseason) ends the run before anything is written. This also covers
+- *Off-season*: a day (for night: the previous day) whose schedule lists no
+  eligible game (regular season or postseason) ends the run before anything
+  is written. This also covers
   off days in season (the All-Star break), where there is nothing to do either.
 - *Append-only*: a prediction, once written, is never rewritten; re-running a
   mode only fills in the games still missing one (key: game_pk + kind).
@@ -31,11 +38,11 @@ the replayed answers already contain them.
 import logging
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from mlb_predictor import model
 from mlb_predictor.clock import Clock, today_et
-from mlb_predictor.ingest import store_games
+from mlb_predictor.ingest import games_missing_stats, ingest_game_stats, store_games
 from mlb_predictor.registry import ModelVersion, active_model
 from mlb_predictor.source import Game, MlbDataSource
 from mlb_predictor.store import PREDICTIONS, Store
@@ -117,8 +124,54 @@ def morning(
     )
 
 
+def night(
+    clock: Clock, source: MlbDataSource, store: Store, version: ModelVersion | None = None
+) -> RunResult:
+    """Record the results and box score stats of the previous game day."""
+    day = today_et(clock) - timedelta(days=1)
+    # Every listing of that day, including a suspended game finished that day
+    # (it keeps its first official date): its listing carries the final state.
+    games = [g for g in source.games_between(day, day) if g.is_eligible]
+    if not games:
+        log.info("%s: no eligible game, nothing to do", day)
+        return RunResult("night", day, in_season=False)
+    store_games(games, store)
+
+    pks = {g.game_pk for g in games}
+    missing_before = set(games_missing_stats(_season_start(day), day, store))
+    # The whole season so far: retries box scores that failed on earlier nights
+    # and covers suspended games, whose official date is an earlier day.
+    ingest_game_stats(_season_start(day), day, source, store)
+    missing_after = set(games_missing_stats(_season_start(day), day, store))
+    written = missing_before - missing_after
+    failed = missing_after & (pks | missing_before)
+    return RunResult(
+        "night",
+        day,
+        in_season=True,
+        written=tuple(sorted(written)),
+        skipped=tuple(sorted(pks - written - failed)),
+        failed=tuple(sorted(failed)),
+    )
+
+
 Mode = Callable[[Clock, MlbDataSource, Store, ModelVersion | None], RunResult]
-MODES: dict[str, Mode] = {"morning": morning}
+MODES: dict[str, Mode] = {"morning": morning, "night": night}
+
+
+def predictions_with_results(store: Store) -> list[dict]:
+    """Every prediction with its game's outcome so far, linked by game_pk:
+    the prediction columns plus status, detailed_state, away_score,
+    home_score and home_win (None until the game has a winner)."""
+    return store.query(
+        "SELECT p.*, g.status, g.detailed_state, g.away_score, g.home_score, g.home_win "
+        "FROM predictions p JOIN games g USING (game_pk) "
+        "ORDER BY p.official_date, p.game_pk, p.kind"
+    )
+
+
+def _season_start(day: date) -> date:
+    return date(day.year, 1, 1)  # MLB seasons never cross New Year
 
 
 def _todays_games(day: date, source: MlbDataSource) -> list[Game]:
