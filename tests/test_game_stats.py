@@ -193,3 +193,12 @@ def test_a_boxscore_that_fails_does_not_stop_the_others_and_is_retried_later(sou
     retry = _CountingSource(source)
     assert ingest_game_stats(day, day, retry, store) == 1
     assert retry.boxscores == [824766]
+
+
+def test_lineups_do_not_overwrite_the_full_names_from_the_boxscore(july_17, source):
+    # Lineup listings drop suffixes and accents ("Bobby Witt", "Vladimir Guerrero").
+    ingest_day(date(2026, 7, 17), source, july_17)
+
+    names = {r["player_id"]: r["full_name"] for r in july_17.query("SELECT * FROM players")}
+    assert names[677951] == "Bobby Witt Jr."
+    assert names[665489] == "Vladimir Guerrero Jr."

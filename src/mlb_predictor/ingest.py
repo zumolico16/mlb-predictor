@@ -79,9 +79,13 @@ def ingest_range(start: date, end: date, source: MlbDataSource, store: Store) ->
         p.player_id: p for g in games for p in (g.away_starter, g.home_starter) if p is not None
     }
     lineups = [row for g in games for row in _lineup_rows(g)]
+    # Lineup listings shorten names ("Bobby Witt" for "Bobby Witt Jr."): they
+    # only name players not known from a probable pitcher or a boxscore yet.
+    known = {r["player_id"] for r in store.query("SELECT player_id FROM players")}
     for g in games:
         for spot in (*(g.away_lineup or ()), *(g.home_lineup or ())):
-            players[spot.player.player_id] = spot.player
+            if spot.player.player_id not in known:
+                players.setdefault(spot.player.player_id, spot.player)
     store.upsert(TEAMS, (asdict(t) for t in teams.values()))
     store.upsert(PLAYERS, (asdict(p) for p in players.values()))
     store.upsert(LINEUPS, lineups)
