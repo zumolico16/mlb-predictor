@@ -3,13 +3,16 @@ in the store, with a historical replay source that only tells what was known
 at each simulated instant."""
 
 import shutil
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
 
 from mlb_predictor.clock import ET, FixedClock
+from mlb_predictor.elo import Elo
+from mlb_predictor.evaluation import save_report, walk_forward
 from mlb_predictor.ingest import ingest_game_stats, ingest_range
+from mlb_predictor.model import load_games
 from mlb_predictor.simulation import StoreReplaySource, simulate
 from mlb_predictor.source import StatsApiSource
 from mlb_predictor.store import Store
@@ -173,3 +176,25 @@ def test_predictions_already_in_the_store_are_never_rewritten(store, tmp_path):
     _simulate(store, tmp_path / "again", date(2026, 7, 18), date(2026, 7, 18), params={"k": 20})
 
     assert _predictions(store) == before
+
+
+def _versions(store):
+    return [r["version"] for r in store.query("SELECT version FROM models ORDER BY 1")]
+
+
+def test_without_retrain_days_the_simulation_retrains_at_each_period_of_the_chosen_cadence(
+    store, tmp_path
+):
+    # No cadence backtest: the default cadence (weekly) retrains on Sunday 07-19 and
+    # again on Monday 07-20, the first day of a new ISO week.
+    _simulate(store, tmp_path / "weekly", date(2026, 7, 19), date(2026, 7, 20))
+    assert _versions(store) == ["elo-20260719T090000Z", "elo-20260720T090000Z"]
+
+
+def test_with_a_season_cadence_backtest_the_simulation_trains_once(store, tmp_path):
+    clock = FixedClock(datetime(2026, 12, 1, tzinfo=UTC))
+    save_report(store, walk_forward(load_games(store), Elo, 2026, 2026, clock))
+
+    _simulate(store, tmp_path, date(2026, 7, 19), date(2026, 7, 20))
+
+    assert _versions(store) == ["elo-20260719T090000Z"]

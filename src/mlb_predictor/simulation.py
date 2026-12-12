@@ -35,6 +35,7 @@ from typing import Any
 
 from mlb_predictor import pipeline
 from mlb_predictor.clock import ET, Clock, FixedClock
+from mlb_predictor.evaluation import CADENCES, cadence_reports, choose_cadence
 from mlb_predictor.features import FeatureRequest, compute_features
 from mlb_predictor.model import Game as ModelGame
 from mlb_predictor.model import History, load_games
@@ -244,17 +245,22 @@ def simulate(
     work_dir: Path,
     model_kind: str = "lightgbm",
     params: Mapping[str, Any] | None = None,
-    retrain_days: int = 7,
+    retrain_days: int | None = None,
     progress: Callable[[SimulatedDay], None] | None = None,
 ) -> SimulationResult:
     """Run the pipeline over game days `start`..`end` as if live, then add the
     predictions (and the model versions trained) to `store`.
 
-    Each day: night run at 04:00 ET, then, every `retrain_days` days from
-    `start`, a `model_kind` version trained at 05:00 ET on the results known
-    then (so the first day always has one trained just before its games),
+    Each day: night run at 04:00 ET, then, if a retrain is due, a `model_kind`
+    version trained at 05:00 ET on the results known then, then the
     morning run at 10:00 ET and lineup runs every hour 11:00-22:00 ET, each
     with a `FixedClock` at that instant over a `StoreReplaySource`.
+
+    A retrain is due on the first day (so it has a version trained just before
+    its games), then every `retrain_days` days if given; else at the first day
+    of each new period of the cadence production uses, the one the backtest
+    chose (`evaluation.choose_cadence`: "season" for LightGBM, so one version
+    per season; DEFAULT_CADENCE without a backtest).
 
     The runs write to a copy of the store made in `work_dir` (which must not
     exist), never to `store` itself: the replay rewrites games to their state
@@ -266,13 +272,14 @@ def simulate(
         raise FileExistsError(f"{work_dir} exists: the simulation needs a fresh working copy")
     shutil.copytree(store.data_dir, work_dir)
     work = Store(work_dir)
+    period = _retrain_period(store, model_kind, params, start, retrain_days)
     days, versions, failed = [], [], 0
     day = start
     while day <= end:
         source = StoreReplaySource(store, FixedClock(_et(day, NIGHT_HOUR)))
         retrained = None
         pipeline.run("night", source.clock, source, work)
-        if (day - start).days % retrain_days == 0:
+        if day == start or period(day) != period(day - timedelta(days=1)):
             retrained = _retrain(work, store, model_kind, params, _et(day, RETRAIN_HOUR))
             versions.append(retrained)
         written = {"morning": 0, "final": 0}
@@ -307,6 +314,21 @@ def simulate(
         failed=failed,
         versions=tuple(versions),
     )
+
+
+def _retrain_period(
+    store: Store,
+    kind: str,
+    params: Mapping[str, Any] | None,
+    start: date,
+    retrain_days: int | None,
+) -> Callable[[date], object]:
+    """Day -> its retrain period: a new period starts a retrain."""
+    if retrain_days is not None:
+        return lambda day: (day - start).days // retrain_days
+    reference = make_model(kind, params, store=store).params()
+    cadence = choose_cadence(cadence_reports(store, kind, reference)).cadence
+    return (lambda day: day.year) if cadence == "season" else CADENCES[cadence]
 
 
 def _lineups_due(source: StoreReplaySource, day: date, finals: set[int]) -> bool:

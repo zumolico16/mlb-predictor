@@ -60,7 +60,7 @@ Verificações, todas cumpridas:
 - **Re-execuções sem duplicados:** nenhuma das 42 re-execuções mudou dados nem fez commit.
 - **Reprodutível:** um primeiro ensaio igual (antes de uma correção na verificação da app) deu exatamente as mesmas 2506 previsões (instante, versão e probabilidade).
 
-Comparação com a simulação da época (`mlb-predictor simulate`, que já está em `data/`): diferença absoluta média na probabilidade de 0,0038 nas previsões da manhã (máx. 0,033) e 0,0031 nas finais (máx. 0,012). As diferenças vêm de o ensaio prever às hh:05 em vez de hh:00 e de usar, a partir de 8 de junho, a versão treinada pelo disparo manual em vez das versões semanais da simulação; 24 previsões são idênticas às da simulação.
+Comparação com a simulação da época (`mlb-predictor simulate`, que já está em `data/`): diferença absoluta média na probabilidade de 0,0038 nas previsões da manhã (máx. 0,033) e 0,0031 nas finais (máx. 0,012). As diferenças vêm de o ensaio prever às hh:05 em vez de hh:00 e de usar, a partir de 8 de junho, a versão treinada pelo disparo manual em vez das versões semanais da simulação (a simulação de 2026 retreinou todas as semanas, com `--retrain-days 7`; a produção, e o ensaio, seguem a cadência escolhida pelo backtest, `season`, e o `simulate` passou a usá-la por defeito); 24 previsões são idênticas às da simulação.
 
 Qualidade em junho (366 jogos, amostra pequena; os visitados ganharam 48%): manhã log-loss 0,6970, Brier 0,2519, acerto 51,4%; final 0,6974, 0,2521, 51,1%. A simulação, nos mesmos jogos: manhã 0,6975 / 0,2521 / 52,5%, final 0,6978 / 0,2523 / 51,1%. Junho de 2026 foi um mês mau para o modelo nos dois casos (na época toda, a simulação tem 0,6827).
 

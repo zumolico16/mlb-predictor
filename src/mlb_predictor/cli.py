@@ -14,7 +14,7 @@
     mlb-predictor features --first 2015 [--last 2026]
     mlb-predictor backtest-cadence --model lightgbm --from 2018 --to 2026 \
         --cadences season,monthly,weekly [--param ...]
-    mlb-predictor simulate --from 2026-03-25 --to 2026-11-01 [--model lightgbm] [--retrain-days 7]
+    mlb-predictor simulate --from 2026-03-25 --to 2026-11-01 [--model lightgbm] [--retrain-days N]
     mlb-predictor retrain [--model lightgbm] [--now 2027-01-01T10:00:00Z] [--force] [--param ...]
     mlb-predictor retrain --expect-et-hour 5
 
@@ -40,7 +40,8 @@ different season ranges (daily is slow) are compared on their common games.
 (`mlb_predictor.simulation`): night, retrain, morning and lineup runs at their
 ET hours with a fixed clock, over a copy of the store in `--work-dir` (default:
 a temporary directory). Only the new predictions and model versions are added
-to the data dir.
+to the data dir. It retrains every `--retrain-days` days, or by default at
+each new period of the retrain cadence the backtest chose (as production).
 
 `retrain` trains and saves a new version (active from then on) if the
 retrain cadence chosen by the stored backtest says one is due at `--now`
@@ -55,7 +56,8 @@ resumable; `--workers` fetches concurrently, `--min-interval` (seconds, default
 `run` is the prediction pipeline (`mlb_predictor.pipeline`) at `--now`
 (default: real time). `--replay-store DIR` serves the games of another data
 dir as they were known at `--now` (`simulation.StoreReplaySource`) instead
-of the API: how the workflow rehearsal (`scripts/rehearse.py`) replays 2026.
+of the API: for rehearsals and simulations only (`scripts/rehearse.py`
+replays 2026 with it), never in the production workflows.
 It exits 1 if a game failed (the others are written).
 `--expect-et-hour H` (or `H-H`) makes it do nothing, exit 0, unless the New
 York wall-clock hour at `--now` is H (in the range): the GitHub workflows'
@@ -188,7 +190,10 @@ def _parser() -> argparse.ArgumentParser:
         "--replay-store",
         type=Path,
         metavar="DIR",
-        help="serve the games of this data dir as known at --now (no network; rehearsals)",
+        help=(
+            "rehearsal/simulation only: serve the games of this data dir as known at --now "
+            "instead of the live API (no network)"
+        ),
     )
     pipeline.add_argument("--now", type=datetime.fromisoformat, help="simulated instant (ISO 8601)")
 
@@ -230,7 +235,11 @@ def _parser() -> argparse.ArgumentParser:
     sim.add_argument("--from", dest="start", type=date.fromisoformat, required=True)
     sim.add_argument("--to", dest="end", type=date.fromisoformat, required=True)
     sim.add_argument("--model", choices=sorted(MODEL_KINDS), default="lightgbm")
-    sim.add_argument("--retrain-days", type=int, default=7, help="days between retrains")
+    sim.add_argument(
+        "--retrain-days",
+        type=int,
+        help="days between retrains (default: the retrain cadence the backtest chose)",
+    )
     sim.add_argument("--work-dir", type=Path, help="working copy of the store (must not exist)")
     again = commands.add_parser(
         "retrain", parents=[expect_hour], help="train a new version if the cadence says so"
