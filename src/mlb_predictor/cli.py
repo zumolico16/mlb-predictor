@@ -6,6 +6,7 @@
     mlb-predictor update [--now 2026-07-18T04:00:00-04:00] [--lookback-days 1]
     mlb-predictor evaluate --model elo --from 2016 --to 2026 [--param k=4 ...]
     mlb-predictor train --model elo [--through 2026] [--param k=4 ...]
+    mlb-predictor evaluate --model lightgbm --from 2016 --to 2026  # reads features
     mlb-predictor stats --from 2026-07-01 --to 2026-07-04 [--workers 4]
     mlb-predictor stats --first 2015 --last 2026 --workers 4 --min-interval 0.15
     mlb-predictor run --mode morning [--now 2026-07-18T10:00:00-04:00]
@@ -167,7 +168,7 @@ def _model_command(args: argparse.Namespace, store: Store) -> int:
 
     if args.command == "evaluate":
         report = walk_forward(
-            games, lambda: make_model(args.model, params), args.first, args.last, clock
+            games, lambda: make_model(args.model, params, store=store), args.first, args.last, clock
         )
         save_report(store, report)
         _print_report(report)
@@ -175,7 +176,9 @@ def _model_command(args: argparse.Namespace, store: Store) -> int:
         return 0
 
     last = max(g.season for g in games)
-    check = walk_forward(games, lambda: make_model(args.model, params), last, last, clock)
+    check = walk_forward(
+        games, lambda: make_model(args.model, params, store=store), last, last, clock
+    )
     metrics = {}
     if check.seasons:
         m = check.seasons[0].metrics
@@ -183,7 +186,7 @@ def _model_command(args: argparse.Namespace, store: Store) -> int:
             "season": last, "n_games": m.n_games, "log_loss": m.log_loss,
             "brier": m.brier, "accuracy": m.accuracy,
         }  # fmt: skip
-    version = train(make_model(args.model, params), History(games), clock, metrics)
+    version = train(make_model(args.model, params, store=store), History(games), clock, metrics)
     save_model(store, version)
     seasons = version.training_seasons
     print(

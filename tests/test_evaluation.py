@@ -185,3 +185,15 @@ class Recorder(Elo):
             (g.game_pk, g.official_date, p) for g, p in zip(games, probabilities, strict=True)
         ]
         return probabilities
+
+
+def test_the_report_keeps_every_scored_game_prediction(spy_log):
+    report = walk_forward(ALL_GAMES, Spy, first=2017, last=2017, clock=NOW)
+
+    predictions = report.seasons[0].predictions
+    assert len(predictions) == 12
+    assert {p.game_pk for p in predictions} == {
+        g.game_pk for g in ALL_GAMES if g.season == 2017 and g.home_win is not None
+    }
+    first = min(predictions, key=lambda p: p.game_pk)
+    assert (first.game_pk, first.p_home, first.home_win) == (2017000, 0.6, True)
