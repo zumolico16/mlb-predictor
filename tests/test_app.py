@@ -81,3 +81,44 @@ def test_the_other_pages_render(app, page):
     app.switch_page(f"pages/{page}").run()
 
     assert not app.exception
+
+
+def _history(app):
+    app.run()
+    app.switch_page("pages/historico.py").run()
+    assert not app.exception
+    return app
+
+
+def test_history_shows_predictions_beside_results_and_the_metrics(app):
+    _history(app)
+
+    text = _text(app)
+    assert "simulad" in text  # 2026 is labelled simulated
+    assert "Calibração" in text
+    assert "Baixa confiança" in text
+    assert "Manhã" in text
+    assert "Final" in text
+    table = app.dataframe[-1].value
+    assert len(table) == 3 + 2 + 14  # 07-18: 3 morning + 2 final; 07-17: 14 morning
+    assert "Cleveland Guardians" in set(table["Casa"])
+    metrics = {m.label: m.value for m in app.metric}
+    assert "Acerto" in " ".join(metrics)
+
+
+def test_history_filters_by_team_and_prediction_kind(app):
+    _history(app)
+    app.multiselect(key="history_teams").select(114).run()  # Guardians
+    app.radio(key="history_kind").set_value("final").run()
+
+    assert not app.exception
+    table = app.dataframe[-1].value
+    assert list(table["Casa"]) == ["Cleveland Guardians"]  # 824414: the only Guardians final
+    assert list(table["Previsão"]) == ["Final"]
+
+
+def test_history_without_predictions_says_so(app, monkeypatch, tmp_path):
+    monkeypatch.setenv("MLB_PREDICTOR_DATA_DIR", str(tmp_path))
+    _history(app)
+
+    assert "Ainda não há previsões" in _text(app)
