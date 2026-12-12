@@ -90,3 +90,30 @@ def test_stats_command_loads_boxscores_of_ingested_games(tmp_path, capsys):
 
     assert Store(data).query("SELECT count(*) AS n FROM pitcher_appearances") == [{"n": 11}]
     assert "2026-10-28: stats of 1 games loaded, 0 left to load" in capsys.readouterr().out
+
+
+def test_run_command_makes_the_morning_predictions_at_a_simulated_time(tmp_path, capsys):
+    data = tmp_path / "data"
+    main(["ingest", "--date", "2026-07-17", "--data-dir", str(data), "--replay", str(FIXTURES)])
+    main(["train", "--model", "elo", "--data-dir", str(data), "--now", "2026-07-18T05:00:00-04:00"])
+    argv = ["run", "--mode", "morning", "--now", "2026-07-18T10:00:00-04:00",
+            "--data-dir", str(data), "--replay", str(FIXTURES)]  # fmt: skip
+
+    assert main(argv) == 0
+    assert main(argv) == 0
+
+    rows = Store(data).query("SELECT kind, count(*) AS n FROM predictions GROUP BY kind")
+    assert rows == [{"kind": "morning", "n": 15}]
+    out = capsys.readouterr().out
+    assert "2026-07-18 morning: 15 predictions written" in out
+    assert "2026-07-18 morning: 0 predictions written, 15 skipped" in out
+
+
+def test_run_command_off_season_says_so(tmp_path, capsys):
+    argv = ["run", "--mode", "morning", "--now", "2026-12-11T10:00:00-05:00",
+            "--data-dir", str(tmp_path / "data"), "--replay", str(FIXTURES)]  # fmt: skip
+
+    assert main(argv) == 0
+    assert "2026-12-11 morning: no eligible games (off-season), nothing written" in (
+        capsys.readouterr().out
+    )

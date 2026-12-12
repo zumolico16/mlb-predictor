@@ -1,0 +1,218 @@
+"""The prediction pipeline, end to end: simulated time + replayed MLB Stats API
+in, rows in the store out (spec, "Ponto de teste 1").
+
+Fixtures in tests/fixtures/statsapi are real answers recorded from the API.
+2026-07-18: 15 games, including a split doubleheader (824414 / 824412).
+2026-09-27: one game cancelled by rain (823490). 2026-07-14: All-Star Game
+only. 2026-03-24: exhibitions only. 2027-03-25: Opening Day as listed in
+December 2026, probable starters all TBD. 2026-12-11, 2027-01-15: off-season.
+"""
+
+from dataclasses import replace
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+from mlb_predictor.clock import ET, FixedClock
+from mlb_predictor.elo import Elo
+from mlb_predictor.ingest import ingest_range
+from mlb_predictor.model import History, load_games
+from mlb_predictor.pipeline import NoActiveModel, run
+from mlb_predictor.registry import save_model, train
+from mlb_predictor.source import StatsApiSource
+from mlb_predictor.store import Store
+
+FIXTURES = Path(__file__).parent / "fixtures" / "statsapi"
+
+
+@pytest.fixture
+def source():
+    return StatsApiSource.replay(FIXTURES)
+
+
+@pytest.fixture
+def store(tmp_path):
+    return Store(tmp_path / "data")
+
+
+def _with_elo_trained_on(store, source, start, end, trained_at):
+    """Ingest `start`..`end` and save an Elo version trained on what was known
+    at `trained_at`."""
+    ingest_range(start, end, source, store)
+    history = History(load_games(store)).until(trained_at)
+    version = train(Elo(), history, FixedClock(trained_at))
+    save_model(store, version)
+    return version
+
+
+def _morning(day):
+    return FixedClock(datetime.combine(day, datetime.min.time(), ET) + timedelta(hours=10))
+
+
+def _predictions(store):
+    return {
+        (r["game_pk"], r["kind"]): r
+        for r in store.query("SELECT * FROM predictions ORDER BY game_pk")
+    }
+
+
+def test_morning_writes_one_prediction_per_game_of_the_day_with_the_full_contract(source, store):
+    trained_at = datetime(2026, 7, 18, 5, 0, tzinfo=ET)
+    version = _with_elo_trained_on(store, source, date(2026, 7, 17), date(2026, 7, 17), trained_at)
+
+    run("morning", _morning(date(2026, 7, 18)), source, store)
+
+    predictions = _predictions(store)
+    assert len(predictions) == 15  # the doubleheader gets two
+    assert {kind for _, kind in predictions} == {"morning"}
+    first = predictions[(824414, "morning")]
+    assert first["made_at"] == datetime(2026, 7, 18, 14, 0, tzinfo=UTC)
+    assert first["model_version"] == version.version
+    assert first["official_date"] == date(2026, 7, 18)
+    assert first["away_pitcher_id"] == 683003
+    assert first["home_pitcher_id"] == 668909
+    assert first["low_confidence"] is False
+    assert first["top_shap"] is None  # Elo has no SHAP values
+    assert 0.0 < first["p_home"] < 1.0
+    assert first["p_home"] + first["p_away"] == pytest.approx(1.0)
+    assert (824412, "morning") in predictions
+
+
+def test_rerunning_the_morning_neither_duplicates_nor_alters_predictions(source, store):
+    _with_elo_trained_on(
+        store, source, date(2026, 7, 17), date(2026, 7, 17), datetime(2026, 7, 18, 5, tzinfo=ET)
+    )
+    run("morning", _morning(date(2026, 7, 18)), source, store)
+    before = _predictions(store)
+    # A newer model version appears and the run is repeated later that day.
+    later = datetime(2026, 7, 18, 11, tzinfo=ET)
+    save_model(store, train(Elo(k=20), History(load_games(store)).until(later), FixedClock(later)))
+
+    result = run("morning", FixedClock(datetime(2026, 7, 18, 12, tzinfo=ET)), source, store)
+
+    assert _predictions(store) == before
+    assert result.written == ()
+    assert len(result.skipped) == 15
+
+
+@pytest.mark.parametrize(
+    "day",
+    [
+        date(2026, 12, 11),  # off-season
+        date(2027, 1, 15),  # off-season
+        date(2026, 3, 24),  # Spring Training: exhibitions only
+        date(2026, 7, 14),  # All-Star Game only
+    ],
+)
+def test_a_day_without_eligible_games_writes_nothing(source, store, day):
+    _with_elo_trained_on(
+        store, source, date(2026, 7, 17), date(2026, 7, 17), datetime(2026, 7, 18, 5, tzinfo=ET)
+    )
+    before = _snapshot(store)
+
+    result = run("morning", _morning(day), source, store)
+
+    assert result.in_season is False
+    assert _snapshot(store) == before
+
+
+def _snapshot(store):
+    return {
+        f: (f.stat().st_mtime_ns, f.read_bytes()) for f in store.data_dir.rglob("*") if f.is_file()
+    }
+
+
+def test_cancelled_games_get_no_prediction(source, store):
+    _with_elo_trained_on(
+        store, source, date(2026, 7, 17), date(2026, 7, 17), datetime(2026, 7, 18, 5, tzinfo=ET)
+    )
+
+    result = run("morning", _morning(date(2026, 9, 27)), source, store)
+
+    predicted = {pk for pk, _ in _predictions(store)}
+    assert len(predicted) == 14
+    assert 823490 not in predicted  # rained out, coded C
+    assert 823490 in result.skipped
+
+
+def test_tbd_starters_give_low_confidence_predictions(source, store):
+    _with_elo_trained_on(
+        store, source, date(2026, 7, 17), date(2026, 7, 17), datetime(2026, 7, 18, 5, tzinfo=ET)
+    )
+
+    run("morning", _morning(date(2027, 3, 25)), source, store)
+
+    predictions = _predictions(store).values()
+    assert len(predictions) == 14
+    assert all(p["low_confidence"] for p in predictions)
+    assert all(p["away_pitcher_id"] is None and p["home_pitcher_id"] is None for p in predictions)
+
+
+class _FailsOn:
+    """An Elo that breaks on one game, standing in for any per-game error
+    (e.g. a feature that cannot be computed)."""
+
+    kind = "elo"
+
+    def __init__(self, inner, game_pk):
+        self.inner, self.game_pk = inner, game_pk
+
+    def predict(self, games, history):
+        if any(g.game_pk == self.game_pk for g in games):
+            raise RuntimeError("boom")
+        return self.inner.predict(games, history)
+
+
+def test_a_failing_game_does_not_stop_the_others_and_is_retried_next_run(source, store):
+    good = _with_elo_trained_on(
+        store, source, date(2026, 7, 17), date(2026, 7, 17), datetime(2026, 7, 18, 5, tzinfo=ET)
+    )
+    broken = replace(good, model=_FailsOn(good.model, 824412))
+
+    result = run("morning", _morning(date(2026, 7, 18)), source, store, version=broken)
+
+    assert result.failed == (824412,)
+    assert len(result.written) == 14
+    assert (824412, "morning") not in _predictions(store)
+
+    retry = run("morning", FixedClock(datetime(2026, 7, 18, 11, tzinfo=ET)), source, store)
+
+    assert retry.written == (824412,)
+    assert len(_predictions(store)) == 15
+
+
+def test_predictions_use_the_latest_version_trained_by_the_run_time(source, store):
+    by_then = _with_elo_trained_on(
+        store, source, date(2026, 7, 17), date(2026, 7, 17), datetime(2026, 7, 18, 5, tzinfo=ET)
+    )
+    _with_elo_trained_on(  # trained after the simulated run: must not be used
+        store, source, date(2026, 7, 17), date(2026, 7, 18), datetime(2026, 7, 19, 5, tzinfo=ET)
+    )
+
+    run("morning", _morning(date(2026, 7, 18)), source, store)
+
+    assert {p["model_version"] for p in _predictions(store).values()} == {by_then.version}
+
+
+def test_without_a_model_version_the_run_fails_and_predicts_nothing(source, store):
+    with pytest.raises(NoActiveModel):
+        run("morning", _morning(date(2026, 7, 18)), source, store)
+
+    assert _predictions(store) == {}
+
+
+def test_todays_results_in_the_replayed_answers_do_not_leak_into_predictions(source, store):
+    # The recorded 2026-07-18 answers already hold that day's final scores.
+    version = _with_elo_trained_on(
+        store, source, date(2026, 7, 17), date(2026, 7, 18), datetime(2026, 7, 18, 5, tzinfo=ET)
+    )
+    only_the_past = History(
+        g for g in load_games(store) if g.official_date < date(2026, 7, 18)
+    ).until(datetime(2026, 7, 18, 10, tzinfo=ET))
+    game = next(g for g in load_games(store) if g.game_pk == 824657)
+    expected = version.model.predict([replace(game, home_win=None)], only_the_past)[0]
+
+    run("morning", _morning(date(2026, 7, 18)), source, store)
+
+    assert _predictions(store)[(824657, "morning")]["p_home"] == pytest.approx(expected)

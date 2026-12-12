@@ -8,6 +8,7 @@
     mlb-predictor train --model elo [--through 2026] [--param k=4 ...]
     mlb-predictor stats --from 2026-07-01 --to 2026-07-04 [--workers 4]
     mlb-predictor stats --first 2015 --last 2026 --workers 4 --min-interval 0.15
+    mlb-predictor run --mode morning [--now 2026-07-18T10:00:00-04:00]
 
 All take `--data-dir` (default `data/`). `--replay DIR` reads recorded API
 answers instead of the network; `--record DIR` talks to the live API and saves
@@ -22,6 +23,9 @@ take `--now` for the timestamps.
 games that are over and not loaded yet: ingest the games first. It is
 resumable; `--workers` fetches concurrently, `--min-interval` (seconds, default
 0.5) spaces requests across all workers.
+
+`run` is the prediction pipeline (`mlb_predictor.pipeline`) at `--now`
+(default: real time). It exits 1 if a game failed (the others are written).
 """
 
 import argparse
@@ -39,6 +43,7 @@ from mlb_predictor.ingest import (
     update,
 )
 from mlb_predictor.model import History, load_games
+from mlb_predictor.pipeline import MODES, RunResult, run
 from mlb_predictor.registry import MODEL_KINDS, make_model, save_model, train
 from mlb_predictor.source import StatsApiSource
 from mlb_predictor.statsapi import HttpTransport, RecordingTransport, ReplayTransport, Transport
@@ -71,8 +76,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         count = ingest_game_stats(start, end, source, store, workers=args.workers)
         left = len(games_missing_stats(start, end, store))
         print(f"{_span(start, end)}: stats of {count} games loaded, {left} left to load")
-    else:
+    elif args.command == "run":
         clock: Clock = FixedClock(args.now) if args.now else SystemClock()
+        outcome = run(args.mode, clock, source, store)
+        print(_run_summary(outcome))
+        return 1 if outcome.failed else 0
+    else:
+        clock = FixedClock(args.now) if args.now else SystemClock()
         result = update(clock, source, store, lookback_days=args.lookback_days)
         print(
             f"{_span(result.start, result.end)}: {result.games} games ingested into {args.data_dir}"
@@ -104,6 +114,9 @@ def _parser() -> argparse.ArgumentParser:
     daily = commands.add_parser("update", parents=[common], help="incremental daily update")
     daily.add_argument("--now", type=datetime.fromisoformat, help="simulated instant (ISO 8601)")
     daily.add_argument("--lookback-days", type=int, default=1)
+    pipeline = commands.add_parser("run", parents=[common], help="run the prediction pipeline")
+    pipeline.add_argument("--mode", choices=sorted(MODES), required=True)
+    pipeline.add_argument("--now", type=datetime.fromisoformat, help="simulated instant (ISO 8601)")
 
     modelling = argparse.ArgumentParser(add_help=False)
     modelling.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
@@ -187,6 +200,18 @@ def _transport(args: argparse.Namespace) -> Transport:
     if args.record:
         return RecordingTransport(live, args.record)
     return live
+
+
+def _run_summary(result: RunResult) -> str:
+    head = f"{result.day.isoformat()} {result.mode}"
+    if not result.in_season:
+        return f"{head}: no eligible games (off-season), nothing written"
+    text = f"{head}: {len(result.written)} predictions written"
+    if result.skipped:
+        text += f", {len(result.skipped)} skipped"
+    if result.failed:
+        text += f", {len(result.failed)} failed: {', '.join(map(str, result.failed))}"
+    return text
 
 
 def _span(start: date, end: date) -> str:

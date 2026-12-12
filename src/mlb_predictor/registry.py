@@ -92,6 +92,17 @@ def latest_model(store: Store, kind: str) -> ModelVersion | None:
     return _from_row(rows[0]) if rows else None
 
 
+def active_model(store: Store, as_of: datetime) -> ModelVersion | None:
+    """The version predictions use at `as_of`: the most recently trained one
+    (of any kind) that already existed then, so a simulated past run never
+    picks a model trained after it."""
+    rows = store.query(
+        "SELECT * FROM models WHERE trained_at <= ? ORDER BY trained_at DESC, version DESC LIMIT 1",
+        [as_of],
+    )
+    return _from_row(rows[0]) if rows else None
+
+
 def _from_row(row: Mapping[str, Any]) -> ModelVersion:
     params = json.loads(row["params"])
     return ModelVersion(

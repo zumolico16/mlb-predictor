@@ -233,6 +233,35 @@ EVALUATION_REPORTS = Table(
     key=("report_id", "season"),
 )
 
+# Predictions, append-only (see `pipeline`): one "morning" and at most one
+# "final" prediction per game, never rewritten once made. Results are joined
+# later through game_pk.
+PREDICTIONS = Table(
+    "predictions",
+    pa.schema(
+        [
+            ("game_pk", pa.int64()),
+            ("kind", pa.string()),  # morning | final
+            ("season", pa.int32()),
+            ("official_date", pa.date32()),
+            ("made_at", pa.timestamp("us", tz="UTC")),
+            ("model_version", pa.string()),
+            ("p_home", pa.float64()),
+            ("p_away", pa.float64()),
+            ("away_pitcher_id", pa.int64()),  # the starters the prediction assumed
+            ("home_pitcher_id", pa.int64()),
+            ("low_confidence", pa.bool_()),  # a starter was unknown (TBD)
+            # The largest SHAP values, biggest first; null for models without them (Elo).
+            (
+                "top_shap",
+                pa.list_(pa.struct([("feature", pa.string()), ("value", pa.float64())])),
+            ),
+        ]
+    ),
+    key=("game_pk", "kind"),
+    partition_by="season",
+)
+
 TABLES: tuple[Table, ...] = (
     GAMES,
     TEAMS,
@@ -243,6 +272,7 @@ TABLES: tuple[Table, ...] = (
     ODDS,
     MODELS,
     EVALUATION_REPORTS,
+    PREDICTIONS,
 )
 
 
