@@ -1,0 +1,5786 @@
+{
+ "dates": [
+  {
+   "date": "2026-07-17",
+   "games": [
+    {
+     "gamePk": 824766,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-17T17:35:00Z",
+     "officialDate": "2026-07-17",
+     "rescheduledFromDate": "2026-05-09",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 139,
+        "name": "Tampa Bay Rays"
+       },
+       "score": 0,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 643377,
+        "fullName": "Griffin Jax"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 111,
+        "name": "Boston Red Sox"
+       },
+       "score": 10,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 687562,
+        "fullName": "Jake Bennett"
+       }
+      }
+     },
+     "venue": {
+      "id": 3,
+      "name": "Fenway Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "S",
+     "dayNight": "day",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 678011,
+        "fullName": "Anthony Seigler",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 678882,
+        "fullName": "Ceddanne Rafaela",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 677800,
+        "fullName": "Wilyer Abreu",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 702332,
+        "fullName": "Caleb Durbin",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 807799,
+        "fullName": "Masataka Yoshida",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 663853,
+        "fullName": "Romy Gonzalez",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 680776,
+        "fullName": "Jarren Duran",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 665966,
+        "fullName": "Carlos Narváez",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 691907,
+        "fullName": "Tsung-Che Cheng",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 650490,
+        "fullName": "Yandy Díaz",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 666018,
+        "fullName": "Jonathan Aranda",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 691406,
+        "fullName": "Junior Caminero",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 668723,
+        "fullName": "Ryan Vilade",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 676356,
+        "fullName": "Jonny DeLuca",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 802415,
+        "fullName": "Chandler Simpson",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 810938,
+        "fullName": "Ben Williamson",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 670764,
+        "fullName": "Taylor Walls",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 663743,
+        "fullName": "Nick Fortes",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824737,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-17T23:10:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 139,
+        "name": "Tampa Bay Rays"
+       },
+       "score": 3,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 669438,
+        "fullName": "Mason Englert"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 111,
+        "name": "Boston Red Sox"
+       },
+       "score": 5,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 700842,
+        "fullName": "Eduardo Rivera"
+       }
+      }
+     },
+     "venue": {
+      "id": 3,
+      "name": "Fenway Park"
+     },
+     "gameNumber": 2,
+     "doubleHeader": "S",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 678011,
+        "fullName": "Anthony Seigler",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 678882,
+        "fullName": "Ceddanne Rafaela",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 677800,
+        "fullName": "Wilyer Abreu",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 575929,
+        "fullName": "Willson Contreras",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 807799,
+        "fullName": "Masataka Yoshida",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 702332,
+        "fullName": "Caleb Durbin",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 680776,
+        "fullName": "Jarren Duran",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 657136,
+        "fullName": "Connor Wong",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 691907,
+        "fullName": "Tsung-Che Cheng",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 650490,
+        "fullName": "Yandy Díaz",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 666018,
+        "fullName": "Jonathan Aranda",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 691406,
+        "fullName": "Junior Caminero",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 668723,
+        "fullName": "Ryan Vilade",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 656775,
+        "fullName": "Cedric Mullins",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 676356,
+        "fullName": "Jonny DeLuca",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 810938,
+        "fullName": "Ben Williamson",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 676439,
+        "fullName": "Hunter Feduccia",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 670764,
+        "fullName": "Taylor Walls",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 823524,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-17T23:05:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 119,
+        "name": "Los Angeles Dodgers"
+       },
+       "score": 2,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 808963,
+        "fullName": "Roki Sasaki"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 147,
+        "name": "New York Yankees"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 543037,
+        "fullName": "Gerrit Cole"
+       }
+      }
+     },
+     "venue": {
+      "id": 3313,
+      "name": "Yankee Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 663757,
+        "fullName": "Trent Grisham",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 700250,
+        "fullName": "Ben Rice",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 502671,
+        "fullName": "Paul Goldschmidt",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 641355,
+        "fullName": "Cody Bellinger",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 691176,
+        "fullName": "Jasson Domínguez",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 665862,
+        "fullName": "Jazz Chisholm",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 676609,
+        "fullName": "José Caballero",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 641857,
+        "fullName": "Ryan McMahon",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 669224,
+        "fullName": "Austin Wells",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 660271,
+        "fullName": "Shohei Ohtani",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 681624,
+        "fullName": "Andy Pages",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 518692,
+        "fullName": "Freddie Freeman",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 605141,
+        "fullName": "Mookie Betts",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 571970,
+        "fullName": "Max Muncy",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 663656,
+        "fullName": "Kyle Tucker",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 606192,
+        "fullName": "Teoscar Hernández",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 687221,
+        "fullName": "Dalton Rushing",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 669242,
+        "fullName": "Tommy Edman",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824901,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-17T23:15:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 140,
+        "name": "Texas Rangers"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 615698,
+        "fullName": "Cal Quantrill"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 144,
+        "name": "Atlanta Braves"
+       },
+       "score": 15,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 519242,
+        "fullName": "Chris Sale"
+       }
+      }
+     },
+     "venue": {
+      "id": 4705,
+      "name": "Truist Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 686948,
+        "fullName": "Drake Baldwin",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 645277,
+        "fullName": "Ozzie Albies",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 621566,
+        "fullName": "Matt Olson",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 671739,
+        "fullName": "Michael Harris",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 643289,
+        "fullName": "Mauricio Dubón",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 642086,
+        "fullName": "Dominic Smith",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 663586,
+        "fullName": "Austin Riley",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 805347,
+        "fullName": "Jim Jarvis",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 676551,
+        "fullName": "Brewer Hicklen",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 679822,
+        "fullName": "Justin Foscue",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 694671,
+        "fullName": "Wyatt Langford",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 607043,
+        "fullName": "Brandon Nimmo",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 673962,
+        "fullName": "Josh Jung",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 669394,
+        "fullName": "Jake Burger",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 677649,
+        "fullName": "Ezequiel Duran",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 695508,
+        "fullName": "Cam Cauley",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 553869,
+        "fullName": "Elias Díaz",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 670032,
+        "fullName": "Nicky Lopez",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 822789,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-17T23:15:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 145,
+        "name": "Chicago White Sox"
+       },
+       "score": 12,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 641743,
+        "fullName": "Anthony Kay"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 141,
+        "name": "Toronto Blue Jays"
+       },
+       "score": 4,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 693686,
+        "fullName": "Spencer Miles"
+       }
+      }
+     },
+     "venue": {
+      "id": 14,
+      "name": "Rogers Centre"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 676391,
+        "fullName": "Ernie Clement",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 665489,
+        "fullName": "Vladimir Guerrero",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 672960,
+        "fullName": "Kazuma Okamoto",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 543807,
+        "fullName": "George Springer",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 672386,
+        "fullName": "Alejandro Kirk",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 662139,
+        "fullName": "Daulton Varsho",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 678218,
+        "fullName": "Brandon Valenzuela",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 649966,
+        "fullName": "Luis Urías",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 664702,
+        "fullName": "Myles Straw",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 803011,
+        "fullName": "Sam Antonacci",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 808959,
+        "fullName": "Munetaka Murakami",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 678246,
+        "fullName": "Miguel Vargas",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 695657,
+        "fullName": "Colson Montgomery",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 643217,
+        "fullName": "Andrew Benintendi",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 691019,
+        "fullName": "Kyle Teel",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 695731,
+        "fullName": "Braden Montgomery",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 671976,
+        "fullName": "Tristan Peters",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 805367,
+        "fullName": "Chase Meidroth",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 823766,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-17T23:40:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 146,
+        "name": "Miami Marlins"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 645261,
+        "fullName": "Sandy Alcantara"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 158,
+        "name": "Milwaukee Brewers"
+       },
+       "score": 2,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 701656,
+        "fullName": "Logan Henderson"
+       }
+      }
+     },
+     "venue": {
+      "id": 32,
+      "name": "American Family Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 592885,
+        "fullName": "Christian Yelich",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 694192,
+        "fullName": "Jackson Chourio",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 668930,
+        "fullName": "Brice Turang",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 661388,
+        "fullName": "William Contreras",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 641343,
+        "fullName": "Jake Bauers",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 669003,
+        "fullName": "Garrett Mitchell",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 806198,
+        "fullName": "Cooper Pratt",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 686217,
+        "fullName": "Sal Frelick",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 687401,
+        "fullName": "Joey Ortiz",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 689414,
+        "fullName": "Liam Hicks",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 672640,
+        "fullName": "Otto Lopez",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 669364,
+        "fullName": "Xavier Edwards",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 669065,
+        "fullName": "Kyle Stowers",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 681715,
+        "fullName": "Heriberto Hernandez",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 665052,
+        "fullName": "Griffin Conine",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 805300,
+        "fullName": "Jakob Marsee",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 691788,
+        "fullName": "Joe Mack",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 691594,
+        "fullName": "Javier Sanoja",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824655,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T00:05:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 142,
+        "name": "Minnesota Twins"
+       },
+       "score": 5,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 641927,
+        "fullName": "Bailey Ober"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 112,
+        "name": "Chicago Cubs"
+       },
+       "score": 2,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 607067,
+        "fullName": "Colin Rea"
+       }
+      }
+     },
+     "venue": {
+      "id": 17,
+      "name": "Wrigley Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 691718,
+        "fullName": "Pete Crow-Armstrong",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 673548,
+        "fullName": "Seiya Suzuki",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 683737,
+        "fullName": "Michael Busch",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 608324,
+        "fullName": "Alex Bregman",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 664023,
+        "fullName": "Ian Happ",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 663538,
+        "fullName": "Nico Hoerner",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 624424,
+        "fullName": "Michael Conforto",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 608348,
+        "fullName": "Carson Kelly",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 621020,
+        "fullName": "Dansby Swanson",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 663616,
+        "fullName": "Trevor Larnach",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 680777,
+        "fullName": "Ryan Jeffers",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 605137,
+        "fullName": "Josh Bell",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 665019,
+        "fullName": "Kody Clemens",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 668904,
+        "fullName": "Royce Lewis",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 686797,
+        "fullName": "Brooks Lee",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 702176,
+        "fullName": "Alan Roden",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 807712,
+        "fullName": "Luke Keaschall",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 656484,
+        "fullName": "Tristan Gray",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824170,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T00:10:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 110,
+        "name": "Baltimore Orioles"
+       },
+       "score": 3,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 665152,
+        "fullName": "Dean Kremer"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 117,
+        "name": "Houston Astros"
+       },
+       "score": 2,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 663567,
+        "fullName": "Peter Lambert"
+       }
+      }
+     },
+     "venue": {
+      "id": 2392,
+      "name": "Daikin Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 665161,
+        "fullName": "Jeremy Peña",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 670541,
+        "fullName": "Yordan Alvarez",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 670623,
+        "fullName": "Isaac Paredes",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 572233,
+        "fullName": "Christian Walker",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 514888,
+        "fullName": "Jose Altuve",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 664774,
+        "fullName": "LaMonte Wade",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 701358,
+        "fullName": "Cam Smith",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 828599,
+        "fullName": "Lucas Spence",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 543877,
+        "fullName": "Christian Vázquez",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 683002,
+        "fullName": "Gunnar Henderson",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 668939,
+        "fullName": "Adley Rutschman",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 621493,
+        "fullName": "Taylor Ward",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 624413,
+        "fullName": "Pete Alonso",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 694212,
+        "fullName": "Samuel Basallo",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 687637,
+        "fullName": "Dylan Beavers",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 681297,
+        "fullName": "Colton Cowser",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 691723,
+        "fullName": "Coby Mayo",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 702616,
+        "fullName": "Jackson Holliday",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824090,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T00:10:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 135,
+        "name": "San Diego Padres"
+       },
+       "score": 6,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 650633,
+        "fullName": "Michael King"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 118,
+        "name": "Kansas City Royals"
+       },
+       "score": 7,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 607625,
+        "fullName": "Seth Lugo"
+       }
+      }
+     },
+     "venue": {
+      "id": 7,
+      "name": "Kauffman Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 695600,
+        "fullName": "Carter Jensen",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 677951,
+        "fullName": "Bobby Witt",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 695506,
+        "fullName": "Jac Caglianone",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 657041,
+        "fullName": "Lane Thomas",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 686469,
+        "fullName": "Vinnie Pasquantino",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 521692,
+        "fullName": "Salvador Perez",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 686681,
+        "fullName": "Michael Massey",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 679845,
+        "fullName": "Nick Loftin",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 686555,
+        "fullName": "Isaac Collins",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 665487,
+        "fullName": "Fernando Tatis",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 701538,
+        "fullName": "Jackson Merrill",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 593428,
+        "fullName": "Xander Bogaerts",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 592518,
+        "fullName": "Manny Machado",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 657757,
+        "fullName": "Gavin Sheets",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 664034,
+        "fullName": "Ty France",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 630105,
+        "fullName": "Jake Cronenworth",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 609280,
+        "fullName": "Miguel Andujar",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 669134,
+        "fullName": "Luis Campusano",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824332,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T00:40:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 113,
+        "name": "Cincinnati Reds"
+       },
+       "score": 7,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 663903,
+        "fullName": "Brady Singer"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 115,
+        "name": "Colorado Rockies"
+       },
+       "score": 2,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 687312,
+        "fullName": "Gabriel Hughes"
+       }
+      }
+     },
+     "venue": {
+      "id": 19,
+      "name": "Coors Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 664983,
+        "fullName": "Jake McCarthy",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 666160,
+        "fullName": "Mickey Moniak",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 696100,
+        "fullName": "Hunter Goodman",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 681198,
+        "fullName": "TJ Rumfield",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 691720,
+        "fullName": "Kyle Karros",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 650489,
+        "fullName": "Willi Castro",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 687859,
+        "fullName": "Troy Johnston",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 671289,
+        "fullName": "Tyler Freeman",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 678662,
+        "fullName": "Ezequiel Tovar",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 682829,
+        "fullName": "Elly De La Cruz",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 701398,
+        "fullName": "Sal Stewart",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 668709,
+        "fullName": "JJ Bleday",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 668715,
+        "fullName": "Spencer Steer",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 553993,
+        "fullName": "Eugenio Suárez",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 663886,
+        "fullName": "Tyler Stephenson",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 670770,
+        "fullName": "TJ Friedl",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 695490,
+        "fullName": "Edwin Arroyo",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 663647,
+        "fullName": "Ke'Bryan Hayes",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824009,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T01:38:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 116,
+        "name": "Detroit Tigers"
+       },
+       "score": 2,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 675512,
+        "fullName": "Troy Melton"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 108,
+        "name": "Los Angeles Angels"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 672282,
+        "fullName": "Reid Detmers"
+       }
+      }
+     },
+     "venue": {
+      "id": 1,
+      "name": "Angel Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 687263,
+        "fullName": "Zach Neto",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 545361,
+        "fullName": "Mike Trout",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 694384,
+        "fullName": "Nolan Schanuel",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 624585,
+        "fullName": "Jorge Soler",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 666139,
+        "fullName": "Josh Lowe",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 666176,
+        "fullName": "Jo Adell",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 687093,
+        "fullName": "Vaughn Grissom",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 694203,
+        "fullName": "Denzer Guzman",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 681351,
+        "fullName": "Logan O'Hoppe",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 663837,
+        "fullName": "Matt Vierling",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 805808,
+        "fullName": "Kevin McGonigle",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 693307,
+        "fullName": "Dillon Dingler",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 679529,
+        "fullName": "Spencer Torkelson",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 682985,
+        "fullName": "Riley Greene",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 680664,
+        "fullName": "Eduardo Valencia",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 701678,
+        "fullName": "Hao-Yu Lee",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 701162,
+        "fullName": "Ben Malgeri",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 656716,
+        "fullName": "Zach McKinstry",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824981,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T01:40:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 120,
+        "name": "Washington Nationals"
+       },
+       "score": 23,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 676917,
+        "fullName": "Cade Cavalli"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 133,
+        "name": "Athletics"
+       },
+       "score": 4,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 695611,
+        "fullName": "Gage Jump"
+       }
+      }
+     },
+     "venue": {
+      "id": 2529,
+      "name": "Sutter Health Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 666126,
+        "fullName": "Carlos Cortes",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 805779,
+        "fullName": "Jacob Wilson",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 691016,
+        "fullName": "Tyler Soderstrom",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 669127,
+        "fullName": "Shea Langeliers",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 811965,
+        "fullName": "Joshua Kuroda-Grauer",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 671732,
+        "fullName": "Lawrence Butler",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 622268,
+        "fullName": "Donovan Walton",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 703607,
+        "fullName": "Henry Bolte",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 695720,
+        "fullName": "Tommy White",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 695578,
+        "fullName": "James Wood",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 678554,
+        "fullName": "Curtis Mead",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 665953,
+        "fullName": "Andrés Chaparro",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 682928,
+        "fullName": "CJ Abrams",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 686611,
+        "fullName": "Dylan Crews",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 695670,
+        "fullName": "Harry Ford",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 695734,
+        "fullName": "Daylen Lile",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 696285,
+        "fullName": "Jacob Young",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 683083,
+        "fullName": "Nasim Nuñez",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 825060,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T01:40:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 138,
+        "name": "St. Louis Cardinals"
+       },
+       "score": 5,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 700241,
+        "fullName": "Michael McGreevy"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 109,
+        "name": "Arizona Diamondbacks"
+       },
+       "score": 4,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 518876,
+        "fullName": "Merrill Kelly"
+       }
+      }
+     },
+     "venue": {
+      "id": 15,
+      "name": "Chase Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 606466,
+        "fullName": "Ketel Marte",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 672695,
+        "fullName": "Geraldo Perdomo",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 682998,
+        "fullName": "Corbin Carroll",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 672515,
+        "fullName": "Gabriel Moreno",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 596146,
+        "fullName": "Max Kepler",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 666971,
+        "fullName": "Lourdes Gurriel",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 571448,
+        "fullName": "Nolan Arenado",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 545121,
+        "fullName": "Ildemaro Vargas",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 694374,
+        "fullName": "Tim Tawa",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 802139,
+        "fullName": "JJ Wetherholt",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 671056,
+        "fullName": "Iván Herrera",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 676475,
+        "fullName": "Alec Burleson",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 691023,
+        "fullName": "Jordan Walker",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 663457,
+        "fullName": "Lars Nootbaar",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 691026,
+        "fullName": "Masyn Winn",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 701675,
+        "fullName": "Nathan Church",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 665877,
+        "fullName": "José Fermín",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 699625,
+        "fullName": "Jimmy Crooks",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 823115,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T02:10:00Z",
+     "officialDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 137,
+        "name": "San Francisco Giants"
+       },
+       "score": 7,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 694738,
+        "fullName": "Landen Roupp"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 136,
+        "name": "Seattle Mariners"
+       },
+       "score": 0,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 682243,
+        "fullName": "Bryce Miller"
+       }
+      }
+     },
+     "venue": {
+      "id": 680,
+      "name": "T-Mobile Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 641487,
+        "fullName": "J.P. Crawford",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 668227,
+        "fullName": "Randy Arozarena",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 686527,
+        "fullName": "Dominic Canzone",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 663728,
+        "fullName": "Cal Raleigh",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 647304,
+        "fullName": "Josh Naylor",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 702284,
+        "fullName": "Cole Young",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 670042,
+        "fullName": "Luke Raley",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 645302,
+        "fullName": "Victor Robles",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 806068,
+        "fullName": "Colt Emerson",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 650333,
+        "fullName": "Luis Arraez",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 805811,
+        "fullName": "Bryce Eldridge",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 669477,
+        "fullName": "Casey Schmitt",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 646240,
+        "fullName": "Rafael Devers",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 671218,
+        "fullName": "Heliot Ramos",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 808982,
+        "fullName": "Jung Hoo Lee",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 642715,
+        "fullName": "Willy Adames",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 687551,
+        "fullName": "Drew Gilbert",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 701852,
+        "fullName": "Drew Cavanaugh",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824414,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-17T23:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "D",
+      "detailedState": "Postponed",
+      "reason": "Air Quality"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 134,
+        "name": "Pittsburgh Pirates"
+       },
+       "probablePitcher": {
+        "id": 683003,
+        "fullName": "Jared Jones"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 114,
+        "name": "Cleveland Guardians"
+       },
+       "probablePitcher": {
+        "id": 668909,
+        "fullName": "Gavin Williams"
+       }
+      }
+     },
+     "venue": {
+      "id": 5,
+      "name": "Progressive Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    }
+   ]
+  },
+  {
+   "date": "2026-07-18",
+   "games": [
+    {
+     "gamePk": 824414,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T17:10:00Z",
+     "officialDate": "2026-07-18",
+     "rescheduledFromDate": "2026-07-17",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 134,
+        "name": "Pittsburgh Pirates"
+       },
+       "score": 7,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 683003,
+        "fullName": "Jared Jones"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 114,
+        "name": "Cleveland Guardians"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 668909,
+        "fullName": "Gavin Williams"
+       }
+      }
+     },
+     "venue": {
+      "id": 5,
+      "name": "Progressive Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "S",
+     "dayNight": "day",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 683953,
+        "fullName": "Travis Bazzana",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 677587,
+        "fullName": "Brayan Rocchio",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 800050,
+        "fullName": "Chase DeLauter",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 700932,
+        "fullName": "Kyle Manzardo",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 656555,
+        "fullName": "Rhys Hoskins",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 696135,
+        "fullName": "Kahlil Watson",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 672356,
+        "fullName": "Gabriel Arias",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 672275,
+        "fullName": "Patrick Bailey",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 680757,
+        "fullName": "Steven Kwan",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 663968,
+        "fullName": "Jake Mangum",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 664040,
+        "fullName": "Brandon Lowe",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 668804,
+        "fullName": "Bryan Reynolds",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 699013,
+        "fullName": "Esmerlyn Valdez",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 656811,
+        "fullName": "Ryan O'Hearn",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 693304,
+        "fullName": "Nick Gonzales",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 682997,
+        "fullName": "Tyler Callihan",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 694378,
+        "fullName": "Jacob Gonzalez",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 680779,
+        "fullName": "Henry Davis",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824412,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T23:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 134,
+        "name": "Pittsburgh Pirates"
+       },
+       "score": 3,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 682254,
+        "fullName": "Mason Montgomery"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 114,
+        "name": "Cleveland Guardians"
+       },
+       "score": 5,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 671106,
+        "fullName": "Logan Allen"
+       }
+      }
+     },
+     "venue": {
+      "id": 5,
+      "name": "Progressive Field"
+     },
+     "gameNumber": 2,
+     "doubleHeader": "S",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 683953,
+        "fullName": "Travis Bazzana",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 677587,
+        "fullName": "Brayan Rocchio",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 800050,
+        "fullName": "Chase DeLauter",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 656555,
+        "fullName": "Rhys Hoskins",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 682177,
+        "fullName": "Daniel Schneemann",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 681807,
+        "fullName": "David Fry",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 690984,
+        "fullName": "Petey Halpin",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 595978,
+        "fullName": "Austin Hedges",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 680757,
+        "fullName": "Steven Kwan",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 663968,
+        "fullName": "Jake Mangum",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 693304,
+        "fullName": "Nick Gonzales",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 668804,
+        "fullName": "Bryan Reynolds",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 699013,
+        "fullName": "Esmerlyn Valdez",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 656811,
+        "fullName": "Ryan O'Hearn",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 542303,
+        "fullName": "Marcell Ozuna",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 664040,
+        "fullName": "Brandon Lowe",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 804668,
+        "fullName": "Rafael Flores",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 669707,
+        "fullName": "Jared Triolo",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824657,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T18:20:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 142,
+        "name": "Minnesota Twins"
+       },
+       "score": 2,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 671737,
+        "fullName": "Taj Bradley"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 112,
+        "name": "Chicago Cubs"
+       },
+       "score": 6,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 571510,
+        "fullName": "Matthew Boyd"
+       }
+      }
+     },
+     "venue": {
+      "id": 17,
+      "name": "Wrigley Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 691718,
+        "fullName": "Pete Crow-Armstrong",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 673548,
+        "fullName": "Seiya Suzuki",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 683737,
+        "fullName": "Michael Busch",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 608324,
+        "fullName": "Alex Bregman",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 664023,
+        "fullName": "Ian Happ",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 663538,
+        "fullName": "Nico Hoerner",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 699393,
+        "fullName": "Pedro Ramírez",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 621020,
+        "fullName": "Dansby Swanson",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 665804,
+        "fullName": "Miguel Amaya",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 668885,
+        "fullName": "Austin Martin",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 680777,
+        "fullName": "Ryan Jeffers",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 605137,
+        "fullName": "Josh Bell",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 605170,
+        "fullName": "Victor Caratini",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 686797,
+        "fullName": "Brooks Lee",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 665019,
+        "fullName": "Kody Clemens",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 668952,
+        "fullName": "Ryan Kreidler",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 807712,
+        "fullName": "Luke Keaschall",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 663616,
+        "fullName": "Trevor Larnach",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 823441,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T19:05:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 121,
+        "name": "New York Mets"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 640455,
+        "fullName": "Sean Manaea"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 143,
+        "name": "Philadelphia Phillies"
+       },
+       "score": 6,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 666200,
+        "fullName": "Jesús Luzardo"
+       }
+      }
+     },
+     "venue": {
+      "id": 2681,
+      "name": "Citizens Bank Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 607208,
+        "fullName": "Trea Turner",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 656941,
+        "fullName": "Kyle Schwarber",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 547180,
+        "fullName": "Bryce Harper",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 664761,
+        "fullName": "Alec Bohm",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 624641,
+        "fullName": "Edmundo Sosa",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 669016,
+        "fullName": "Brandon Marsh",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 592663,
+        "fullName": "J.T. Realmuto",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 656537,
+        "fullName": "Derek Hill",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 681082,
+        "fullName": "Bryson Stott",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 596019,
+        "fullName": "Francisco Lindor",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 665742,
+        "fullName": "Juan Soto",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 666182,
+        "fullName": "Bo Bichette",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 682626,
+        "fullName": "Francisco Alvarez",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 701807,
+        "fullName": "Carson Benge",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 543760,
+        "fullName": "Marcus Semien",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 621438,
+        "fullName": "Tyrone Taylor",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 805999,
+        "fullName": "A.J. Ewing",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 676572,
+        "fullName": "Eric Wagaman",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 822790,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T19:07:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 145,
+        "name": "Chicago White Sox"
+       },
+       "score": 0,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 663436,
+        "fullName": "Davis Martin"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 141,
+        "name": "Toronto Blue Jays"
+       },
+       "score": 1,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 669456,
+        "fullName": "Shane Bieber"
+       }
+      }
+     },
+     "venue": {
+      "id": 14,
+      "name": "Rogers Centre"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 676391,
+        "fullName": "Ernie Clement",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 664770,
+        "fullName": "Nathan Lukes",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 665489,
+        "fullName": "Vladimir Guerrero",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 543807,
+        "fullName": "George Springer",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 672960,
+        "fullName": "Kazuma Okamoto",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 662139,
+        "fullName": "Daulton Varsho",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 672386,
+        "fullName": "Alejandro Kirk",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 665926,
+        "fullName": "Andrés Giménez",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 682729,
+        "fullName": "Jonatan Clase",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 803011,
+        "fullName": "Sam Antonacci",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 808959,
+        "fullName": "Munetaka Murakami",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 678246,
+        "fullName": "Miguel Vargas",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 695657,
+        "fullName": "Colson Montgomery",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 643217,
+        "fullName": "Andrew Benintendi",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 691019,
+        "fullName": "Kyle Teel",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 695731,
+        "fullName": "Braden Montgomery",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 671976,
+        "fullName": "Tristan Peters",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 805367,
+        "fullName": "Chase Meidroth",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824331,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T19:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 113,
+        "name": "Cincinnati Reds"
+       },
+       "score": 3,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 695076,
+        "fullName": "Rhett Lowder"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 115,
+        "name": "Colorado Rockies"
+       },
+       "score": 10,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 608372,
+        "fullName": "Tomoyuki Sugano"
+       }
+      }
+     },
+     "venue": {
+      "id": 19,
+      "name": "Coors Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 664983,
+        "fullName": "Jake McCarthy",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 666160,
+        "fullName": "Mickey Moniak",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 694249,
+        "fullName": "Cole Carrigg",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 681198,
+        "fullName": "TJ Rumfield",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 650489,
+        "fullName": "Willi Castro",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 687859,
+        "fullName": "Troy Johnston",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 666397,
+        "fullName": "Edouard Julien",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 664954,
+        "fullName": "Brett Sullivan",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 678662,
+        "fullName": "Ezequiel Tovar",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 682829,
+        "fullName": "Elly De La Cruz",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 701398,
+        "fullName": "Sal Stewart",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 668709,
+        "fullName": "JJ Bleday",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 668715,
+        "fullName": "Spencer Steer",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 553993,
+        "fullName": "Eugenio Suárez",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 682622,
+        "fullName": "Noelvi Marte",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 667472,
+        "fullName": "Dane Myers",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 624431,
+        "fullName": "Jose Trevino",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 695490,
+        "fullName": "Edwin Arroyo",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824169,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T20:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 110,
+        "name": "Baltimore Orioles"
+       },
+       "score": 4,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 669432,
+        "fullName": "Trevor Rogers"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 117,
+        "name": "Houston Astros"
+       },
+       "score": 2,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 681293,
+        "fullName": "Spencer Arrighetti"
+       }
+      }
+     },
+     "venue": {
+      "id": 2392,
+      "name": "Daikin Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 665161,
+        "fullName": "Jeremy Peña",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 670541,
+        "fullName": "Yordan Alvarez",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 670623,
+        "fullName": "Isaac Paredes",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 514888,
+        "fullName": "Jose Altuve",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 572233,
+        "fullName": "Christian Walker",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 673237,
+        "fullName": "Yainer Diaz",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 701358,
+        "fullName": "Cam Smith",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 701305,
+        "fullName": "Zach Dezenzo",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 828599,
+        "fullName": "Lucas Spence",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 668939,
+        "fullName": "Adley Rutschman",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 683002,
+        "fullName": "Gunnar Henderson",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 621493,
+        "fullName": "Taylor Ward",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 624413,
+        "fullName": "Pete Alonso",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 694212,
+        "fullName": "Samuel Basallo",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 687637,
+        "fullName": "Dylan Beavers",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 681297,
+        "fullName": "Colton Cowser",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 687952,
+        "fullName": "Christian Encarnacion-Strand",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 702616,
+        "fullName": "Jackson Holliday",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824088,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T20:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 135,
+        "name": "San Diego Padres"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 656288,
+        "fullName": "Griffin Canning"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 118,
+        "name": "Kansas City Royals"
+       },
+       "score": 6,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 677976,
+        "fullName": "Randy Dobnak"
+       }
+      }
+     },
+     "venue": {
+      "id": 7,
+      "name": "Kauffman Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 695600,
+        "fullName": "Carter Jensen",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 677951,
+        "fullName": "Bobby Witt",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 695506,
+        "fullName": "Jac Caglianone",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 657041,
+        "fullName": "Lane Thomas",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 686469,
+        "fullName": "Vinnie Pasquantino",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 521692,
+        "fullName": "Salvador Perez",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 686681,
+        "fullName": "Michael Massey",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 679845,
+        "fullName": "Nick Loftin",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 686555,
+        "fullName": "Isaac Collins",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 665487,
+        "fullName": "Fernando Tatis",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 701538,
+        "fullName": "Jackson Merrill",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 593428,
+        "fullName": "Xander Bogaerts",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 592518,
+        "fullName": "Manny Machado",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 657757,
+        "fullName": "Gavin Sheets",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 664034,
+        "fullName": "Ty France",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 630105,
+        "fullName": "Jake Cronenworth",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 609280,
+        "fullName": "Miguel Andujar",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 666023,
+        "fullName": "Freddy Fermin",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 825059,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T20:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 138,
+        "name": "St. Louis Cardinals"
+       },
+       "score": 3,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 669160,
+        "fullName": "Dustin May"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 109,
+        "name": "Arizona Diamondbacks"
+       },
+       "score": 5,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 694297,
+        "fullName": "Brandon Pfaadt"
+       }
+      }
+     },
+     "venue": {
+      "id": 15,
+      "name": "Chase Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 606466,
+        "fullName": "Ketel Marte",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 672695,
+        "fullName": "Geraldo Perdomo",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 682998,
+        "fullName": "Corbin Carroll",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 672515,
+        "fullName": "Gabriel Moreno",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 596146,
+        "fullName": "Max Kepler",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 571448,
+        "fullName": "Nolan Arenado",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 694374,
+        "fullName": "Tim Tawa",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 543510,
+        "fullName": "James McCann",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 814439,
+        "fullName": "Ryan Waldschmidt",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 802139,
+        "fullName": "JJ Wetherholt",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 671056,
+        "fullName": "Iván Herrera",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 676475,
+        "fullName": "Alec Burleson",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 691023,
+        "fullName": "Jordan Walker",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 663457,
+        "fullName": "Lars Nootbaar",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 691026,
+        "fullName": "Masyn Winn",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 701675,
+        "fullName": "Nathan Church",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 665877,
+        "fullName": "José Fermín",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 686780,
+        "fullName": "Pedro Pagés",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824738,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T20:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 139,
+        "name": "Tampa Bay Rays"
+       },
+       "score": 6,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 693855,
+        "fullName": "Ian Seymour"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 111,
+        "name": "Boston Red Sox"
+       },
+       "score": 7,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 663776,
+        "fullName": "Patrick Sandoval"
+       }
+      }
+     },
+     "venue": {
+      "id": 3,
+      "name": "Fenway Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 678011,
+        "fullName": "Anthony Seigler",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 678882,
+        "fullName": "Ceddanne Rafaela",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 677800,
+        "fullName": "Wilyer Abreu",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 575929,
+        "fullName": "Willson Contreras",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 663853,
+        "fullName": "Romy Gonzalez",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 702332,
+        "fullName": "Caleb Durbin",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 655316,
+        "fullName": "Andruw Monasterio",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 663330,
+        "fullName": "Jahmai Jones",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 665966,
+        "fullName": "Carlos Narváez",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 650490,
+        "fullName": "Yandy Díaz",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 676356,
+        "fullName": "Jonny DeLuca",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 691406,
+        "fullName": "Junior Caminero",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 668723,
+        "fullName": "Ryan Vilade",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 802415,
+        "fullName": "Chandler Simpson",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 810938,
+        "fullName": "Ben Williamson",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 683748,
+        "fullName": "Victor Mesa",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 663743,
+        "fullName": "Nick Fortes",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 680700,
+        "fullName": "Richie Palacios",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824899,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T20:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 140,
+        "name": "Texas Rangers"
+       },
+       "score": 7,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 669022,
+        "fullName": "MacKenzie Gore"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 144,
+        "name": "Atlanta Braves"
+       },
+       "score": 6,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 702566,
+        "fullName": "Owen Murphy"
+       }
+      }
+     },
+     "venue": {
+      "id": 4705,
+      "name": "Truist Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 686948,
+        "fullName": "Drake Baldwin",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 645277,
+        "fullName": "Ozzie Albies",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 621566,
+        "fullName": "Matt Olson",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 671739,
+        "fullName": "Michael Harris",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 643289,
+        "fullName": "Mauricio Dubón",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 642201,
+        "fullName": "Eli White",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 663586,
+        "fullName": "Austin Riley",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 663698,
+        "fullName": "Joey Bart",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 805347,
+        "fullName": "Jim Jarvis",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 592626,
+        "fullName": "Joc Pederson",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 694671,
+        "fullName": "Wyatt Langford",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 673962,
+        "fullName": "Josh Jung",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 607043,
+        "fullName": "Brandon Nimmo",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 669394,
+        "fullName": "Jake Burger",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 677649,
+        "fullName": "Ezequiel Duran",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 694497,
+        "fullName": "Evan Carter",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 670032,
+        "fullName": "Nicky Lopez",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 543309,
+        "fullName": "Kyle Higashioka",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 823763,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-18T20:10:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 146,
+        "name": "Miami Marlins"
+       },
+       "score": 6,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 676974,
+        "fullName": "Max Meyer"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 158,
+        "name": "Milwaukee Brewers"
+       },
+       "score": 8,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 675660,
+        "fullName": "Shane Drohan"
+       }
+      }
+     },
+     "venue": {
+      "id": 32,
+      "name": "American Family Field"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "day",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 592885,
+        "fullName": "Christian Yelich",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 694192,
+        "fullName": "Jackson Chourio",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 641343,
+        "fullName": "Jake Bauers",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 661388,
+        "fullName": "William Contreras",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 669003,
+        "fullName": "Garrett Mitchell",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 800325,
+        "fullName": "Luis Lara",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 806198,
+        "fullName": "Cooper Pratt",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 669699,
+        "fullName": "Braden Shewmake",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 687401,
+        "fullName": "Joey Ortiz",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 672640,
+        "fullName": "Otto Lopez",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 681715,
+        "fullName": "Heriberto Hernandez",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 669065,
+        "fullName": "Kyle Stowers",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 669364,
+        "fullName": "Xavier Edwards",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 691594,
+        "fullName": "Javier Sanoja",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 689414,
+        "fullName": "Liam Hicks",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 677870,
+        "fullName": "Leo Jimenez",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 665923,
+        "fullName": "Esteury Ruiz",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 691788,
+        "fullName": "Joe Mack",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 823116,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-19T00:08:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 137,
+        "name": "San Francisco Giants"
+       },
+       "score": 3,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 657277,
+        "fullName": "Logan Webb"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 136,
+        "name": "Seattle Mariners"
+       },
+       "score": 4,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 693433,
+        "fullName": "Bryan Woo"
+       }
+      }
+     },
+     "venue": {
+      "id": 680,
+      "name": "T-Mobile Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 641487,
+        "fullName": "J.P. Crawford",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 677594,
+        "fullName": "Julio Rodríguez",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 686527,
+        "fullName": "Dominic Canzone",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 668227,
+        "fullName": "Randy Arozarena",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 647304,
+        "fullName": "Josh Naylor",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 663728,
+        "fullName": "Cal Raleigh",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 702284,
+        "fullName": "Cole Young",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 670042,
+        "fullName": "Luke Raley",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 806068,
+        "fullName": "Colt Emerson",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 650333,
+        "fullName": "Luis Arraez",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 805811,
+        "fullName": "Bryce Eldridge",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 669477,
+        "fullName": "Casey Schmitt",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 646240,
+        "fullName": "Rafael Devers",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 671218,
+        "fullName": "Heliot Ramos",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 808982,
+        "fullName": "Jung Hoo Lee",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 642715,
+        "fullName": "Willy Adames",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 687551,
+        "fullName": "Drew Gilbert",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 691740,
+        "fullName": "Daniel Susac",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824979,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-19T02:05:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 120,
+        "name": "Washington Nationals"
+       },
+       "score": 1,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 641793,
+        "fullName": "Zack Littell"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 133,
+        "name": "Athletics"
+       },
+       "score": 15,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 669372,
+        "fullName": "J.T. Ginn"
+       }
+      }
+     },
+     "venue": {
+      "id": 2529,
+      "name": "Sutter Health Park"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 805779,
+        "fullName": "Jacob Wilson",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 691016,
+        "fullName": "Tyler Soderstrom",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 669127,
+        "fullName": "Shea Langeliers",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 666126,
+        "fullName": "Carlos Cortes",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 811965,
+        "fullName": "Joshua Kuroda-Grauer",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 622268,
+        "fullName": "Donovan Walton",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 641680,
+        "fullName": "Jonah Heim",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 671732,
+        "fullName": "Lawrence Butler",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 643446,
+        "fullName": "Jeff McNeil",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 695578,
+        "fullName": "James Wood",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 671277,
+        "fullName": "Luis García",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 677588,
+        "fullName": "José Tena",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 682928,
+        "fullName": "CJ Abrams",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 660688,
+        "fullName": "Keibert Ruiz",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 695734,
+        "fullName": "Daylen Lile",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 683083,
+        "fullName": "Nasim Nuñez",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 678391,
+        "fullName": "Jorbit Vivas",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 686611,
+        "fullName": "Dylan Crews",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 824008,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-19T02:07:00Z",
+     "officialDate": "2026-07-18",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 116,
+        "name": "Detroit Tigers"
+       },
+       "score": 7,
+       "isWinner": true,
+       "probablePitcher": {
+        "id": 669373,
+        "fullName": "Tarik Skubal"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 108,
+        "name": "Los Angeles Angels"
+       },
+       "score": 0,
+       "isWinner": false,
+       "probablePitcher": {
+        "id": 680570,
+        "fullName": "Grayson Rodriguez"
+       }
+      }
+     },
+     "venue": {
+      "id": 1,
+      "name": "Angel Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9,
+     "lineups": {
+      "homePlayers": [
+       {
+        "id": 687263,
+        "fullName": "Zach Neto",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 545361,
+        "fullName": "Mike Trout",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       },
+       {
+        "id": 687093,
+        "fullName": "Vaughn Grissom",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 624585,
+        "fullName": "Jorge Soler",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 666176,
+        "fullName": "Jo Adell",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 694384,
+        "fullName": "Nolan Schanuel",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 694203,
+        "fullName": "Denzer Guzman",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 642350,
+        "fullName": "Jose Siri",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 681351,
+        "fullName": "Logan O'Hoppe",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       }
+      ],
+      "awayPlayers": [
+       {
+        "id": 805808,
+        "fullName": "Kevin McGonigle",
+        "primaryPosition": {
+         "name": "Shortstop",
+         "abbreviation": "SS"
+        }
+       },
+       {
+        "id": 693307,
+        "fullName": "Dillon Dingler",
+        "primaryPosition": {
+         "name": "Catcher",
+         "abbreviation": "C"
+        }
+       },
+       {
+        "id": 690993,
+        "fullName": "Colt Keith",
+        "primaryPosition": {
+         "name": "Third Base",
+         "abbreviation": "3B"
+        }
+       },
+       {
+        "id": 682985,
+        "fullName": "Riley Greene",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "LF"
+        }
+       },
+       {
+        "id": 679529,
+        "fullName": "Spencer Torkelson",
+        "primaryPosition": {
+         "name": "First Base",
+         "abbreviation": "1B"
+        }
+       },
+       {
+        "id": 681481,
+        "fullName": "Kerry Carpenter",
+        "primaryPosition": {
+         "name": "Designated Hitter",
+         "abbreviation": "DH"
+        }
+       },
+       {
+        "id": 656716,
+        "fullName": "Zach McKinstry",
+        "primaryPosition": {
+         "name": "Second Base",
+         "abbreviation": "2B"
+        }
+       },
+       {
+        "id": 663837,
+        "fullName": "Matt Vierling",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "RF"
+        }
+       },
+       {
+        "id": 681546,
+        "fullName": "James Outman",
+        "primaryPosition": {
+         "name": "Outfielder",
+         "abbreviation": "CF"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "gamePk": 823523,
+     "gameType": "R",
+     "season": "2026",
+     "gameDate": "2026-07-19T00:08:00Z",
+     "officialDate": "2026-07-19",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "D",
+      "detailedState": "Postponed",
+      "reason": "Inclement Weather"
+     },
+     "teams": {
+      "away": {
+       "team": {
+        "id": 119,
+        "name": "Los Angeles Dodgers"
+       },
+       "probablePitcher": {
+        "id": 686218,
+        "fullName": "Emmet Sheehan"
+       }
+      },
+      "home": {
+       "team": {
+        "id": 147,
+        "name": "New York Yankees"
+       },
+       "probablePitcher": {
+        "id": 677960,
+        "fullName": "Ryan Weathers"
+       }
+      }
+     },
+     "venue": {
+      "id": 3313,
+      "name": "Yankee Stadium"
+     },
+     "gameNumber": 1,
+     "doubleHeader": "N",
+     "dayNight": "night",
+     "scheduledInnings": 9
+    }
+   ]
+  }
+ ]
+}

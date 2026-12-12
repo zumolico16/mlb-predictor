@@ -136,7 +136,8 @@ def test_starting_pitchers_are_stored_with_their_names(source, store):
     (game,) = store.query("SELECT away_starter_id, home_starter_id FROM games")
     assert game == {"away_starter_id": 694819, "home_starter_id": 656876}
     players = {r["player_id"]: r["full_name"] for r in store.query("SELECT * FROM players")}
-    assert players == {694819: "Jacob Misiorowski", 656876: "Drew Rasmussen"}
+    assert players[694819] == "Jacob Misiorowski"
+    assert players[656876] == "Drew Rasmussen"
 
 
 def test_a_cancelled_game_is_stored_as_cancelled_with_its_reason(source, store):
@@ -245,3 +246,31 @@ def test_the_historical_load_asks_once_per_season_for_the_whole_year(source, sto
     ]
     counts = store.query("SELECT season, count(*) AS n FROM games GROUP BY season ORDER BY season")
     assert counts == [{"season": 2019, "n": 29}, {"season": 2020, "n": 29}]
+
+
+def test_confirmed_lineups_are_stored_with_batting_slot_and_position(source, store):
+    ingest_day(date(2026, 10, 28), source, store)  # World Series game 7, Brewers @ Rays
+
+    lineups = store.query(
+        "SELECT side, team_id, slot, player_id, position FROM lineups "
+        "WHERE game_pk = 849799 ORDER BY side, slot"
+    )
+    assert len(lineups) == 18
+    assert lineups[0] == {
+        "side": "away", "team_id": 158, "slot": 1, "player_id": 694192, "position": "LF"
+    }  # fmt: skip
+    assert lineups[-1] == {
+        "side": "home", "team_id": 139, "slot": 9, "player_id": 670764, "position": "SS"
+    }  # fmt: skip
+    (row,) = store.query("SELECT season, official_date FROM lineups GROUP BY ALL")
+    assert row == {"season": 2026, "official_date": date(2026, 10, 28)}
+    names = {r["player_id"]: r["full_name"] for r in store.query("SELECT * FROM players")}
+    assert names[592885] == "Christian Yelich"
+
+
+def test_games_whose_lineups_are_not_out_yet_have_none_stored(source, store):
+    # Opening Day 2027, recorded in December 2026: probable pitchers at most.
+    assert ingest_day(date(2027, 3, 25), source, store) > 0
+
+    assert store.query("SELECT count(*) AS n FROM lineups") == [{"n": 0}]
+    assert store.query("SELECT DISTINCT status FROM games") == [{"status": "Preview"}]

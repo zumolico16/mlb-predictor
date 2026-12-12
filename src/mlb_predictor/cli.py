@@ -6,6 +6,8 @@
     mlb-predictor update [--now 2026-07-18T04:00:00-04:00] [--lookback-days 1]
     mlb-predictor evaluate --model elo --from 2016 --to 2026 [--param k=4 ...]
     mlb-predictor train --model elo [--through 2026] [--param k=4 ...]
+    mlb-predictor stats --from 2026-07-01 --to 2026-07-04 [--workers 4]
+    mlb-predictor stats --first 2015 --last 2026 --workers 4 --min-interval 0.15
 
 All take `--data-dir` (default `data/`). `--replay DIR` reads recorded API
 answers instead of the network; `--record DIR` talks to the live API and saves
@@ -15,6 +17,11 @@ made). `update --now` simulates the run at that instant (default: real time).
 report; `train` fits a model on every stored season (up to `--through`),
 records the last season's walk-forward metrics and saves the version. Both
 take `--now` for the timestamps.
+
+`stats` loads the boxscores (pitcher appearances, batter lines) of the stored
+games that are over and not loaded yet: ingest the games first. It is
+resumable; `--workers` fetches concurrently, `--min-interval` (seconds, default
+0.5) spaces requests across all workers.
 """
 
 import argparse
@@ -24,7 +31,13 @@ from pathlib import Path
 
 from mlb_predictor.clock import Clock, FixedClock, SystemClock
 from mlb_predictor.evaluation import EvaluationReport, save_report, walk_forward
-from mlb_predictor.ingest import ingest_range, load_seasons, update
+from mlb_predictor.ingest import (
+    games_missing_stats,
+    ingest_game_stats,
+    ingest_range,
+    load_seasons,
+    update,
+)
 from mlb_predictor.model import History, load_games
 from mlb_predictor.registry import MODEL_KINDS, make_model, save_model, train
 from mlb_predictor.source import StatsApiSource
@@ -48,6 +61,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     elif args.command == "load-history":
         for season, count in load_seasons(args.first, args.last, source, store).items():
             print(f"{season}: {count} games ingested into {args.data_dir}")
+    elif args.command == "stats":
+        if args.first is not None and args.last is not None:
+            start, end = date(args.first, 1, 1), date(args.last, 12, 31)
+        elif args.date or (args.start and args.end):
+            start, end = (args.date, args.date) if args.date else (args.start, args.end)
+        else:
+            raise SystemExit("stats: give --date, --from and --to, or --first and --last")
+        count = ingest_game_stats(start, end, source, store, workers=args.workers)
+        left = len(games_missing_stats(start, end, store))
+        print(f"{_span(start, end)}: stats of {count} games loaded, {left} left to load")
     else:
         clock: Clock = FixedClock(args.now) if args.now else SystemClock()
         result = update(clock, source, store, lookback_days=args.lookback_days)
@@ -63,6 +86,9 @@ def _parser() -> argparse.ArgumentParser:
     api = common.add_mutually_exclusive_group()
     api.add_argument("--replay", type=Path, metavar="DIR", help="serve recorded API answers")
     api.add_argument("--record", type=Path, metavar="DIR", help="save live API answers")
+    common.add_argument(
+        "--min-interval", type=float, default=0.5, help="seconds between live requests"
+    )
 
     parser = argparse.ArgumentParser(prog="mlb-predictor")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -93,6 +119,15 @@ def _parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--to", dest="last", type=int, required=True, help="last test season")
     training = commands.add_parser("train", parents=[modelling], help="train and save a version")
     training.add_argument("--through", type=int, help="last training season (default: all)")
+    stats = commands.add_parser(
+        "stats", parents=[common], help="load boxscore stats of stored games"
+    )
+    stats.add_argument("--date", type=date.fromisoformat, help="YYYY-MM-DD")
+    stats.add_argument("--from", dest="start", type=date.fromisoformat, help="YYYY-MM-DD")
+    stats.add_argument("--to", dest="end", type=date.fromisoformat, help="YYYY-MM-DD")
+    stats.add_argument("--first", type=int, help="first season")
+    stats.add_argument("--last", type=int, help="last season")
+    stats.add_argument("--workers", type=int, default=1)
     return parser
 
 
@@ -148,9 +183,10 @@ def _print_report(report: EvaluationReport) -> None:
 def _transport(args: argparse.Namespace) -> Transport:
     if args.replay:
         return ReplayTransport(args.replay)
+    live = HttpTransport(min_interval=args.min_interval)
     if args.record:
-        return RecordingTransport(HttpTransport(), args.record)
-    return HttpTransport()
+        return RecordingTransport(live, args.record)
+    return live
 
 
 def _span(start: date, end: date) -> str:

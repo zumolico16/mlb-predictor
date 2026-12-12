@@ -79,3 +79,14 @@ def test_train_command_saves_a_versioned_model(tmp_path, capsys):
     ]
     assert "log_loss" in rows[0]["metrics"]
     assert "elo-20261211T120000Z" in capsys.readouterr().out
+
+
+def test_stats_command_loads_boxscores_of_ingested_games(tmp_path, capsys):
+    data = tmp_path / "data"
+    common = ["--date", "2026-10-28", "--data-dir", str(data), "--replay", str(FIXTURES)]
+
+    main(["ingest", *common])
+    assert main(["stats", *common]) == 0
+
+    assert Store(data).query("SELECT count(*) AS n FROM pitcher_appearances") == [{"n": 11}]
+    assert "2026-10-28: stats of 1 games loaded, 0 left to load" in capsys.readouterr().out
