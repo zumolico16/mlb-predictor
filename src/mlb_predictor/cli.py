@@ -15,6 +15,7 @@
     mlb-predictor backtest-cadence --model lightgbm --from 2018 --to 2026 \
         --cadences season,monthly,weekly [--param ...]
     mlb-predictor simulate --from 2026-03-25 --to 2026-11-01 [--model lightgbm] [--retrain-days 7]
+    mlb-predictor retrain [--model lightgbm] [--now 2027-01-01T10:00:00Z] [--force] [--param ...]
 
 All take `--data-dir` (default `data/`). `--replay DIR` reads recorded API
 answers instead of the network; `--record DIR` talks to the live API and saves
@@ -39,6 +40,10 @@ different season ranges (daily is slow) are compared on their common games.
 ET hours with a fixed clock, over a copy of the store in `--work-dir` (default:
 a temporary directory). Only the new predictions and model versions are added
 to the data dir.
+
+`retrain` trains and saves a new version (active from then on) if the
+retrain cadence chosen by the stored backtest says one is due at `--now`
+(`mlb_predictor.retrain`); `--force` trains anyway (manual dispatch).
 
 `stats` loads the boxscores (pitcher appearances, batter lines) of the stored
 games that are over and not loaded yet: ingest the games first. It is
@@ -79,6 +84,7 @@ from mlb_predictor.ingest import (
 from mlb_predictor.model import History, load_games
 from mlb_predictor.pipeline import MODES, RunResult, run
 from mlb_predictor.registry import MODEL_KINDS, make_model, save_model, train
+from mlb_predictor.retrain import retrain
 from mlb_predictor.simulation import SimulatedDay, simulate
 from mlb_predictor.source import StatsApiSource
 from mlb_predictor.statsapi import HttpTransport, RecordingTransport, ReplayTransport, Transport
@@ -97,6 +103,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     if args.command == "simulate":
         return _simulate(args, store)
+    if args.command == "retrain":
+        return _retrain(args, store)
     if args.command == "run" and args.expect_et_hour:
         clock: Clock = FixedClock(args.now) if args.now else SystemClock()
         hours, label = args.expect_et_hour
@@ -213,7 +221,28 @@ def _parser() -> argparse.ArgumentParser:
     sim.add_argument("--model", choices=sorted(MODEL_KINDS), default="lightgbm")
     sim.add_argument("--retrain-days", type=int, default=7, help="days between retrains")
     sim.add_argument("--work-dir", type=Path, help="working copy of the store (must not exist)")
+    again = commands.add_parser("retrain", help="train a new version if the cadence says so")
+    again.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
+    again.add_argument("--model", choices=sorted(MODEL_KINDS), default="lightgbm")
+    again.add_argument("--param", action="append", default=[], metavar="NAME=VALUE")
+    again.add_argument("--now", type=datetime.fromisoformat, help="simulated instant")
+    again.add_argument("--force", action="store_true", help="train whatever the cadence says")
     return parser
+
+
+def _retrain(args: argparse.Namespace, store: Store) -> int:
+    clock: Clock = FixedClock(args.now) if args.now else SystemClock()
+    params = dict(_param(p) for p in args.param)
+    result = retrain(store, clock, kind=args.model, params=params, force=args.force)
+    if not result.trained:
+        print(f"{result.cadence}: nothing to do ({result.reason})")
+        return 0
+    first, last = result.training_seasons[0], result.training_seasons[-1]
+    print(
+        f"{result.cadence}: model {result.version} trained on {first}-{last} ({result.reason}), "
+        f"saved in {args.data_dir}"
+    )
+    return 0
 
 
 def _simulate(args: argparse.Namespace, store: Store) -> int:
